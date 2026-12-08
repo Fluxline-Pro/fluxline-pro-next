@@ -386,22 +386,7 @@ textarea.input {
   background: var(--fx-accent);
 }
 
-/* ===== Schedule (TidyCal, click to load) ===== */
-.placeholder {
-  display: grid;
-  gap: 16px;
-  justify-items: start;
-  margin-top: 24px;
-  padding: 32px;
-  border: 1px dashed var(--fx-border-hover);
-  border-radius: var(--fx-radius-control);
-  background: var(--fx-surface-input);
-
-  .text {
-    margin: 0;
-  }
-}
-
+/* ===== Schedule (TidyCal) ===== */
 .frameWrap {
   margin-top: 24px;
   border: 1px solid var(--fx-border);

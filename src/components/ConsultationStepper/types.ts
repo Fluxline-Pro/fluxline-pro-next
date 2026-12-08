@@ -9,6 +9,7 @@ export type ServiceKey =
   | 'graphic_design'
   | 'web_development'
   | 'resonance_coaching'
+  | 'podcast_guest'
   | 'help_me_choose';
 
 export interface ServiceOption {

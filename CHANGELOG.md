@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- "I Want to Be a Guest on The Resonant Identity Podcast" as a Book a Conversation service option, with its own step-2 question ("What would you like to discuss on the show?"). A `?service=<key>` query param on `/book/` (e.g. `/book/?service=podcast_guest`) pre-selects a service when the dialog opens, so entry links from terencewaters.com and theresonantidentity.com land with the option already checked. `/contact/` links to it directly.
+- `/api/lead-status?itemId=` — a read-only polling endpoint the booking flow uses to learn when TidyCal's webhook (`/api/tidycal-webhook`) has recorded a booking, returning only `{ confirmed: boolean }`.
+
+### Fixed
+
+- Book a Conversation's calendar step (#448): the TidyCal calendar now loads automatically instead of waiting for a "Load the calendar" click, and "I've Scheduled My Time" stays disabled until `/api/lead-status` confirms the booking (a 3-minute safety valve unlocks it regardless, so a slow or missing webhook never traps a real booking). `/api/lead-status` also checks the last several leads for a match rather than only the single newest, so going back to tweak an answer and resubmitting can't leave the button stuck disabled.
+
+### Security
+
+- `/api/lead-status` now checks booking status by the opaque SharePoint item ID returned when the lead was saved, instead of by email address, so the endpoint can no longer be used to look up whether an arbitrary email has a booking (#448).
+
 ## [v3_6_1.PROD] - 2026-11-21
 
 A security patch release: the Next.js 16.4.6 upgrade for the November 19, 2026 advisories, plus the pre-order wording brought in line with the store (press release and RCF Preorder Terms). It also records the store's checkout legal JSON and the Preorder Terms 4.4 wording, which reached production after v3_6.PROD without an entry. It reaches production through a `test` → `master` promotion.
