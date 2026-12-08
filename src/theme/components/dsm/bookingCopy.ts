@@ -69,12 +69,11 @@ export const BOOKING_FLOW = {
   },
   schedule: {
     title: "Pick a time. We'll see your note before we talk.",
-    placeholder:
-      'The calendar comes from TidyCal. It loads when you ask for it, so nothing from TidyCal runs on this page until then.',
-    load: 'Load the calendar',
     newTab: 'Open in New Tab',
     frameTitle: 'TidyCal booking calendar',
     done: "I've Scheduled My Time",
+    waiting: "Pick a time below. This unlocks once you've scheduled.",
+    confirmed: "You're on the calendar — go ahead and confirm below.",
   },
   success: {
     title: "You're booked.",

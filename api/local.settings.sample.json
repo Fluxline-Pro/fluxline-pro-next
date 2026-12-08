@@ -36,6 +36,8 @@
     "LEAD_RATE_LIMIT_MAX_REQUESTS": "10",
     "LEAD_STORE_RAW_PAYLOAD": "false",
     "LEAD_QUEUE_NAME": "leadsqueuefluxlinedev",
+    "LEAD_STATUS_RATE_LIMIT_WINDOW_MS": "300000",
+    "LEAD_STATUS_RATE_LIMIT_MAX_REQUESTS": "60",
     "TIDYCAL_WEBHOOK_SECRET": "<your-tidycal-webhook-hmac-secret>",
     "CORS_ALLOWED_ORIGINS": "",
     "EVENT_SOURCE": "www",
