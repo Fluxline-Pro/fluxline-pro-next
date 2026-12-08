@@ -18,8 +18,14 @@
  * - LEAD_STATUS_RATE_LIMIT_WINDOW_MS           — Rate-limit window in ms (default: 300000)
  * - LEAD_STATUS_RATE_LIMIT_MAX_REQUESTS        — Max requests per IP per window (default: 60)
  *
- * GET /api/lead-status?email=<email>
+ * GET /api/lead-status?itemId=<SharePoint list item id>
  * Response: { confirmed: boolean }
+ *
+ * Polling is keyed by the opaque SharePoint item ID /api/lead returns on
+ * creation, not by email — an email address is guessable/known ahead of
+ * time, and a polling endpoint keyed on it would let anyone learn whether
+ * an arbitrary address has a booking. The item ID is returned only to the
+ * browser that submitted that exact lead.
  *
  * Security: only ever returns a boolean — never booking or contact details —
  * and applies the same origin allowlisting and rate limiting as /api/lead.
@@ -53,9 +59,10 @@ function newRequestId() {
   return crypto.randomBytes(8).toString('hex');
 }
 
-/** Validates an email address format */
-function isValidEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+// SharePoint list item IDs are short decimal strings in practice, but this
+// also guards against anything unsafe reaching a Graph URL path segment.
+function isValidItemId(itemId) {
+  return /^[A-Za-z0-9_-]{1,64}$/.test(itemId);
 }
 
 /** Normalizes an Origin header value for exact allowlist matching */
@@ -205,22 +212,15 @@ async function getGraphToken(tenantId, clientId, clientSecret) {
 }
 
 /**
- * Looks up recent leads for the given email and reports whether TidyCal's
- * webhook has recorded a booking ID against any of them.
- *
- * A visitor who goes back from the schedule step and resubmits creates a
- * second lead for the same email; which one the webhook ends up patching
- * depends on timing, not just creation order. Checking only the single
- * newest lead missed a confirmation that landed on an older one, so this
- * checks the most recent handful instead.
+ * Looks up the lead by its SharePoint item ID and reports whether TidyCal's
+ * webhook has recorded a booking ID against it. A missing item (wrong ID,
+ * or not found) reports unconfirmed rather than erroring.
  */
-async function isBookingConfirmed(token, siteId, listId, email) {
-  const safeEmail = email.replace(/'/g, "''");
-  const filter = encodeURIComponent(`fields/Email eq '${safeEmail}'`);
+async function isBookingConfirmed(token, siteId, listId, itemId) {
   const select = encodeURIComponent('TidyCalBookingID');
   const path =
-    `/v1.0/sites/${siteId}/lists/${listId}/items` +
-    `?$filter=${filter}&$orderby=createdDateTime desc&$top=10&$expand=${encodeURIComponent(`fields($select=${select})`)}`;
+    `/v1.0/sites/${siteId}/lists/${listId}/items/${encodeURIComponent(itemId)}` +
+    `?$expand=${encodeURIComponent(`fields($select=${select})`)}`;
 
   const { statusCode, body } = await httpsRequest(
     {
@@ -232,13 +232,13 @@ async function isBookingConfirmed(token, siteId, listId, email) {
     null
   );
 
+  if (statusCode === 404) return false;
   if (statusCode !== 200) {
-    throw new Error(`SharePoint search failed (HTTP ${statusCode})`);
+    throw new Error(`SharePoint lookup failed (HTTP ${statusCode})`);
   }
 
-  const result = JSON.parse(body);
-  const items = result.value || [];
-  return items.some((item) => Boolean(item.fields && item.fields.TidyCalBookingID));
+  const item = JSON.parse(body);
+  return Boolean(item && item.fields && item.fields.TidyCalBookingID);
 }
 
 // ---------------------------------------------------------------------------
@@ -298,12 +298,12 @@ module.exports = async function (context, req) {
     return;
   }
 
-  const email = (req.query && req.query.email) || '';
-  if (!email || !isValidEmail(email)) {
+  const itemId = (req.query && req.query.itemId) || '';
+  if (!itemId || !isValidItemId(itemId)) {
     context.res = {
       status: 400,
       headers: corsHeaders,
-      body: JSON.stringify({ error: 'A valid email query parameter is required.', requestId }),
+      body: JSON.stringify({ error: 'A valid itemId query parameter is required.', requestId }),
     };
     return;
   }
@@ -326,7 +326,7 @@ module.exports = async function (context, req) {
 
   try {
     const token = await getGraphToken(tenantId, clientId, clientSecret);
-    const confirmed = await isBookingConfirmed(token, siteId, listId, email);
+    const confirmed = await isBookingConfirmed(token, siteId, listId, itemId);
     context.res = {
       status: 200,
       headers: corsHeaders,

@@ -42,10 +42,13 @@ import styles from './FxBookingFlow.module.scss';
  * book: the error offers the prefilled TidyCal page and "send us a message".
  *
  * "I've Scheduled My Time" (#448) stays disabled until /api/lead-status
- * reports that TidyCal's webhook has recorded a booking for this email, so
+ * reports that TidyCal's webhook has recorded a booking for this lead, so
  * it can't be clicked before the visitor actually finishes in the calendar.
- * A timeout unlocks it anyway after LEAD_STATUS_TIMEOUT_MS, so a slow or
- * missing webhook never traps a real booking.
+ * Polling is keyed by the SharePoint item ID /api/lead returns for this
+ * submission rather than by email, so the endpoint isn't a lookup anyone
+ * can run against an arbitrary address. A timeout unlocks the button
+ * anyway after LEAD_STATUS_TIMEOUT_MS, so a slow or missing webhook never
+ * traps a real booking.
  *
  * Accessibility: visible progress ("Step n of 3" + the step list with
  * aria-current), the step heading takes focus when the step changes, every
@@ -87,6 +90,7 @@ export function FxBookingFlow() {
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [tidyCalUrl, setTidyCalUrl] = useState('');
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
+  const [leadItemId, setLeadItemId] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -112,8 +116,7 @@ export function FxBookingFlow() {
   // showing, so "I've Scheduled My Time" can't be clicked too early (#448).
   useEffect(() => {
     if (status !== 'schedule' || bookingConfirmed) return;
-    const email = step3.email;
-    if (!email) return;
+    if (!leadItemId) return;
 
     let cancelled = false;
     let timer: number | undefined;
@@ -123,7 +126,7 @@ export function FxBookingFlow() {
       if (cancelled) return;
       try {
         const response = await fetch(
-          getApiEndpoint(`/api/lead-status?email=${encodeURIComponent(email)}`)
+          getApiEndpoint(`/api/lead-status?itemId=${encodeURIComponent(leadItemId)}`)
         );
         if (response.ok) {
           const data = await response.json().catch(() => ({}));
@@ -149,7 +152,7 @@ export function FxBookingFlow() {
       cancelled = true;
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [status, bookingConfirmed, step3.email]);
+  }, [status, bookingConfirmed, leadItemId]);
 
   // Move focus to the new step's heading (not on first render).
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -276,8 +279,10 @@ export function FxBookingFlow() {
         ),
       });
       if (response.ok) {
+        const data = await response.json().catch(() => ({}));
         fireEvent('consultation_step_completed', { step: 3 });
         setBookingConfirmed(false);
+        setLeadItemId(typeof data?.itemId === 'string' ? data.itemId : null);
         setStatus('schedule');
         return;
       }

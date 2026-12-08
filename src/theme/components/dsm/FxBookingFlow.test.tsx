@@ -256,7 +256,13 @@ describe('step 3: contact, then /api/lead (mocked)', () => {
 describe('the TidyCal step (loads automatically, #448)', () => {
   beforeEach(async () => {
     // Neither /api/lead nor /api/lead-status is ever actually confirmed here.
-    stubFetch(jest.fn(async () => json(200, {})));
+    stubFetch(
+      jest.fn(async (input: RequestInfo | URL) =>
+        String(input).includes('/api/lead-status')
+          ? json(200, { confirmed: false })
+          : json(200, { itemId: 'item-1' })
+      )
+    );
     await toStep3('help');
     fillContact();
     await consentAndSchedule();
@@ -287,18 +293,21 @@ describe('the TidyCal step (loads automatically, #448)', () => {
 
 describe('the TidyCal step once /api/lead-status confirms the booking', () => {
   it('unlocks "I\'ve Scheduled My Time", which clears the draft and says you\'re booked', async () => {
-    stubFetch(
-      jest.fn(async (input: RequestInfo | URL) =>
-        String(input).includes('/api/lead-status')
-          ? json(200, { confirmed: true })
-          : json(200, {})
-      )
+    const fetchMock = jest.fn(async (input: RequestInfo | URL) =>
+      String(input).includes('/api/lead-status')
+        ? json(200, { confirmed: true })
+        : json(200, { itemId: 'item-1' })
     );
+    stubFetch(fetchMock);
     await toStep3('help');
     fillContact();
     await consentAndSchedule();
     await act(async () => {}); // let the lead-status poll's promise resolve
 
+    // Polls by the opaque item id /api/lead returned, not by email (#448).
+    expect(fetchMock).toHaveBeenCalledWith(
+      getApiEndpoint('/api/lead-status?itemId=item-1')
+    );
     expect(text()).toContain(BOOKING_FLOW.schedule.confirmed);
     expect(button(BOOKING_FLOW.schedule.done).disabled).toBe(false);
 
