@@ -36,10 +36,16 @@ import styles from './FxBookingFlow.module.scss';
  * Book a Conversation (#408), ported from terencewaters.com.
  *
  * Three steps (services → your needs → contact & schedule), then the
- * prefilled TidyCal calendar, loaded only when asked (a new-tab link always
- * works). The lead goes to fluxline's /api/lead first and the calendar shows
- * once it is saved. If saving fails, the visitor can still book: the error
- * offers the prefilled TidyCal page and "send us a message".
+ * prefilled TidyCal calendar, which opens automatically (a new-tab link
+ * always works too). The lead goes to fluxline's /api/lead first and the
+ * calendar shows once it is saved. If saving fails, the visitor can still
+ * book: the error offers the prefilled TidyCal page and "send us a message".
+ *
+ * "I've Scheduled My Time" (#448) stays disabled until /api/lead-status
+ * reports that TidyCal's webhook has recorded a booking for this email, so
+ * it can't be clicked before the visitor actually finishes in the calendar.
+ * A timeout unlocks it anyway after LEAD_STATUS_TIMEOUT_MS, so a slow or
+ * missing webhook never traps a real booking.
  *
  * Accessibility: visible progress ("Step n of 3" + the step list with
  * aria-current), the step heading takes focus when the step changes, every
@@ -47,6 +53,11 @@ import styles from './FxBookingFlow.module.scss';
  */
 
 const STEPS: StepperStep[] = [1, 2, 3];
+
+/** How often to poll /api/lead-status while waiting on the schedule step. */
+const LEAD_STATUS_POLL_MS = 5000;
+/** Safety valve: unlock "I've Scheduled My Time" even if nothing confirms. */
+const LEAD_STATUS_TIMEOUT_MS = 3 * 60 * 1000;
 
 /** Errors from /api/lead, in words a visitor can act on. */
 async function leadErrorMessage(response: Response): Promise<string> {
@@ -75,12 +86,70 @@ export function FxBookingFlow() {
   const [step, setStep] = useState<StepperStep>(1);
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [tidyCalUrl, setTidyCalUrl] = useState('');
-  const [calendarLoaded, setCalendarLoaded] = useState(false);
+  const [bookingConfirmed, setBookingConfirmed] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const { step1, step2, step3, setStep1, setStep2, setStep3, clearDraft } =
     useConsultationStorage();
+
+  // Pre-select a service from ?service=<key> (e.g. a "guest on the podcast"
+  // link from terencewaters.com or theresonantidentity.com), unless a draft
+  // is already in progress.
+  useEffect(() => {
+    if (step1.services.length > 0) return;
+    const requested = new URLSearchParams(window.location.search).get(
+      'service'
+    );
+    if (requested && SERVICE_OPTIONS.some((o) => o.key === requested)) {
+      setStep1({ services: [requested as ServiceKey] });
+    }
+    // Only ever runs once, on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Poll for TidyCal's booking-confirmation webhook while the calendar is
+  // showing, so "I've Scheduled My Time" can't be clicked too early (#448).
+  useEffect(() => {
+    if (status !== 'schedule' || bookingConfirmed) return;
+    const email = step3.email;
+    if (!email) return;
+
+    let cancelled = false;
+    let timer: number | undefined;
+    const deadline = Date.now() + LEAD_STATUS_TIMEOUT_MS;
+
+    const poll = async () => {
+      if (cancelled) return;
+      try {
+        const response = await fetch(
+          getApiEndpoint(`/api/lead-status?email=${encodeURIComponent(email)}`)
+        );
+        if (response.ok) {
+          const data = await response.json().catch(() => ({}));
+          if (data && data.confirmed) {
+            if (!cancelled) setBookingConfirmed(true);
+            return;
+          }
+        }
+      } catch {
+        // Ignore — the timeout below is the real safety valve.
+      }
+      if (cancelled) return;
+      if (Date.now() >= deadline) {
+        setBookingConfirmed(true);
+      } else {
+        timer = window.setTimeout(poll, LEAD_STATUS_POLL_MS);
+      }
+    };
+
+    // Check right away — the visitor may finish before the first interval.
+    poll();
+    return () => {
+      cancelled = true;
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, [status, bookingConfirmed, step3.email]);
 
   // Move focus to the new step's heading (not on first render).
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -208,7 +277,7 @@ export function FxBookingFlow() {
       });
       if (response.ok) {
         fireEvent('consultation_step_completed', { step: 3 });
-        setCalendarLoaded(false);
+        setBookingConfirmed(false);
         setStatus('schedule');
         return;
       }
@@ -262,25 +331,19 @@ export function FxBookingFlow() {
         <h3 ref={headingRef} tabIndex={-1} className={styles.title}>
           {BOOKING_FLOW.schedule.title}
         </h3>
-        {calendarLoaded ? (
-          <div className={styles.frameWrap}>
-            <iframe
-              src={tidyCalUrl}
-              title={BOOKING_FLOW.schedule.frameTitle}
-              allow='clipboard-write'
-              className={styles.frame}
-            />
-          </div>
-        ) : (
-          <div className={styles.placeholder}>
-            <p className={styles.text}>{BOOKING_FLOW.schedule.placeholder}</p>
-            <div className={styles.actions}>
-              <FxButton type='button' onClick={() => setCalendarLoaded(true)}>
-                {BOOKING_FLOW.schedule.load}
-              </FxButton>
-            </div>
-          </div>
-        )}
+        <div className={styles.frameWrap}>
+          <iframe
+            src={tidyCalUrl}
+            title={BOOKING_FLOW.schedule.frameTitle}
+            allow='clipboard-write'
+            className={styles.frame}
+          />
+        </div>
+        <p className={styles.text} role='status'>
+          {bookingConfirmed
+            ? BOOKING_FLOW.schedule.confirmed
+            : BOOKING_FLOW.schedule.waiting}
+        </p>
         <div className={styles.actionsSplit}>
           <FxButton
             variant='outline'
@@ -302,7 +365,11 @@ export function FxBookingFlow() {
               {BOOKING_FLOW.schedule.newTab}{' '}
               <span aria-hidden='true'>&#8599;</span>
             </a>
-            <FxButton type='button' onClick={finish}>
+            <FxButton
+              type='button'
+              onClick={finish}
+              disabled={!bookingConfirmed}
+            >
               {BOOKING_FLOW.schedule.done}{' '}
               <span aria-hidden='true'>&#8594;</span>
             </FxButton>

@@ -204,6 +204,18 @@ export default function ContactPage() {
             size='lg'
             className='fx-feature-callout-action'
           />
+          <p
+            style={{
+              fontSize: 'var(--fx-body-sm-size)',
+              color: 'var(--fx-text-muted)',
+              marginTop: 'var(--fx-space-s)',
+            }}
+          >
+            Pitching a guest spot on the show?{' '}
+            <Link href='/book/?service=podcast_guest'>
+              I want to be a guest on The Resonant Identity Podcast
+            </Link>
+          </p>
         </FxFeatureCallout>
 
         {/* Form card (secondary) */}

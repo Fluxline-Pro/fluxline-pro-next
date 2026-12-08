@@ -183,7 +183,7 @@ describe('step 3: contact, then /api/lead (mocked)', () => {
     expect(text()).toContain(CONTACT_STEP_TEXT.errors.consent);
   });
 
-  it('success: posts the lead, then shows the schedule step with TidyCal not yet loaded', async () => {
+  it('success: posts the lead, then shows the schedule step with the calendar already loaded', async () => {
     const fetchMock = jest.fn(async () => json(200, { success: true }));
     stubFetch(fetchMock);
     await toStep3('help');
@@ -206,7 +206,7 @@ describe('step 3: contact, then /api/lead (mocked)', () => {
       consent: true,
     });
     expect(text()).toContain(BOOKING_FLOW.schedule.title);
-    expect(flow.container.querySelector('iframe')).toBe(null);
+    expect(flow.container.querySelector('iframe')).not.toBe(null);
   });
 
   it.each([
@@ -253,8 +253,9 @@ describe('step 3: contact, then /api/lead (mocked)', () => {
   });
 });
 
-describe('the TidyCal step (click to load, no live call)', () => {
+describe('the TidyCal step (loads automatically, #448)', () => {
   beforeEach(async () => {
+    // Neither /api/lead nor /api/lead-status is ever actually confirmed here.
     stubFetch(jest.fn(async () => json(200, {})));
     await toStep3('help');
     fillContact();
@@ -272,17 +273,77 @@ describe('the TidyCal step (click to load, no live call)', () => {
     expect(url.searchParams.get('notes')!.length).toBeLessThanOrEqual(500);
   });
 
-  it('loads the calendar frame only when asked', async () => {
-    expect(flow.container.querySelector('iframe')).toBe(null);
-    await flow.click(button(BOOKING_FLOW.schedule.load));
+  it('loads the calendar frame automatically, without a click', () => {
     expect(
       flow.container.querySelector('iframe')?.getAttribute('src')
     ).toContain(TIDYCAL_LINKS['30']);
   });
 
-  it('"I\'ve Scheduled My Time" clears the draft and says you\'re booked', async () => {
+  it('"I\'ve Scheduled My Time" stays disabled while /api/lead-status reports unconfirmed', () => {
+    expect(button(BOOKING_FLOW.schedule.done).disabled).toBe(true);
+    expect(text()).toContain(BOOKING_FLOW.schedule.waiting);
+  });
+});
+
+describe('the TidyCal step once /api/lead-status confirms the booking', () => {
+  it('unlocks "I\'ve Scheduled My Time", which clears the draft and says you\'re booked', async () => {
+    stubFetch(
+      jest.fn(async (input: RequestInfo | URL) =>
+        String(input).includes('/api/lead-status')
+          ? json(200, { confirmed: true })
+          : json(200, {})
+      )
+    );
+    await toStep3('help');
+    fillContact();
+    await consentAndSchedule();
+    await act(async () => {}); // let the lead-status poll's promise resolve
+
+    expect(text()).toContain(BOOKING_FLOW.schedule.confirmed);
+    expect(button(BOOKING_FLOW.schedule.done).disabled).toBe(false);
+
     await flow.click(button(BOOKING_FLOW.schedule.done));
     expect(text()).toContain(BOOKING_FLOW.success.title);
     expect(localStorage.getItem(LOCAL_STORAGE_KEY)).toBe(null);
+  });
+});
+
+describe('pre-selecting a service from ?service=<key> (the podcast-guest entry link)', () => {
+  afterEach(() => {
+    window.history.pushState({}, '', '/');
+  });
+
+  it('checks the service named in the query string on mount', async () => {
+    flow.unmount();
+    window.history.pushState({}, '', '/book?service=podcast_guest');
+    flow = mount(<FxBookingFlow />);
+    await act(async () => {});
+    expect(serviceBox('I Want to Be a Guest').checked).toBe(true);
+  });
+
+  it('ignores an unrecognized service key', async () => {
+    flow.unmount();
+    window.history.pushState({}, '', '/book?service=not-a-real-key');
+    flow = mount(<FxBookingFlow />);
+    await act(async () => {});
+    const checked = Array.from(
+      flow.container.querySelectorAll<HTMLInputElement>(
+        'input[type="checkbox"]'
+      )
+    ).filter((c) => c.checked);
+    expect(checked).toHaveLength(0);
+  });
+
+  it('does not override a service already picked', async () => {
+    flow.unmount();
+    window.history.pushState({}, '', '/');
+    flow = mount(<FxBookingFlow />);
+    await flow.click(serviceBox('Web Development'));
+    flow.unmount();
+    window.history.pushState({}, '', '/book?service=podcast_guest');
+    flow = mount(<FxBookingFlow />);
+    await act(async () => {});
+    expect(serviceBox('Web Development').checked).toBe(true);
+    expect(serviceBox('I Want to Be a Guest').checked).toBe(false);
   });
 });

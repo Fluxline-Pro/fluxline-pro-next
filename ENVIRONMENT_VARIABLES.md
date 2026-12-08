@@ -77,7 +77,7 @@ SITE_URL=http://localhost:3000
 | `CORS_ALLOWED_ORIGINS` | Comma-separated extra CORS origins (defaults cover fluxline.pro + localhost) | `api/lib/corsHeaders.js` (all CORS-enabled Functions) |
 | `EVENT_SOURCE`         | Source tag written to shared Events table (default `www`) | `api/lib/events.js`                    |
 | `PING_RATE_LIMIT_*`    | `WINDOW_MS` / `MAX_REQUESTS` rate limits for warmup pings (defaults: 900000 / 10) | `/api/ping-warmup`              |
-| `LEAD_*`               | Lead-capture allowed origins, rate limits, queue name | `/api/lead`, `/api/tidycal-webhook`                   |
+| `LEAD_*`               | Lead-capture allowed origins, rate limits, queue name | `/api/lead`, `/api/tidycal-webhook`, `/api/lead-status` |
 | `TIDYCAL_WEBHOOK_SECRET` | TidyCal webhook HMAC secret | `/api/tidycal-webhook`                                                              |
 | `ENTRAID_SP_*` / `SHAREPOINT_*` / `LEADS_LIST_ID` | Graph service principal + SharePoint list config | `/api/newsletter-subscribe`, `/api/newsletter-unsubscribe`, `/api/lead` |
 | `ENTRA_*` / `SHARED_STORAGE_CONNECTION_STRING` / `ENTITLEMENTS_TABLE` / `EVENTS_TABLE` | Fluxline ecosystem integration (see below) | `/api/entitlements`, `api/lib/*` |
