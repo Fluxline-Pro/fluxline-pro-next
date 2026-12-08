@@ -160,7 +160,16 @@ function httpsRequest(options, bodyStr) {
   });
 }
 
+// The booking UI polls this endpoint every few seconds for minutes at a
+// time per visitor, so a warm Function instance caches its Graph token
+// (refreshed a minute before expiry) instead of re-authenticating on every
+// poll.
+let cachedToken = null;
+let cachedTokenExpiresAt = 0;
+
 async function getGraphToken(tenantId, clientId, clientSecret) {
+  if (cachedToken && Date.now() < cachedTokenExpiresAt) return cachedToken;
+
   const body = new URLSearchParams({
     grant_type: 'client_credentials',
     client_id: clientId,
@@ -184,15 +193,26 @@ async function getGraphToken(tenantId, clientId, clientSecret) {
   if (statusCode >= 200 && statusCode < 300) {
     try {
       const parsed = JSON.parse(responseBody);
-      if (parsed.access_token) return parsed.access_token;
+      if (parsed.access_token) {
+        cachedToken = parsed.access_token;
+        const expiresInMs = (Number(parsed.expires_in) || 0) * 1000;
+        cachedTokenExpiresAt = Date.now() + Math.max(expiresInMs - 60000, 0);
+        return cachedToken;
+      }
     } catch {}
   }
   throw new Error(`Failed to obtain Graph token (HTTP ${statusCode})`);
 }
 
 /**
- * Looks up the most recent lead for the given email and reports whether
- * TidyCal's webhook has recorded a booking ID against it.
+ * Looks up recent leads for the given email and reports whether TidyCal's
+ * webhook has recorded a booking ID against any of them.
+ *
+ * A visitor who goes back from the schedule step and resubmits creates a
+ * second lead for the same email; which one the webhook ends up patching
+ * depends on timing, not just creation order. Checking only the single
+ * newest lead missed a confirmation that landed on an older one, so this
+ * checks the most recent handful instead.
  */
 async function isBookingConfirmed(token, siteId, listId, email) {
   const safeEmail = email.replace(/'/g, "''");
@@ -200,7 +220,7 @@ async function isBookingConfirmed(token, siteId, listId, email) {
   const select = encodeURIComponent('TidyCalBookingID');
   const path =
     `/v1.0/sites/${siteId}/lists/${listId}/items` +
-    `?$filter=${filter}&$orderby=createdDateTime desc&$top=1&$expand=${encodeURIComponent(`fields($select=${select})`)}`;
+    `?$filter=${filter}&$orderby=createdDateTime desc&$top=10&$expand=${encodeURIComponent(`fields($select=${select})`)}`;
 
   const { statusCode, body } = await httpsRequest(
     {
@@ -217,8 +237,8 @@ async function isBookingConfirmed(token, siteId, listId, email) {
   }
 
   const result = JSON.parse(body);
-  const item = (result.value || [])[0];
-  return Boolean(item && item.fields && item.fields.TidyCalBookingID);
+  const items = result.value || [];
+  return items.some((item) => Boolean(item.fields && item.fields.TidyCalBookingID));
 }
 
 // ---------------------------------------------------------------------------
