@@ -41,6 +41,12 @@ describe('readSanityConfig', () => {
     ).toEqual({ projectId: 'abc', dataset: 'production', apiVersion: '2024-01-01', token: 't' });
   });
 
+  it('treats blank settings (an unset CI secret arrives as an empty string) as unset', () => {
+    expect(
+      readSanityConfig({ SANITY_PROJECT_ID: 'abc', SANITY_DATASET: '', SANITY_API_VERSION: ' ', SANITY_READ_TOKEN: '' } as unknown as NodeJS.ProcessEnv)
+    ).toEqual({ projectId: 'abc', dataset: 'production', apiVersion: '2024-01-01', token: undefined });
+  });
+
   it('never reads a NEXT_PUBLIC variable, so the token cannot ship to the browser', () => {
     expect(
       readSanityConfig({ NEXT_PUBLIC_SANITY_PROJECT_ID: 'abc' } as unknown as NodeJS.ProcessEnv)
