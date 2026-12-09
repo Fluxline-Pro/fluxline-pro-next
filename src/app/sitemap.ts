@@ -4,6 +4,7 @@ import { getAllPortfolioSlugs } from './portfolio/lib/portfolioLoader';
 import { getAllCaseStudySlugs } from './case-studies/lib/caseStudyLoader';
 import { SERVICE_CATEGORIES } from './services/constants';
 import { isProduction } from '@/lib/environment';
+import { loadSupportData } from '@/lib/support/data';
 
 /**
  * AI-Visibility Sitemap
@@ -33,7 +34,7 @@ const isProd = isProduction();
 // page in the same build shares the same lastmod value.
 const BUILD_DATE = new Date().toISOString();
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!isProd) {
     // Return a minimal sitemap for non-prod builds so AI systems never
     // index staging/dev content.
@@ -167,11 +168,40 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // ── Support Center ─────────────────────────────────────────────────────────
+  // Public articles only (loadSupportData never returns anything else). Listed
+  // only once something is published, so an empty help center stays out.
+  const { categories, articles } = await loadSupportData();
+  const supportPages: MetadataRoute.Sitemap =
+    articles.length === 0
+      ? []
+      : [
+          {
+            url: `${SITE_URL}/support`,
+            lastModified: BUILD_DATE,
+            changeFrequency: 'weekly' as const,
+            priority: 0.6,
+          },
+          ...categories.map((c) => ({
+            url: `${SITE_URL}/support/${c.slug}`,
+            lastModified: BUILD_DATE,
+            changeFrequency: 'weekly' as const,
+            priority: 0.5,
+          })),
+          ...articles.map((a) => ({
+            url: `${SITE_URL}${a.href.replace(/\/$/, '')}`,
+            lastModified: a.updatedAt || BUILD_DATE,
+            changeFrequency: 'monthly' as const,
+            priority: 0.5,
+          })),
+        ];
+
   return [
     ...staticPages,
     ...servicePages,
     ...blogPages,
     ...portfolioPages,
     ...caseStudyPages,
+    ...supportPages,
   ];
 }
