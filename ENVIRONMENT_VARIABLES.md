@@ -79,7 +79,7 @@ SITE_URL=http://localhost:3000
 | `PING_RATE_LIMIT_*`    | `WINDOW_MS` / `MAX_REQUESTS` rate limits for warmup pings (defaults: 900000 / 10) | `/api/ping-warmup`              |
 | `LEAD_*`               | Lead-capture allowed origins, rate limits, queue name | `/api/lead`, `/api/tidycal-webhook`, `/api/lead-status` |
 | `TIDYCAL_WEBHOOK_SECRET` | TidyCal webhook HMAC secret | `/api/tidycal-webhook`                                                              |
-| `ENTRAID_SP_*` / `SHAREPOINT_*` / `LEADS_LIST_ID` | Graph service principal + SharePoint list config | `/api/newsletter-subscribe`, `/api/newsletter-unsubscribe`, `/api/lead` |
+| `ENTRAID_SP_*` / `SHAREPOINT_*` / `LEADS_LIST_ID` | Graph service principal + SharePoint list config (optional `SHAREPOINT_STATUS_FIELD` / `SHAREPOINT_UNSUBSCRIBED_AT_FIELD`, default `Status` / `UnsubscribedAt`) | `/api/newsletter-subscribe`, `/api/newsletter-unsubscribe`, `/api/lead` |
 | `ENTRA_*` / `SHARED_STORAGE_CONNECTION_STRING` / `ENTITLEMENTS_TABLE` / `EVENTS_TABLE` | Fluxline ecosystem integration (see below) | `/api/entitlements`, `api/lib/*` |
 
 #### Fluxline ecosystem integration (`/api/entitlements`)
@@ -236,3 +236,19 @@ env:
 - [Environment Variables Documentation](#)
 - [Azure Static Web Apps Configuration](azure/docs/SETUP-GUIDE.md)
 - [GitHub Actions Workflows](.github/workflows/)
+
+---
+
+## Support Center (build-time, server only)
+
+The `/support` pages are built from Sanity at build time (`src/lib/support`). These variables are read by the build only. **Never give them a `NEXT_PUBLIC_` prefix**: that would put them in the browser bundle.
+
+| Variable                | Purpose                                                                                   | Example                |
+| ----------------------- | ----------------------------------------------------------------------------------------- | ---------------------- |
+| `SANITY_PROJECT_ID`     | Sanity project. Not set = the help center builds empty (a warning is logged)              | `abc12def`             |
+| `SANITY_DATASET`        | Dataset to read. Default `production`                                                     | `production`           |
+| `SANITY_API_VERSION`    | Sanity API version. Default `2024-01-01`                                                  | `2024-01-01`           |
+| `SANITY_READ_TOKEN`     | Read token, only if the dataset is private. Build secret, never committed                 | (from Sanity manage)   |
+| `SUPPORT_USE_FIXTURES`  | `1` builds sample `[Sample]` articles for previews. Ignored when `NEXT_PUBLIC_ENVIRONMENT=prod` | `1`              |
+
+Behaviour: if `SANITY_PROJECT_ID` is set but Sanity cannot be read, the **build fails** rather than publishing an empty help center over a good one. Only articles with `audience == "external"` are ever built. Because the site is a static export, anything built is public: see `docs/SUPPORT_CENTER.md`.

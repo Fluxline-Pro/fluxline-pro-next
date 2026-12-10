@@ -22,6 +22,7 @@
 'use strict';
 
 const https = require('https');
+const { isUnsubscribed } = require('../newsletter-unsubscribe');
 
 // Simple rate limiting store (in-memory), same shape as api/contact/index.js.
 const rateLimit = new Map();
@@ -214,7 +215,9 @@ function validateEmail(email) {
 }
 
 function normalizeHostname(value) {
-  const raw = String(value || '').trim().toLowerCase();
+  const raw = String(value || '')
+    .trim()
+    .toLowerCase();
   if (!raw) return '';
   const input = raw.includes('://') ? raw : `https://${raw}`;
   try {
@@ -350,7 +353,10 @@ module.exports = async function (context, req) {
         return;
       }
     } catch (error) {
-      context.log.error('Newsletter subscribe: reCAPTCHA verification error:', error);
+      context.log.error(
+        'Newsletter subscribe: reCAPTCHA verification error:',
+        error
+      );
       context.res = {
         status: 500,
         headers: CORS_HEADERS,
@@ -373,6 +379,9 @@ module.exports = async function (context, req) {
   const emailField = process.env.SHAREPOINT_EMAIL_FIELD;
   const platformField = process.env.SHAREPOINT_PLATFORM_FIELD;
   const timestampField = process.env.SHAREPOINT_TIMESTAMP_FIELD;
+  const statusField = process.env.SHAREPOINT_STATUS_FIELD || 'Status';
+  const unsubscribedAtField =
+    process.env.SHAREPOINT_UNSUBSCRIBED_AT_FIELD || 'UnsubscribedAt';
 
   if (
     !tenantId ||
@@ -405,13 +414,40 @@ module.exports = async function (context, req) {
     );
     const existing = await graphRequest(
       'GET',
-      `/v1.0/sites/${siteId}/lists/${listId}/items?$filter=${encodedFilter}&$select=id`,
+      `/v1.0/sites/${siteId}/lists/${listId}/items?$filter=${encodedFilter}&$expand=fields($select=${statusField})&$select=id`,
       token,
       null,
       { Prefer: 'HonorNonIndexedQueriesWarningMayFailRandomly' }
     );
 
     if (existing.status === 200 && existing.body?.value?.length > 0) {
+      // A returning subscriber who unsubscribed earlier: the row is kept on
+      // unsubscribe, so re-subscribing reactivates it by clearing Status and UnsubscribedAt (blank means subscribed).
+      let reactivated = 0;
+      for (const item of existing.body.value) {
+        if (!isUnsubscribed(item.fields?.[statusField])) continue;
+        const reactivate = await graphRequest(
+          'PATCH',
+          `/v1.0/sites/${siteId}/lists/${listId}/items/${item.id}/fields`,
+          token,
+          { [statusField]: null, [unsubscribedAtField]: null }
+        );
+        if (reactivate.status !== 200) {
+          context.log.error('Graph API error reactivating item:', reactivate);
+          context.res = {
+            status: 500,
+            headers: CORS_HEADERS,
+            body: { error: 'Failed to add subscription. Please try again.' },
+          };
+          return;
+        }
+        reactivated += 1;
+      }
+      if (reactivated > 0) {
+        context.log(
+          `Newsletter subscription reactivated (${reactivated} row${reactivated === 1 ? '' : 's'}) for: ${email}`
+        );
+      }
       context.log(`Newsletter subscription already exists for: ${email}`);
       context.res = {
         status: 200,

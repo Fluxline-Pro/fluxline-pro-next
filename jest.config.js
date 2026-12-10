@@ -36,4 +36,15 @@ const customJestConfig = {
 }
 
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
-module.exports = createJestConfig(customJestConfig)
+// next/jest sets its own transformIgnorePatterns, so wrap it to let SWC compile
+// the ESM-only @portabletext packages the Support Center renders with (everything else stays untransformed).
+const ESM_PACKAGES = ['@portabletext/react', '@portabletext/toolkit', '@portabletext/types'];
+
+module.exports = async () => {
+  const config = await createJestConfig(customJestConfig)();
+  config.transformIgnorePatterns = [
+    `/node_modules/(?!(${ESM_PACKAGES.join('|')})/)`,
+    ...config.transformIgnorePatterns.filter((p) => !p.includes('node_modules')),
+  ];
+  return config;
+};
