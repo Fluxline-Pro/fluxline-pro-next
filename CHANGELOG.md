@@ -14,7 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Newsletter unsubscribe (`/api/newsletter-unsubscribe`) keeps the Email Distribution List row and marks it: `Status` = `Unsubscribed` and `UnsubscribedAt` = the time of the request, instead of deleting it. Fluxline Books reads those two columns to honour unsubscribes. Re-subscribing (`/api/newsletter-subscribe`) clears both columns on the existing row. Column names default to `Status` and `UnsubscribedAt`; override with `SHAREPOINT_STATUS_FIELD` / `SHAREPOINT_UNSUBSCRIBED_AT_FIELD`.
+- Newsletter unsubscribe (`/api/newsletter-unsubscribe`) keeps the Email Distribution List row and marks it: `Status` = `Unsubscribed` and `UnsubscribedAt` = the time of the request, instead of deleting it. Fluxline Books reads those two columns to honour unsubscribes. Re-subscribing (`/api/newsletter-subscribe`) clears both columns on the existing row. Column names default to `Status` and `UnsubscribedAt`; override with `SHAREPOINT_STATUS_FIELD` / `SHAREPOINT_UNSUBSCRIBED_AT_FIELD`. The `Status` check is case-insensitive and ignores surrounding spaces, so a hand-typed `unsubscribed` still counts, and reactivation is logged as such.
 
 ### Fixed
 
