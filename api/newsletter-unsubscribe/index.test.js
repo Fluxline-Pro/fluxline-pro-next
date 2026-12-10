@@ -113,3 +113,21 @@ test('answers 500 when SharePoint rejects the update', async () => {
   ]);
   expect((await run('a@example.com')).status).toBe(500);
 });
+
+test('treats a hand-typed lowercase "unsubscribed" Status as already unsubscribed', async () => {
+  const calls = stubGraph([
+    token,
+    {
+      match: (o) => o.method === 'GET',
+      reply: {
+        status: 200,
+        json: { value: [{ id: '7', fields: { Status: ' unsubscribed ' } }] },
+      },
+    },
+  ]);
+
+  const res = await run('a@example.com');
+
+  expect(res.status).toBe(200);
+  expect(calls.some((c) => c.method === 'PATCH')).toBe(false);
+});

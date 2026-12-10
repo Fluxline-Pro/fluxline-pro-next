@@ -22,6 +22,7 @@
 'use strict';
 
 const https = require('https');
+const { isUnsubscribed } = require('../newsletter-unsubscribe');
 
 // Simple rate limiting store (in-memory), same shape as api/contact/index.js.
 const rateLimit = new Map();
@@ -422,8 +423,9 @@ module.exports = async function (context, req) {
     if (existing.status === 200 && existing.body?.value?.length > 0) {
       // A returning subscriber who unsubscribed earlier: the row is kept on
       // unsubscribe, so re-subscribing reactivates it by clearing Status and UnsubscribedAt (blank means subscribed).
+      let reactivated = 0;
       for (const item of existing.body.value) {
-        if (item.fields?.[statusField] !== 'Unsubscribed') continue;
+        if (!isUnsubscribed(item.fields?.[statusField])) continue;
         const reactivate = await graphRequest(
           'PATCH',
           `/v1.0/sites/${siteId}/lists/${listId}/items/${item.id}/fields`,
@@ -439,6 +441,12 @@ module.exports = async function (context, req) {
           };
           return;
         }
+        reactivated += 1;
+      }
+      if (reactivated > 0) {
+        context.log(
+          `Newsletter subscription reactivated (${reactivated} row${reactivated === 1 ? '' : 's'}) for: ${email}`
+        );
       }
       context.log(`Newsletter subscription already exists for: ${email}`);
       context.res = {

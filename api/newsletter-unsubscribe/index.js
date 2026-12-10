@@ -28,6 +28,15 @@ const https = require('https');
 
 const UNSUBSCRIBED = 'Unsubscribed';
 
+/** Status is compared case-insensitively, as Fluxline Books does. */
+function isUnsubscribed(value) {
+  return (
+    String(value ?? '')
+      .trim()
+      .toLowerCase() === 'unsubscribed'
+  );
+}
+
 const CORS_HEADERS = {
   'Content-Type': 'application/json',
   'Access-Control-Allow-Origin': '*',
@@ -230,7 +239,7 @@ module.exports = async function (context, req) {
     // A row that is already unsubscribed keeps its original timestamp.
     const unsubscribedAt = new Date().toISOString();
     for (const item of items) {
-      if (item.fields?.[statusField] === UNSUBSCRIBED) continue;
+      if (isUnsubscribed(item.fields?.[statusField])) continue;
 
       const patchResult = await graphRequest(
         'PATCH',
@@ -265,3 +274,6 @@ module.exports = async function (context, req) {
     };
   }
 };
+
+// Named export for unit testing — does not affect the Azure Function binding.
+module.exports.isUnsubscribed = isUnsubscribed;
