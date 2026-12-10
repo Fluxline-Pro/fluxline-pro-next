@@ -1,8 +1,10 @@
 /**
  * Azure Function: Newsletter Unsubscribe API
  *
- * Removes an email address from the SharePoint Online Email Distribution List
- * via the Microsoft Graph API.
+ * Marks an email address as unsubscribed on the SharePoint Online Email
+ * Distribution List via the Microsoft Graph API. The row is kept (not deleted):
+ * Status is set to 'Unsubscribed' and UnsubscribedAt to the current time, so the
+ * unsubscribe stays on record and downstream systems (Fluxline Books) can read it.
  *
  * Required Environment Variables:
  * - ENTRAID_SP_APP_REGISTRATION_CLIENT_ID  — Entra ID app registration client ID
@@ -12,6 +14,10 @@
  * - SHAREPOINT_LIST_ID                     — SharePoint list ID for the Email Distribution List
  * - SHAREPOINT_EMAIL_FIELD                 — SharePoint list field name for email address
  *
+ * Optional Environment Variables:
+ * - SHAREPOINT_STATUS_FIELD                — Status column internal name (default 'Status')
+ * - SHAREPOINT_UNSUBSCRIBED_AT_FIELD       — Date and Time column internal name (default 'UnsubscribedAt')
+ *
  * POST /api/newsletter-unsubscribe
  * Body: { email: string }
  */
@@ -19,6 +25,8 @@
 'use strict';
 
 const https = require('https');
+
+const UNSUBSCRIBED = 'Unsubscribed';
 
 const CORS_HEADERS = {
   'Content-Type': 'application/json',
@@ -153,6 +161,9 @@ module.exports = async function (context, req) {
   const siteId = process.env.SHAREPOINT_SITE_ID;
   const listId = process.env.SHAREPOINT_LIST_ID;
   const emailField = process.env.SHAREPOINT_EMAIL_FIELD;
+  const statusField = process.env.SHAREPOINT_STATUS_FIELD || 'Status';
+  const unsubscribedAtField =
+    process.env.SHAREPOINT_UNSUBSCRIBED_AT_FIELD || 'UnsubscribedAt';
 
   if (
     !tenantId ||
@@ -183,7 +194,7 @@ module.exports = async function (context, req) {
     );
     const searchResult = await graphRequest(
       'GET',
-      `/v1.0/sites/${siteId}/lists/${listId}/items?$filter=${encodedEmail}&$select=id`,
+      `/v1.0/sites/${siteId}/lists/${listId}/items?$filter=${encodedEmail}&$expand=fields($select=${statusField})&$select=id`,
       token,
       null,
       { Prefer: 'HonorNonIndexedQueriesWarningMayFailRandomly' }
@@ -215,16 +226,21 @@ module.exports = async function (context, req) {
       return;
     }
 
-    // Delete all matching items (in case of duplicates)
+    // Mark every matching row (in case of duplicates) instead of deleting it.
+    // A row that is already unsubscribed keeps its original timestamp.
+    const unsubscribedAt = new Date().toISOString();
     for (const item of items) {
-      const deleteResult = await graphRequest(
-        'DELETE',
-        `/v1.0/sites/${siteId}/lists/${listId}/items/${item.id}`,
-        token
+      if (item.fields?.[statusField] === UNSUBSCRIBED) continue;
+
+      const patchResult = await graphRequest(
+        'PATCH',
+        `/v1.0/sites/${siteId}/lists/${listId}/items/${item.id}/fields`,
+        token,
+        { [statusField]: UNSUBSCRIBED, [unsubscribedAtField]: unsubscribedAt }
       );
 
-      if (deleteResult.status !== 204) {
-        context.log.error(`Failed to delete item ${item.id}:`, deleteResult);
+      if (patchResult.status !== 200) {
+        context.log.error(`Failed to update item ${item.id}:`, patchResult);
         context.res = {
           status: 500,
           headers: CORS_HEADERS,
