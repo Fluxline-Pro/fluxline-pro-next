@@ -79,7 +79,7 @@ SITE_URL=http://localhost:3000
 | `PING_RATE_LIMIT_*`    | `WINDOW_MS` / `MAX_REQUESTS` rate limits for warmup pings (defaults: 900000 / 10) | `/api/ping-warmup`              |
 | `LEAD_*`               | Lead-capture allowed origins, rate limits, queue name | `/api/lead`, `/api/tidycal-webhook`, `/api/lead-status` |
 | `TIDYCAL_WEBHOOK_SECRET` | TidyCal webhook HMAC secret | `/api/tidycal-webhook`                                                              |
-| `ENTRAID_SP_*` / `SHAREPOINT_*` / `LEADS_LIST_ID` | Graph service principal + SharePoint list config | `/api/newsletter-subscribe`, `/api/newsletter-unsubscribe`, `/api/lead` |
+| `ENTRAID_SP_*` / `SHAREPOINT_*` / `LEADS_LIST_ID` | Graph service principal + SharePoint list config (optional `SHAREPOINT_STATUS_FIELD` / `SHAREPOINT_UNSUBSCRIBED_AT_FIELD`, default `Status` / `UnsubscribedAt`) | `/api/newsletter-subscribe`, `/api/newsletter-unsubscribe`, `/api/lead` |
 | `ENTRA_*` / `SHARED_STORAGE_CONNECTION_STRING` / `ENTITLEMENTS_TABLE` / `EVENTS_TABLE` | Fluxline ecosystem integration (see below) | `/api/entitlements`, `api/lib/*` |
 
 #### Fluxline ecosystem integration (`/api/entitlements`)
