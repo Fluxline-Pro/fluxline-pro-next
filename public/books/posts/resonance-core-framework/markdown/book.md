@@ -147,4 +147,4 @@ on, and what the book and workbook will guide you through.
 
 **[Download the Introduction Preview PDF](/scrolls/pdfs/resonance-core-framework-preview-terence-waters.pdf)**
 
-**Targeted for Q1 2027. Pre-orders are open on the [Fluxline Store](https://store.fluxline.pro/book).**
+**Volume 1, The Self and Inner Alignment, releases December 21, 2026. Volumes 2 and 3 follow through 2027. Pre-orders are open on the [Fluxline Store](https://store.fluxline.pro/book).**

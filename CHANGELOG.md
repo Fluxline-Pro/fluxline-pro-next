@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Newsletter unsubscribe (`/api/newsletter-unsubscribe`) keeps the Email Distribution List row and marks it: `Status` = `Unsubscribed` and `UnsubscribedAt` = the time of the request, instead of deleting it. Fluxline Books reads those two columns to honour unsubscribes. Re-subscribing (`/api/newsletter-subscribe`) clears both columns on the existing row. Column names default to `Status` and `UnsubscribedAt`; override with `SHAREPOINT_STATUS_FIELD` / `SHAREPOINT_UNSUBSCRIBED_AT_FIELD`. The `Status` check is case-insensitive and ignores surrounding spaces, so a hand-typed `unsubscribed` still counts, and reactivation is logged as such.
+- Book release copy on fluxline.pro now reads "Volume 1, The Self and Inner Alignment, releases December 21, 2026. Volumes 2 and 3 follow through 2027." in place of "targeted for Q1 2027"; the book is 31 chapters in three parts, a three-volume set (#473).
 
 ### Fixed
 

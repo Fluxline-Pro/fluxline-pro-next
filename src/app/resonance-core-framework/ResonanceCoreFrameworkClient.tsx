@@ -21,7 +21,7 @@ import {
   RCF_CONCEPTS,
   RCF_FAQ,
   RCF_PREVIEW_PDF,
-  RCF_RELEASE_WINDOW,
+  RCF_RELEASE_SHORT,
   RCF_RINGS,
   TRI_FRAMEWORK_URL,
   TRI_SITE_URL,
@@ -182,7 +182,7 @@ const ENGAGEMENTS: {
     cta: 'Explore Consulting ›',
   },
   {
-    label: `Targeted for ${RCF_RELEASE_WINDOW}`,
+    label: RCF_RELEASE_SHORT,
     title: 'The book',
     body: 'Explore the full framework, with a companion workbook for daily practice.',
     href: '/books',
@@ -582,7 +582,7 @@ export default function ResonanceCoreFrameworkClient() {
             <FxCard variant='inset' style={{ padding: '22px 24px' }}>
               <h3 style={cardTitle}>Be notified when the book lands</h3>
               <p style={{ ...cardBody, marginBottom: 'var(--fx-space-s)' }}>
-                The book is targeted for {RCF_RELEASE_WINDOW}, with pre-orders
+                {RCF_RELEASE_SHORT}, with pre-orders
                 open on the Fluxline Store. Join the TRI Newsletter for launch
                 updates. No spam, ever.
               </p>

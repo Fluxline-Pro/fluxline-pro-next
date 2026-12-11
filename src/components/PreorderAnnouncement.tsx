@@ -1,6 +1,6 @@
 import React from 'react';
 import FxAnnouncement from '@/theme/components/dsm/FxAnnouncement';
-import { RCF_RELEASE_WINDOW, RCF_STORE_BOOK_URL } from '@/lib/resonanceCore';
+import { RCF_RELEASE_LINE, RCF_STORE_BOOK_URL } from '@/lib/resonanceCore';
 
 /**
  * The book pre-order announcement: one copy of the wording and the store link
@@ -21,8 +21,7 @@ export default function PreorderAnnouncement({
       ctaLabel='Pre-order the book'
       ctaHref={RCF_STORE_BOOK_URL}
     >
-      Pre-orders are open on the Fluxline Store. Release is targeted for{' '}
-      {RCF_RELEASE_WINDOW}.
+      Pre-orders are open on the Fluxline Store. {RCF_RELEASE_LINE}
     </FxAnnouncement>
   );
 }

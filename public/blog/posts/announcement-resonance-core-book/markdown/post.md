@@ -189,7 +189,7 @@ And I hope it gives you a glimpse of what's possible when you build your life fr
 
 Welcome to the beginning of The Resonance Core Framework™.
 
-The book is targeted for Q1 2027.
+Volume 1 of the book releases December 21, 2026, with Volumes 2 and 3 following through 2027.
 Please follow us below for updates!
 
 ---
