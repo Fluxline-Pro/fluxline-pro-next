@@ -51,6 +51,24 @@
     "ENTRA_JWKS_URI": "<optional-ciam-jwks-override>",
     "SHARED_STORAGE_CONNECTION_STRING": "DefaultEndpointsProtocol=https;AccountName=<shared-user-data-account>;AccountKey=<key>;EndpointSuffix=core.windows.net",
     "ENTITLEMENTS_TABLE": "Entitlements",
-    "EVENTS_TABLE": "Events"
+    "EVENTS_TABLE": "Events",
+    "AI_UPSTREAM": "mock",
+    "AI_AZURE_ENDPOINT": "",
+    "AI_AZURE_KEY": "",
+    "AI_AZURE_DEPLOYMENT": "",
+    "AI_WYNET_BASE": "",
+    "AI_WYNET_TOKEN_URL": "",
+    "AI_WYNET_CLIENT_ID": "",
+    "AI_WYNET_CLIENT_SECRET": "",
+    "AI_WYNET_SCOPE": "",
+    "AI_QUOTA_STORAGE": "",
+    "AI_QUOTA_TABLE": "AiQuota",
+    "AI_QUOTA_IP_SALT": "",
+    "AI_QUOTA_SESSION_TURNS": "10",
+    "AI_QUOTA_IP_DAILY": "20",
+    "AI_QUOTA_GLOBAL_DAILY": "1000",
+    "AI_CLIENT_IP_HEADER": "",
+    "SEARCH_SUMMARY_ENABLED": "false",
+    "SEARCH_INDEX_URL": ""
   }
 }
