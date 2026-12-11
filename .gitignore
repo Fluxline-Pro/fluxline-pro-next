@@ -21,7 +21,12 @@
 
 # production
 /build
-/docs
+# docs/ is local-only except these tracked folders
+/docs/*
+!/docs/SUPPORT_CENTER.md
+!/docs/dsm_v1_0/
+!/docs/pr-evidence/
+!/docs/search/
 
 # misc
 .DS_Store
