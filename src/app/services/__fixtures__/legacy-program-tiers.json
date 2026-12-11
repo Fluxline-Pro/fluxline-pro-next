@@ -1,0 +1,81 @@
+{
+  "personal-training": [
+    {
+      "id": "single-session",
+      "name": "Single Session",
+      "idealFor": "Clients needing simplified instruction, unsure about performing exercises, not wanting to commit to a monthly cadence",
+      "monthlyRate": "$100/session"
+    },
+    {
+      "id": "online-pt-only",
+      "name": "Online PT Only",
+      "idealFor": "Remote clients, creatives seeking flexible support",
+      "monthlyRate": "Starting at $225/month",
+      "rateNote": "(Varies by term length)"
+    },
+    {
+      "id": "hybrid-pt",
+      "name": "Hybrid PT",
+      "idealFor": "Local clients seeking in-person sessions + remote structure",
+      "monthlyRate": "Starting at $350/month",
+      "rateNote": "(Varies by term length)"
+    },
+    {
+      "id": "online-hypertrophy",
+      "name": "Online PT-Hypertrophy",
+      "idealFor": "Remote clients focused on physique, nutrition, and metabolic coaching",
+      "monthlyRate": "Starting at $275/month",
+      "rateNote": "(Varies by term length)"
+    },
+    {
+      "id": "hybrid-hypertrophy",
+      "name": "Hybrid PT-Hypertrophy",
+      "idealFor": "Full-spectrum transformation: movement, nutrition, emotional integration",
+      "monthlyRate": "Starting at $450/month",
+      "rateNote": "(Varies by term length)"
+    }
+  ],
+  "design": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "idealFor": "A starting company needing initial branding and logo design",
+      "monthlyRate": "$800"
+    },
+    {
+      "id": "signature",
+      "name": "Signature",
+      "idealFor": "Redesign, needed styling and style guide, setup with custom artwork",
+      "monthlyRate": "$1,450"
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "idealFor": "Full brand redesign, app, and website design package",
+      "monthlyRate": "$2,700"
+    }
+  ],
+  "development": [
+    {
+      "id": "starter",
+      "name": "Starter (Lean Launches)",
+      "idealFor": "Simple websites or landing pages for individuals, entrepreneurs and small businesses",
+      "monthlyRate": "$1,750+",
+      "rateNote": "Basic website setup with up to 3 pages"
+    },
+    {
+      "id": "signature",
+      "name": "Signature (Growth Phase)",
+      "idealFor": "Full website (5-8 pages) or basic web app for growing businesses",
+      "monthlyRate": "$3,500+",
+      "rateNote": "Includes content management and basic backend features"
+    },
+    {
+      "id": "premium",
+      "name": "Premium (Legacy Builders)",
+      "idealFor": "Custom web application or mobile app for established organizations",
+      "monthlyRate": "$6,500+",
+      "rateNote": "Complete custom solution with ongoing support available"
+    }
+  ]
+}

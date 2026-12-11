@@ -3,17 +3,22 @@ import type { Metadata } from 'next';
 import ServicesPageClient from './ServicesPageClient';
 import { SERVICE_CATEGORIES } from './constants';
 import { safeJsonLdStringify } from '@/utils/jsonLd';
+import { assertValidCatalog, OFFERINGS } from '@/lib/offerings';
+
+// Fail the build, rather than ship a broken or expired price, when the
+// offerings catalog is invalid on the build date. See src/lib/offerings.
+assertValidCatalog(OFFERINGS);
 
 const SERVICES_TITLE =
   'Consulting & Coaching Services | Fluxline Resonance Group';
 const SERVICES_DESCRIPTION =
-  'Five offerings for founders and leaders: Resonance Core Framework™ coaching, business strategy consulting, brand design, web development, and personal training.';
+  'Six offerings for founders and small teams: Resonance Core Framework™ coaching, strategy, brand design, web development, Microsoft 365 IT support, and personal training.';
 
 export const metadata: Metadata = {
   title: { absolute: SERVICES_TITLE },
   description: SERVICES_DESCRIPTION,
   keywords:
-    'services, Resonance Core Framework coaching, RCF coaching, identity alignment coaching, leadership coaching, consulting, business strategy and systems alignment, brand design, brand and experience design, web architecture, cloud architecture consulting, content ecosystem design, web development, personal training, wellness, coaching, strategic planning, systems design, UX design',
+    'services, Resonance Core Framework coaching, RCF coaching, identity alignment coaching, leadership coaching, consulting, business strategy and systems alignment, brand design, brand and experience design, web architecture, cloud architecture consulting, content ecosystem design, web development, IT support, Microsoft 365 support, Azure management, IT support for small business, personal training, wellness, coaching, strategic planning, systems design, UX design',
   openGraph: {
     title: SERVICES_TITLE,
     description: SERVICES_DESCRIPTION,

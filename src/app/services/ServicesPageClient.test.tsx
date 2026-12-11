@@ -29,7 +29,7 @@ jest.mock('@/theme/components/dsm/FxCTABand', () => ({
 }));
 
 describe('ServicesPageClient', () => {
-  it('renders the RCF as the foundation, then the four services in three groups', () => {
+  it('renders the RCF as the foundation, then the five services in four groups', () => {
     const { container } = render(<ServicesPageClient />);
 
     expect(
@@ -41,6 +41,7 @@ describe('ServicesPageClient', () => {
       'Business Strategy & Systems Alignment',
       'Brand & Experience Design',
       'Web Development & Digital Architecture',
+      'IT Support: Microsoft 365 & Azure',
       'Personal Training & Wellness',
     ]);
 
@@ -58,6 +59,14 @@ describe('ServicesPageClient', () => {
       within(bodySection as HTMLElement).queryByText('Resonance Core Framework™')
     ).toBeNull();
     expect(screen.getByText('Brand & Digital Presence')).toBeInTheDocument();
+    const technologySection = screen
+      .getByText('Technology & Operations')
+      .closest('section');
+    expect(
+      within(technologySection as HTMLElement).getByRole('link', {
+        name: /IT Support: Microsoft 365 & Azure/,
+      })
+    ).toHaveAttribute('href', '/services/it-support');
     expect(screen.getByText('Body & Practice')).toBeInTheDocument();
 
     const strategySection = screen.getByText('Strategy & Leadership').closest('section');

@@ -22,6 +22,10 @@ import { SERVICE_SCROLL_MAPPING } from '../scroll-mapping';
 import { getScrollById } from '../scrolls/scrollsData';
 import { RelatedServices } from './components/related-services';
 import { ServiceScrollSection } from './components/service-scroll-section';
+import { ItSupportDetails } from './components/it-support-details';
+import { WebsiteCarePlans } from './components/website-care-plans';
+import { formatUsd, IT_SUPPORT } from '@/lib/offerings';
+
 import FxRailLayout from '@/theme/components/dsm/FxRailLayout';
 import FxReveal from '@/theme/components/dsm/FxReveal';
 import DesignImage from '@/assets/images/Portfolio1280x1815.jpg';
@@ -30,6 +34,9 @@ import PersonalTrainingImage from '@/assets/images/PersonalTrainingPortrait.jpg'
 import ResonanceCoreImage from '@/assets/images/LifeCoachingResonanceCore.jpg';
 import ConsultingImage from '@/assets/images/ConsultingPortrait.jpg';
 import ServicesFallbackImage from '@/assets/images/OurServices1197x1600.jpg';
+
+/** IT plan user limits, from the offerings catalog (D-025). */
+const IT_USERS = IT_SUPPORT.tiers[0].users!;
 
 /** Left-rail image per service, keyed by service id. */
 const SERVICE_IMAGES: Record<string, { src: string }> = {
@@ -102,6 +109,14 @@ export default function ServiceDetailPage() {
         'Change management and transformation facilitation',
         'Leadership coaching and team dynamics',
       ],
+      'it-support': [
+        'Microsoft 365 administration: people, licenses, passwords, mailboxes, and permissions',
+        'Security setup, two-step sign-in, and alert monitoring',
+        'Hands-on IT support hours every month',
+        'Microsoft 365 data backup and Copilot readiness',
+        'Azure monitoring, cost checks, and security care',
+        'Month-to-month plans, and you always own your accounts',
+      ],
     };
     return featuresMap[serviceId] || [];
   };
@@ -116,6 +131,7 @@ export default function ServiceDetailPage() {
       "Choose the tier that aligns with your brand's current phase, archetype, and unfolding vision.",
     development:
       'Select the program that matches your project scope and technical requirements.',
+    'it-support': `Every plan covers up to ${IT_USERS.included} users and starts with an IT Assessment.`,
   };
 
   const pricingSubtitle =
@@ -127,6 +143,7 @@ export default function ServiceDetailPage() {
       'Additional services can be added for an extra fee. Rush delivery fees apply for expedited timelines.',
     development:
       'Additional services can be added for an extra fee. Rush delivery fees apply for expedited timelines.',
+    'it-support': `Each additional user is ${formatUsd(IT_USERS.extraUserMonthly)}/month. Microsoft 365 licenses are purchased directly from Microsoft and are not included. Teams of more than ${IT_USERS.max} people receive a custom quote.`,
   };
 
   const pricingDisclaimer = pricingDisclaimers[service.id];
@@ -300,7 +317,11 @@ export default function ServiceDetailPage() {
                     showComparisonButton={true}
                     subtitle={pricingSubtitle}
                     firstColumnWidth={
-                      service.id === 'personal-training' ? '26%' : undefined
+                      service.id === 'personal-training'
+                        ? '26%'
+                        : service.id === 'it-support'
+                          ? '20%'
+                          : undefined
                     }
                   />
 
@@ -339,6 +360,37 @@ export default function ServiceDetailPage() {
                 </section>
               </FxReveal>
 
+              <hr
+                style={{
+                  border: 'none',
+                  height: '1px',
+                  backgroundColor: 'var(--fx-border)',
+                }}
+              />
+            </>
+          )}
+
+          {/* IT Support: everything below the plan table (Slice 1) */}
+          {service.id === 'it-support' && (
+            <>
+              {/* Each section reveals on its own (see ItSupportDetails). */}
+              <ItSupportDetails />
+              <hr
+                style={{
+                  border: 'none',
+                  height: '1px',
+                  backgroundColor: 'var(--fx-border)',
+                }}
+              />
+            </>
+          )}
+
+          {/* Development: Website Care Plans (Slice 1) */}
+          {service.id === 'development' && (
+            <>
+              <FxReveal>
+                <WebsiteCarePlans />
+              </FxReveal>
               <hr
                 style={{
                   border: 'none',
