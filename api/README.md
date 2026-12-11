@@ -36,6 +36,36 @@ This directory contains Azure Functions that power backend functionality for the
 - On non-prod environments (including TEST and local DEV) the function exits immediately without doing any work
 - Requires the `ENVIRONMENT` application setting to be set to `prod` in the Azure Static Web App
 
+### Search Summary (`/api/search-summary`)
+
+- `POST { query, ids, sessionId? }` returns a short cited summary of search results; the text comes from the deployed search index by id, never from the browser
+- Off unless `SEARCH_SUMMARY_ENABLED=true`; calls the model through the AI gateway (flow `fluxline-search-summary`)
+- See [AI Gateway](#ai-gateway) below
+
+---
+
+## AI Gateway
+
+`api/lib/ai-gateway` is the one path from a Function to a language model; `api/lib/ai-quota` holds the budgets. New AI Functions must use both.
+
+```js
+const { complete } = require('../lib/ai-gateway');
+const { text, usage, finishReason } = await complete(
+  { flow: 'my-flow', system, messages, maxTokens, timeoutMs },
+  { logger: context.log }
+);
+```
+
+- **Errors** are `AiGatewayError` with `code` = `timeout` | `quota` | `refused` | `upstream` | `disabled`. Map the code to a status; never send the message to the browser.
+- **Upstreams** (`AI_UPSTREAM`): `mock` (default; scripted, no network), `azure` (direct Phi-4 on a Foundry resource via the OpenAI v1 route; refuses to run unless `ENVIRONMENT` is dev or test, and treats a missing or unknown value as PROD), `wynet` (the governance layer every PROD call goes through). Any other value disables AI calls. Phi-4 has no tool calling or JSON mode: send plain text and parse the reply in code.
+- **WYNet contract is provisional**: the request body and response mapping live in `buildWynetRequest` / `mapWynetResponse` (`adapters/wynet.js`) with a fixture in `adapters/__fixtures__/`. Replace both when WYNet publishes its shape.
+- **Behaviour**: 30 s overall deadline per call (`timeoutMs` only shortens it, and covers the quota check and token fetch); WYNet tokens are cached until a minute before expiry; only `system` and `messages[].role/content` go upstream (no user ids, IPs or session ids); logs carry flow, upstream, outcome, latency and token counts only.
+- **Quotas**: every `complete()` call is charged to the global daily budget. HTTP Functions also call `admitTurn({ req, sessionId })` for the per-IP and per-session daily turns and the one-request-in-flight lock, and must call the returned `release()` in a `finally` (locks also expire after 60 s). Counters live in Azure Table storage (`AI_QUOTA_STORAGE`); without it AI features fail closed everywhere except `ENVIRONMENT=dev`, which uses per-process in-memory counters (a deployed dev site should still set `AI_QUOTA_STORAGE`). IPv6 clients are counted per /64.
+- **Client IP**: the right-most `X-Forwarded-For` hop (added by the platform edge), never the client-supplied entries or `x-client-ip`. IPs are stored only as an HMAC under a key derived from `AI_QUOTA_IP_SALT` and the UTC day. Table storage has no TTL: delete old day partitions (`PartitionKey` = `YYYYMMDD`) and stale `lock` rows (their keys include the hashed IP) periodically.
+- **Budget alert**: the monthly spend alert is set on the Azure resource, not in code.
+
+Settings are listed in `ENVIRONMENT_VARIABLES.md`.
+
 ---
 
 ## Contact API Setup
@@ -428,6 +458,9 @@ SMTP_PASS=@Microsoft.KeyVault(SecretUri=https://your-vault.vault.azure.net/secre
 - `contact/function.json` - Contact function binding configuration
 - `ping-warmup/index.js` - CRON keep-warm Azure Function handler (PROD only)
 - `ping-warmup/function.json` - Ping warmup timer trigger binding configuration
+- `search-summary/` - Search summary Azure Function (`index.js`) and its pure helpers (`summary.js`)
+- `lib/ai-gateway/` - AI gateway (`complete()`, adapters, typed errors)
+- `lib/ai-quota/` - AI quota store (Table storage, in-memory for dev), client IP and IP hashing
 - `host.json` - Azure Functions host configuration
 - `package.json` - Dependencies (nodemailer)
 - `local.settings.sample.json` - Template for local development settings
