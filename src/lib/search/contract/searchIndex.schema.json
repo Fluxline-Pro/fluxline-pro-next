@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.fluxline.pro/schemas/search-index.v2.json",
+  "title": "Fluxline ecosystem search index (contract v2)",
+  "description": "Structural schema for search-index.json. The TypeScript validator (validate.ts) is authoritative. Beyond this schema it also checks that each document's site matches the file's site, that each id starts with its record's site:type:, that ids are unique, that dates fall on real calendar days, and that mock documents are rejected when the consuming build is PROD.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "site",
+    "environment",
+    "generatedAt",
+    "documents"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": 2
+    },
+    "site": {
+      "$ref": "#/$defs/site"
+    },
+    "environment": {
+      "enum": ["dev", "test", "prod"]
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})T([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(?:\\.\\d{1,9})?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/document"
+      }
+    }
+  },
+  "if": {
+    "type": "object",
+    "properties": {
+      "environment": {
+        "const": "prod"
+      }
+    },
+    "required": ["environment"]
+  },
+  "then": {
+    "properties": {
+      "documents": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "mock": false
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "site": {
+      "enum": ["fluxline", "store", "cms", "terencewaters", "tri"]
+    },
+    "date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})$"
+        },
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(\\d{4})-(\\d{2})-(\\d{2})T([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(?:\\.\\d{1,9})?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$"
+        }
+      ]
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "site",
+        "type",
+        "title",
+        "path",
+        "excerpt",
+        "headings",
+        "body",
+        "tags",
+        "audience",
+        "source",
+        "contentHash"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(fluxline|store|cms|terencewaters|tri):[a-z]+(?:-[a-z]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "site": {
+          "$ref": "#/$defs/site"
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^[a-z]+(?:-[a-z]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/(?!/)[^\\s?#\\\\\\u0000-\\u001f\\u007f]*(?:#[A-Za-z0-9_-]+)?$",
+          "not": {
+            "pattern": "(^|/)(\\.|%2[eE]){1,2}(/|#|$)"
+          }
+        },
+        "excerpt": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "headings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "publishedAt": {
+          "$ref": "#/$defs/date"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/date"
+        },
+        "audience": {
+          "enum": ["public", "members"]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["system", "ref"],
+          "properties": {
+            "system": {
+              "enum": ["markdown", "sanity", "catalog", "feed"]
+            },
+            "ref": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "contentHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "mock": {
+          "const": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "audience": {
+                "const": "members"
+              }
+            },
+            "required": ["audience"]
+          },
+          "then": {
+            "properties": {
+              "body": {
+                "type": "string",
+                "maxLength": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "site": {
+                "enum": ["fluxline", "cms", "terencewaters", "tri"]
+              }
+            },
+            "required": ["site"]
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^[^#]*/(?:#[A-Za-z0-9_-]+)?$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "site": {
+                "enum": ["store"]
+              }
+            },
+            "required": ["site"]
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?:/|[^#]*[^/#])(?:#[A-Za-z0-9_-]+)?$"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

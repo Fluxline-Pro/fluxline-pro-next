@@ -1,0 +1,44 @@
+{
+  "contractVersion": 2,
+  "site": "cms",
+  "environment": "dev",
+  "generatedAt": "2026-12-10T12:00:00Z",
+  "documents": [
+    {
+      "id": "cms:course:sample-course",
+      "site": "cms",
+      "type": "course",
+      "title": "[Sample] Course",
+      "path": "/courses/sample-course/",
+      "excerpt": "Sample public course description.",
+      "headings": ["Module One"],
+      "body": "Sample plain-text course overview.",
+      "tags": [],
+      "audience": "public",
+      "source": {
+        "system": "sanity",
+        "ref": "course-sample"
+      },
+      "mock": true,
+      "contentHash": "3af398c9527891e305025261c8e5df943018cf907e17a9e233c27eed1a15b4b9"
+    },
+    {
+      "id": "cms:lesson:sample-lesson",
+      "site": "cms",
+      "type": "lesson",
+      "title": "[Sample] Members Lesson",
+      "path": "/courses/sample-course/sample-lesson/",
+      "excerpt": "Sample public teaser for a members-only lesson.",
+      "headings": [],
+      "body": "",
+      "tags": [],
+      "audience": "members",
+      "source": {
+        "system": "sanity",
+        "ref": "lesson-sample"
+      },
+      "mock": true,
+      "contentHash": "5e5d6fc8b27a7e2d5e0e5502fbc243d8d1d50559358d4147e0bcd042aea7e457"
+    }
+  ]
+}

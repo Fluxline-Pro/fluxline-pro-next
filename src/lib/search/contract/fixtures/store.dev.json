@@ -1,0 +1,27 @@
+{
+  "contractVersion": 2,
+  "site": "store",
+  "environment": "dev",
+  "generatedAt": "2026-12-10T12:00:00Z",
+  "documents": [
+    {
+      "id": "store:product:sample-book",
+      "site": "store",
+      "type": "product",
+      "title": "[Sample] Book",
+      "path": "/products/sample-book",
+      "excerpt": "Sample excerpt for a store product.",
+      "headings": [],
+      "body": "Sample plain-text product description.",
+      "tags": ["Books"],
+      "category": "Books",
+      "audience": "public",
+      "source": {
+        "system": "catalog",
+        "ref": "sample-sku-1"
+      },
+      "mock": true,
+      "contentHash": "8c7eee54166b087ace51b838c9ed75621c39502d2f622288ab20148277d99416"
+    }
+  ]
+}

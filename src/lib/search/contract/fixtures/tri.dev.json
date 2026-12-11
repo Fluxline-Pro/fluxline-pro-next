@@ -1,0 +1,27 @@
+{
+  "contractVersion": 2,
+  "site": "tri",
+  "environment": "dev",
+  "generatedAt": "2026-12-10T12:00:00Z",
+  "documents": [
+    {
+      "id": "tri:episode:sample-episode",
+      "site": "tri",
+      "type": "episode",
+      "title": "[Sample] Episode",
+      "path": "/episodes/sample-episode/",
+      "excerpt": "Sample excerpt for an episode.",
+      "headings": [],
+      "body": "Sample plain-text episode notes.",
+      "tags": ["Sample"],
+      "publishedAt": "2026-02-10",
+      "audience": "public",
+      "source": {
+        "system": "feed",
+        "ref": "sample-episode-guid"
+      },
+      "mock": true,
+      "contentHash": "a294968285fc17facec712fb7441568ab6794c0eff1a6c621548e3fcb9e569b6"
+    }
+  ]
+}
