@@ -124,7 +124,7 @@ export default async function ServiceDetailLayout({
     },
     areaServed: {
       '@type': 'Place',
-      name: 'Worldwide',
+      name: service.areaServed ?? 'Worldwide',
     },
     serviceType: service.title,
   };

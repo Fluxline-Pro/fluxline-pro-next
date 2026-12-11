@@ -8,6 +8,7 @@ export type ServiceKey =
   | 'it_consulting'
   | 'graphic_design'
   | 'web_development'
+  | 'it_support'
   | 'resonance_coaching'
   | 'podcast_guest'
   | 'help_me_choose';

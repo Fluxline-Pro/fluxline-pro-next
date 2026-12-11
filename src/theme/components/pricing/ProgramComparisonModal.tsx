@@ -4,7 +4,11 @@ import React from 'react';
 import { Modal } from '@/components/Modal';
 import { Typography } from '@/theme/components/typography';
 import { FormButton } from '@/theme/components/form/FormButton';
-import type { ServicePricingData } from '@/app/services/types';
+import type {
+  ComparisonValue,
+  ServicePricingData,
+} from '@/app/services/types';
+import { featureToKey } from '@/app/services/program-tiers';
 
 interface ProgramComparisonModalProps {
   isOpen: boolean;
@@ -12,7 +16,7 @@ interface ProgramComparisonModalProps {
   pricingData: ServicePricingData;
 }
 
-type FeatureValue = boolean | string | undefined;
+type FeatureValue = ComparisonValue | undefined;
 
 type FeatureStatus = {
   kind: 'included' | 'excluded' | 'partial' | 'addon';
@@ -22,11 +26,11 @@ type FeatureStatus = {
   note?: string;
 };
 
-/** Convert a feature name to its key in the comparison map. */
-const featureToKey = (featureName: string): string =>
-  featureName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 function getStatus(value: FeatureValue): FeatureStatus {
+  if (typeof value === 'object') {
+    return { kind: 'included', label: 'Included', note: value.note };
+  }
   if (typeof value === 'string') {
     if (value.toLowerCase().includes('available as add-on')) {
       return { kind: 'addon', label: 'Available as add-on', note: value };
@@ -311,7 +315,7 @@ export const ProgramComparisonModal: React.FC<ProgramComparisonModalProps> = ({
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  {activeTier.monthlyRate}
+                  {activeTier.priceLabel}
                 </p>
               </div>
               <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>

@@ -16,8 +16,7 @@ export const SERVICE_OPTIONS: ServiceOption[] = [
   {
     key: 'it_consulting',
     label: 'Business Strategy & Systems Alignment',
-    description:
-      'Technology strategy, system audits, and digital transformation.',
+    description: 'Strategy, operations, and systems design for your business.',
     icon: 'Lightbulb',
   },
   {
@@ -32,6 +31,13 @@ export const SERVICE_OPTIONS: ServiceOption[] = [
     label: 'Web Development & Digital Architecture',
     description: 'Custom websites, web apps, and modern digital experiences.',
     icon: 'Code',
+  },
+  {
+    key: 'it_support',
+    label: 'IT Support: Microsoft 365 & Azure',
+    description:
+      'Monthly Microsoft 365 support, security, and hands-on IT help.',
+    icon: 'Settings',
   },
   {
     key: 'resonance_coaching',
@@ -287,6 +293,80 @@ export const QUESTION_SETS: Record<ServiceKey | 'generic', QuestionSet> = {
         type: 'dropdown',
         options: BUDGET_OPTIONS,
         required: true,
+      },
+    ],
+  },
+  it_support: {
+    serviceKey: 'it_support',
+    questions: [
+      {
+        id: 'it_need',
+        label: 'What do you need help with most?',
+        type: 'dropdown',
+        options: [
+          { key: 'setup', text: 'Setting up from scratch' },
+          { key: 'move', text: 'Moving to Microsoft 365' },
+          { key: 'monthly', text: 'Ongoing monthly support' },
+          { key: 'security', text: 'Security concerns' },
+          { key: 'one_time', text: 'A one-time fix' },
+        ],
+        required: true,
+      },
+      {
+        id: 'it_platform',
+        label: 'What do you use for email and files today?',
+        type: 'dropdown',
+        options: [
+          { key: 'microsoft_365', text: 'Microsoft 365' },
+          { key: 'google_workspace', text: 'Google Workspace' },
+          { key: 'web_host', text: 'Email through my web host' },
+          { key: 'nothing', text: 'Nothing yet' },
+          { key: 'not_sure', text: 'Not sure' },
+        ],
+        required: true,
+      },
+      {
+        id: 'it_people',
+        label: 'How many people need support?',
+        type: 'dropdown',
+        options: [
+          { key: '1', text: 'Just me' },
+          { key: '2_5', text: '2–5' },
+          { key: '6_10', text: '6–10' },
+          { key: '11_50', text: '11–50' },
+          { key: '51_plus', text: '51 or more' },
+        ],
+        required: true,
+      },
+      {
+        id: 'it_azure',
+        label: 'Do you use Azure?',
+        type: 'dropdown',
+        options: [
+          { key: 'yes', text: 'Yes' },
+          { key: 'planning', text: 'Planning to' },
+          { key: 'no', text: 'No' },
+          { key: 'not_sure', text: 'Not sure' },
+        ],
+        required: true,
+      },
+      {
+        id: 'it_us_based',
+        label: 'Is your business based in the United States?',
+        type: 'dropdown',
+        options: [
+          { key: 'yes', text: 'Yes' },
+          { key: 'no', text: 'No' },
+        ],
+        required: true,
+      },
+      {
+        id: 'it_notes',
+        label: 'Anything else we should know?',
+        type: 'textarea',
+        placeholder:
+          'Optional — e.g. recent issues, devices, or compliance requirements.',
+        required: false,
       },
     ],
   },
