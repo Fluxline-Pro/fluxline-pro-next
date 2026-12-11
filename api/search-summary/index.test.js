@@ -10,7 +10,7 @@ const { resetIndexCache } = require('./summary');
 const { resetQuotaState } = require('../lib/ai-quota');
 const { clearAiEnv, jsonResponse } = require('../lib/ai-gateway/testUtils');
 
-const INDEX_URL = 'https://www.fluxline.pro/search-index.json';
+const INDEX_URL = 'https://www.fluxline.pro/search/ecosystem-index.json';
 const AZURE_URL =
   'https://example.services.ai.azure.com/openai/v1/chat/completions';
 const ALLOWED_ORIGIN = 'https://www.fluxline.pro';
@@ -19,6 +19,9 @@ const SESSION = '2f1c5a0e-6b1d-4c8e-9a4f-0d3b7e2c1a90';
 
 const INDEX = {
   contractVersion: 2,
+  environment: 'test',
+  generatedAt: '2026-12-10T12:00:00Z',
+  sites: [],
   documents: [
     {
       id: 'fluxline:page:window-of-choice',
@@ -49,7 +52,7 @@ const ENV_KEYS = [
 function stubFetch({ index = INDEX, indexStatus = 200, azure } = {}) {
   global.fetch = jest.fn(async (url, init) => {
     if (url === AZURE_URL && azure) return azure(JSON.parse(init.body), init);
-    if (url.endsWith('/search-index.json'))
+    if (url.endsWith('/search/ecosystem-index.json'))
       return jsonResponse(index, indexStatus);
     throw new Error(`unexpected fetch ${url}`);
   });

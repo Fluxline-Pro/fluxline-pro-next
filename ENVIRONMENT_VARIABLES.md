@@ -116,7 +116,7 @@ All AI features are off by default and stay off in PROD. Leave credentials empty
 | `AI_QUOTA_SESSION_TURNS` / `AI_QUOTA_IP_DAILY` / `AI_QUOTA_GLOBAL_DAILY` | Turns per session per day, per IP per day, and model calls per day across all flows | `10` / `20` / `1000` |
 | `AI_CLIENT_IP_HEADER` | Header holding the client IP (right-most hop is used) | `x-forwarded-for` |
 | `SEARCH_SUMMARY_ENABLED` | `true` turns on `/api/search-summary` | off |
-| `SEARCH_INDEX_URL` | Deployed `/search-index.json` the summary reads (falls back to `SITE_URL`) | empty |
+| `SEARCH_INDEX_URL` | Deployed merged search index the summary reads (default `${SITE_URL}/search/ecosystem-index.json`) | empty |
 
 ## Setup Instructions
 

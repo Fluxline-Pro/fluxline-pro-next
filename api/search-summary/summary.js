@@ -130,9 +130,11 @@ function bestPassage(body, query) {
 // ---------------------------------------------------------------------------
 
 /**
- * The index shape check, in one place. Accepts the merged index the site
- * serves: contract v2 (`docs/search/CONTRACT.md`), `{ contractVersion: 2,
- * documents: SearchDocument[] }`. Returns a Map by id.
+ * The index shape check, in one place. Reads the merged ecosystem index the
+ * site serves at `/search/ecosystem-index.json` (`SearchMergedIndex` in
+ * src/lib/search/types.ts): `{ contractVersion: 2, environment, generatedAt,
+ * sites, documents }`, where documents are contract v2 records from every
+ * site. Only `documents` is used. Returns a Map by id.
  */
 function parseIndex(json) {
   if (!json || json.contractVersion !== 2 || !Array.isArray(json.documents)) {

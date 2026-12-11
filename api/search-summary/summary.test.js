@@ -51,7 +51,13 @@ const DOCS = [
     body: 'Each RCF concept with the episodes that explore it.',
   },
 ];
-const INDEX = { contractVersion: 2, documents: DOCS };
+const INDEX = {
+  contractVersion: 2,
+  environment: 'test',
+  generatedAt: '2026-12-10T12:00:00Z',
+  sites: [],
+  documents: DOCS,
+};
 const byId = new Map(DOCS.map((doc) => [doc.id, doc]));
 
 describe('RequestSchema (FR-17)', () => {
@@ -155,7 +161,7 @@ describe('bestPassage', () => {
 });
 
 describe('index loading', () => {
-  const URL = 'https://www.fluxline.pro/search-index.json';
+  const URL = 'https://www.fluxline.pro/search/ecosystem-index.json';
   beforeEach(resetIndexCache);
 
   it('accepts contract v2 and rejects other shapes', () => {

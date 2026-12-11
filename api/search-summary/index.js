@@ -21,7 +21,7 @@
  *
  * Environment:
  *   SEARCH_SUMMARY_ENABLED   'true' turns the summary on (default off everywhere)
- *   SEARCH_INDEX_URL         deployed /search-index.json (falls back to SITE_URL)
+ *   SEARCH_INDEX_URL         deployed merged index /search/ecosystem-index.json (falls back to SITE_URL)
  *   plus the AI_* gateway and quota settings (api/README.md)
  */
 
@@ -79,7 +79,7 @@ function getIndexUrl() {
   const siteUrl = String(process.env.SITE_URL || '')
     .trim()
     .replace(/\/+$/, '');
-  return siteUrl ? `${siteUrl}/search-index.json` : null;
+  return siteUrl ? `${siteUrl}/search/ecosystem-index.json` : null;
 }
 
 /** Parses the body whether the host delivered it as an object or a string. */
