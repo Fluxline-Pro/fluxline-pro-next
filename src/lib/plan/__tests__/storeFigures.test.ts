@@ -3,7 +3,7 @@
  * the date (before or after pre-order pricing ends), store lines, totals, and
  * suggestions that touch a store product carry no dollar amount.
  */
-import { OFFERINGS, type Offering } from '../../offerings';
+import { OFFERINGS, PREORDER_ENDS, type Offering } from '../../offerings';
 import { estimate, suggest } from '../index';
 import type { PlanContext, PlanItem, Suggestion } from '../index';
 
@@ -69,7 +69,7 @@ const IDENTITY_PLANS: PlanItem[][] = [
 
 const STORE_PLANS = storeOfferings.flatMap(storePlans);
 const PLANS = [...STORE_PLANS, ...RULE_PLANS, ...IDENTITY_PLANS];
-const PREORDER_ENDS_AT = Date.parse('2027-01-16T00:00:00Z');
+const PREORDER_ENDS_AT = Date.parse(`${PREORDER_ENDS}T00:00:00Z`);
 
 const touchesStore = (s: Suggestion): boolean => {
   const a = s.action;
@@ -95,33 +95,37 @@ describe.each(DATES)('store products on %s', (iso) => {
       identity: { stuck: 'yes', community: true },
     },
   });
-  const fired = new Set<number>();
+  const PERSONAS = ['individual', 'solopreneur'] as const;
 
-  it.each(['individual', 'solopreneur'] as const)(
-    'carry no figure for %s plans',
-    (persona) => {
-      for (const items of PLANS) {
-        const est = estimate({ items }, ctx(persona));
-        const store = est.lines.filter((l) => l.channel === 'store');
-        for (const line of store) {
-          expect(line.amount).toBeUndefined();
-          expect(line.priceText).toBe(SEE_STORE);
-          expect(`${line.label} ${line.detail ?? ''}`).not.toMatch(FIGURE);
-        }
-        expect(Object.keys(est.totals)).toEqual([
-          'oneTime',
-          'monthly',
-          'firstYear',
-        ]);
-        for (const s of suggest({ items }, ctx(persona), { limit: 99 })) {
-          if (!touchesStore(s)) continue;
-          fired.add(s.ruleId);
-          expect(`${s.title} ${s.because}`).not.toMatch(FIGURE);
-          expect(s.priceText).toBe(SEE_STORE);
-        }
+  /** Checks every plan for figures; returns the store rules that fired. */
+  function sweep(persona: PlanContext['persona']): Set<number> {
+    const fired = new Set<number>();
+    for (const items of PLANS) {
+      const est = estimate({ items }, ctx(persona));
+      const store = est.lines.filter((l) => l.channel === 'store');
+      for (const line of store) {
+        expect(line.amount).toBeUndefined();
+        expect(line.priceText).toBe(SEE_STORE);
+        expect(`${line.label} ${line.detail ?? ''}`).not.toMatch(FIGURE);
+      }
+      expect(Object.keys(est.totals)).toEqual([
+        'oneTime',
+        'monthly',
+        'firstYear',
+      ]);
+      for (const s of suggest({ items }, ctx(persona), { limit: 99 })) {
+        if (!touchesStore(s)) continue;
+        fired.add(s.ruleId);
+        expect(`${s.title} ${s.because}`).not.toMatch(FIGURE);
+        expect(s.priceText).toBe(SEE_STORE);
       }
     }
-  );
+    return fired;
+  }
+
+  it.each(PERSONAS)('carry no figure for %s plans', (persona) => {
+    sweep(persona);
+  });
 
   it('add nothing to the totals for store-only plans', () => {
     const zero = { min: 0, max: 0 };
@@ -141,6 +145,7 @@ describe.each(DATES)('store products on %s', (iso) => {
     const preorder = [19, 20, 21, 22, 23];
     const expected =
       Date.parse(iso) < PREORDER_ENDS_AT ? [...always, ...preorder] : always;
+    const fired = new Set(PERSONAS.flatMap((p) => [...sweep(p)]));
     expect([...fired].sort((a, b) => a - b)).toEqual(expected);
   });
 });
