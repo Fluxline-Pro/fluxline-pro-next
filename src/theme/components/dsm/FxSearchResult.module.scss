@@ -1,0 +1,102 @@
+// FxSearchResult — one search hit.
+// DSM tokens only. The card itself is FxCard (raised, interactive).
+
+@use './fxBookingMixins' as *;
+
+.card {
+  // Anchors the stretched title link.
+  position: relative;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fx-space-xs);
+  margin-bottom: var(--fx-space-s);
+}
+
+.title {
+  margin: 0 0 var(--fx-space-xs);
+  font-family: var(--fx-font);
+  font-size: var(--fx-article-h3);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: var(--fx-heading-tracking);
+  color: var(--fx-text-heading);
+}
+
+.link {
+  text-decoration: none;
+
+  // Beat the global `a:hover` colour: DSM cards show hover with the border and
+  // lift (FxCard), not a title colour change.
+  &,
+  &:hover,
+  &:visited {
+    color: inherit;
+  }
+
+  // Stretch the link over the whole card: one tab stop, one accessible name
+  // (the title), and the entire card is clickable.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--fx-radius-card);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid var(--fx-accent);
+    outline-offset: 2px;
+  }
+}
+
+.externalIcon {
+  display: inline-block;
+  margin-left: var(--fx-space-xxs);
+  vertical-align: -1px;
+  color: var(--fx-text-soft);
+}
+
+.visuallyHidden {
+  @include visually-hidden;
+}
+
+.snippet {
+  margin: 0 0 var(--fx-space-xs);
+  font-family: var(--fx-font);
+  font-size: var(--fx-body-sm-size);
+  line-height: var(--fx-body-sm-leading);
+  color: var(--fx-text-body);
+  // Keep the snippet small — two lines at most.
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.mark {
+  background: var(--fx-teal-bg);
+  color: var(--fx-text-bright);
+  border-radius: 3px;
+  padding: 0 2px;
+  // A teal underline as well as the tint: visible in every colour mode (the
+  // high-contrast tint is transparent) and not colour-only (WCAG 1.4.1).
+  box-shadow: inset 0 -2px 0 var(--fx-teal);
+}
+
+.url {
+  margin: 0;
+  font-family: var(--fx-font-mono);
+  font-size: var(--fx-meta-size);
+  // `--fx-text-muted`, not `--fx-text-faint`: faint is 3.5:1 on white in the
+  // light theme (WCAG AA needs 4.5:1 for this size).
+  color: var(--fx-text-muted);
+  overflow-wrap: anywhere;
+}

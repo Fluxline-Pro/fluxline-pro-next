@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { safeJsonLdStringify } from '@/utils/jsonLd';
 import { isProduction } from '@/lib/environment';
+import { ANALYTICS_ALLOWED_HERE_JS } from '@/lib/analyticsExclusions';
 
 // Providers wrapper
 import { Providers } from './providers';
@@ -149,16 +150,18 @@ export default function RootLayout({
             `,
           }}
         />
-        {/* Google Tag Manager — loaded after Consent Mode defaults are set above */}
+        {/* Google Tag Manager — loaded after Consent Mode defaults are set
+            above, and not on pages whose URL carries a search query
+            (src/lib/analyticsExclusions.ts). */}
         {GTM_ID && (
           <script
             id='gtm-script'
             dangerouslySetInnerHTML={{
-              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+              __html: `if(${ANALYTICS_ALLOWED_HERE_JS}){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');`,
+})(window,document,'script','dataLayer','${GTM_ID}');}`,
             }}
           />
         )}

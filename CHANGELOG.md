@@ -8,12 +8,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Ecosystem search, in dev and test builds only (off in PROD) (#466): a header search icon and a `/search/` results page that search fluxline.pro's pages, posts, portfolio, case studies, press releases, books and Support Center articles in the browser, built at deploy time into `/search-index.json` (search document contract v2, `docs/search/CONTRACT.md`) and validated during the build. Store, CMS, TerenceWaters.com and TheResonantIdentity.com results come from sample data until those sites publish their own indexes.
 - Support Center at `/support`: browse by topic, search, and article pages built at deploy time from public Sanity `supportArticle` content, with a footer link, sitemap entries and a "Still Need Help?" contact band (#453). Builds empty until `SANITY_PROJECT_ID` is set; see `docs/SUPPORT_CENTER.md` and `ENVIRONMENT_VARIABLES.md`.
 - "I Want to Be a Guest on The Resonant Identity Podcast" as a Book a Conversation service option, with its own step-2 question ("What would you like to discuss on the show?"). A `?service=<key>` query param on `/book/` (e.g. `/book/?service=podcast_guest`) pre-selects a service when the dialog opens, so entry links from terencewaters.com and theresonantidentity.com land with the option already checked. `/contact/` links to it directly.
 - `/api/lead-status?itemId=` — a read-only polling endpoint the booking flow uses to learn when TidyCal's webhook (`/api/tidycal-webhook`) has recorded a booking, returning only `{ confirmed: boolean }`.
 
 ### Changed
 
+- Analytics never sees search queries (#466): GA page views drop the `q` parameter from the path, location and referrer everywhere; GA is switched off on `/search/` (before the header search navigates there, and on Back/Forward); and Google Tag Manager does not load on a page load of `/search/`.
 - Newsletter unsubscribe (`/api/newsletter-unsubscribe`) keeps the Email Distribution List row and marks it: `Status` = `Unsubscribed` and `UnsubscribedAt` = the time of the request, instead of deleting it. Fluxline Books reads those two columns to honour unsubscribes. Re-subscribing (`/api/newsletter-subscribe`) clears both columns on the existing row. Column names default to `Status` and `UnsubscribedAt`; override with `SHAREPOINT_STATUS_FIELD` / `SHAREPOINT_UNSUBSCRIBED_AT_FIELD`. The `Status` check is case-insensitive and ignores surrounding spaces, so a hand-typed `unsubscribed` still counts, and reactivation is logged as such.
 
 ### Fixed
