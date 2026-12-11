@@ -25,7 +25,7 @@ export const RCF_BOOK_SLUG = 'resonance-core-framework';
 
 /** Lede under the page heading. */
 export const RCF_LEDE =
-  'The book and companion workbook that put The Resonance Core Framework™ in your hands. Both are in final production.';
+  'The book and companion workbook that put The Resonance Core Framework™ in your hands. Volume 1 is in final production.';
 
 /**
  * What will be offered alongside the book. Mirrors the storefront catalog —

@@ -14,7 +14,7 @@ describe('PreorderBar', () => {
     ).toBeInTheDocument();
     expect(
       within(bar).getByText(
-        'Expected release: late February to mid-March 2027 (subject to change)'
+        'Expected release: Volume 1 on December 21, 2026'
       )
     ).toBeInTheDocument();
   });
