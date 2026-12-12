@@ -49,7 +49,7 @@ describe('getSearchSiteOrigin', () => {
         'https://flx-next-test.fluxline.pro',
         'https://test-store.fluxline.pro',
         'https://cms-test.fluxline.pro',
-        'https://terencewaters.com',
+        'https://tw-next-test.terencewaters.com',
         'https://tri-test.theresonantidentity.com',
       ]);
     }

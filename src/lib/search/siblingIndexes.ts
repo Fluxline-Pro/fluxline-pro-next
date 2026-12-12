@@ -21,6 +21,22 @@ import {
 } from './contract/validate';
 import { getSearchSiteOrigin } from './sites';
 
+/**
+ * The platform `fetch`, not Next's patched one. Inside a static route the
+ * patched fetch either caches responses in `.next/cache` (stale sibling
+ * indexes across builds) or, with `cache: 'no-store'`, turns the route
+ * dynamic and breaks the export. Next keeps the original on
+ * `_nextOriginalFetch`. That is an internal: if a Next upgrade drops it, the
+ * fallback is the patched fetch, which caches responses in `.next/cache`, so
+ * re-check sibling freshness after upgrading Next.
+ */
+export function platformFetch(): typeof fetch {
+  const patched = globalThis.fetch as typeof fetch & {
+    _nextOriginalFetch?: typeof fetch;
+  };
+  return patched._nextOriginalFetch ?? patched;
+}
+
 /** Longest a sibling may take to answer before it is left out. */
 export const SIBLING_FETCH_TIMEOUT_MS = 10_000;
 
@@ -30,7 +46,7 @@ export const SIBLING_SITES: SearchSite[] = SEARCH_SITES.filter(
 );
 
 export interface SiblingFetchOptions {
-  /** Defaults to the global `fetch`; injectable for tests. */
+  /** Defaults to `platformFetch()` (Next's unpatched fetch); injectable for tests. */
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
   warn?: (message: string) => void;
@@ -63,8 +79,7 @@ export async function fetchSiblingIndex(
 
   let json: unknown;
   try {
-    const response = await (fetchImpl ?? fetch)(url, {
-      cache: 'no-store',
+    const response = await (fetchImpl ?? platformFetch())(url, {
       signal: AbortSignal.timeout(timeoutMs),
       headers: { accept: 'application/json' },
     });
