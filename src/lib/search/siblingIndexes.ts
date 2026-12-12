@@ -37,8 +37,15 @@ export function platformFetch(): typeof fetch {
   return patched._nextOriginalFetch ?? patched;
 }
 
-/** Longest a sibling may take to answer before it is left out. */
-export const SIBLING_FETCH_TIMEOUT_MS = 10_000;
+/**
+ * Longest one attempt may take. Generous because a hybrid sibling app (the
+ * store) cold-starts on its first request after idle.
+ */
+export const SIBLING_FETCH_TIMEOUT_MS = 22_000;
+
+/** Attempts per sibling (one retry), and the pause before the retry. The worst case per sibling is about 2 × 22 s + 1 s = 45 s; siblings run in parallel. Keep it well under Next's 60 s static page generation limit (the index route fails the export past it). */
+export const SIBLING_FETCH_ATTEMPTS = 2;
+export const SIBLING_RETRY_DELAY_MS = 1_000;
 
 /** The sites fetched from their origins (fluxline.pro is built locally). */
 export const SIBLING_SITES: SearchSite[] = SEARCH_SITES.filter(
@@ -48,7 +55,10 @@ export const SIBLING_SITES: SearchSite[] = SEARCH_SITES.filter(
 export interface SiblingFetchOptions {
   /** Defaults to `platformFetch()` (Next's unpatched fetch); injectable for tests. */
   fetchImpl?: typeof fetch;
+  /** Per attempt. */
   timeoutMs?: number;
+  attempts?: number;
+  retryDelayMs?: number;
   warn?: (message: string) => void;
 }
 
@@ -68,6 +78,8 @@ export async function fetchSiblingIndex(
   {
     fetchImpl,
     timeoutMs = SIBLING_FETCH_TIMEOUT_MS,
+    attempts = SIBLING_FETCH_ATTEMPTS,
+    retryDelayMs = SIBLING_RETRY_DELAY_MS,
     warn = console.warn,
   }: SiblingFetchOptions = {}
 ): Promise<{ file: SearchIndexFile } | { reason: string }> {
@@ -77,21 +89,37 @@ export async function fetchSiblingIndex(
     return { reason };
   };
 
+  // Timeouts, network errors and 5xx (a cold start, a deploy in progress) are
+  // retried; a 4xx or a body that isn't JSON won't change on a second try.
   let json: unknown;
-  try {
-    const response = await (fetchImpl ?? platformFetch())(url, {
-      signal: AbortSignal.timeout(timeoutMs),
-      headers: { accept: 'application/json' },
-    });
-    if (!response.ok) return skip(`HTTP ${response.status}`);
-    json = await response.json();
-  } catch (error) {
-    const name = error instanceof Error ? error.name : '';
-    return skip(
-      name === 'TimeoutError' || name === 'AbortError'
-        ? `No answer within ${timeoutMs} ms`
-        : `Unreachable or not JSON: ${error instanceof Error ? error.message : String(error)}`
-    );
+  for (let attempt = 1; ; attempt++) {
+    let retryable: boolean;
+    let reason: string;
+    try {
+      const response = await (fetchImpl ?? platformFetch())(url, {
+        signal: AbortSignal.timeout(timeoutMs),
+        headers: { accept: 'application/json' },
+      });
+      if (response.ok) {
+        json = await response.json();
+        break;
+      }
+      retryable = response.status >= 500;
+      reason = `HTTP ${response.status}`;
+    } catch (error) {
+      const name = error instanceof Error ? error.name : '';
+      const message = error instanceof Error ? error.message : String(error);
+      if (name === 'TimeoutError' || name === 'AbortError') {
+        retryable = true;
+        reason = `No answer within ${timeoutMs} ms`;
+      } else {
+        // A body that arrived but isn't JSON is a SyntaxError: not retried.
+        retryable = name !== 'SyntaxError';
+        reason = `Unreachable or not JSON: ${message}`;
+      }
+    }
+    if (!retryable || attempt >= attempts) return skip(reason);
+    await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
   }
 
   const { valid, errors } = validateSearchIndexFile(json, {

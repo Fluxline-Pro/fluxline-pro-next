@@ -379,12 +379,15 @@ export async function buildMergedIndex({
   };
   if (!isSearchEnabled(environment)) return merged;
 
+  // Start the sibling fetches first so they overlap with building our own file
+  // (the route has a 60 s static generation limit).
+  const siblingsPending = siblingIndexes
+    ? Promise.resolve(siblingIndexes)
+    : environment === 'dev'
+      ? Promise.resolve(MOCK_SIBLING_INDEXES)
+      : loadSiblingIndexes(environment, { warn }).then((r) => r.files);
   const own = await buildFluxlineIndex({ now, environment });
-  const siblings =
-    siblingIndexes ??
-    (environment === 'dev'
-      ? MOCK_SIBLING_INDEXES
-      : (await loadSiblingIndexes(environment, { warn })).files);
+  const siblings = await siblingsPending;
 
   const seen = new Set<string>();
   const add = (file: SearchIndexFile) => {
