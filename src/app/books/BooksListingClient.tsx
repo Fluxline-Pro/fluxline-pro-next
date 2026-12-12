@@ -640,7 +640,7 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
       <FxReveal>
         <FxCTABand
           title='Want to know when it lands?'
-          body={`${RCF_RELEASE_LINE} Pre-orders are open on the Fluxline Store. Join the TRI Newsletter and we'll let you know the moment they're available. Book launch updates included. No spam, ever.`}
+          body={`${RCF_RELEASE_LINE} Pre-orders are open on the Fluxline Store; join the TRI Newsletter for launch updates.`}
           secondaryLabel='Explore Our Services →'
           secondaryHref='/services'
         >
