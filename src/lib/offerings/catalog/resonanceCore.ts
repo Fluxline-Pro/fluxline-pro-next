@@ -2,28 +2,102 @@ import type { DatedPrice, Offering } from '../types';
 import { REGIONS, US_REGIONS } from '../types';
 
 /**
- * When pre-order pricing ends. The press release says it "runs through
- * January 15, 2027", so the window closes at the start of January 16 (UTC).
- * Dates in schedules are exclusive end dates.
+ * When pre-order pricing ends. Pre-order pricing runs through January 4, 2027
+ * (23:59 Denver) and regular prices apply from January 5, 2027. Dates in
+ * schedules are exclusive end dates at midnight UTC, so the window closes at
+ * the start of January 5 (UTC), about 7 hours before 23:59 Denver. Dates are
+ * whole days, so this is the closest boundary that is not late.
  */
-export const PREORDER_ENDS = '2027-01-16';
+export const PREORDER_ENDS = '2027-01-05';
+
+/** Label shown on the pre-order window of every dated store price. */
+const PREORDER_LABEL = 'Pre-order price through January 4, 2027';
 
 /**
- * A store price that holds until pre-order pricing ends, then defers to the
- * store. PLACEHOLDER (F-016): the regular price after pre-order is unknown.
+ * A store price that holds until pre-order pricing ends, then moves to the
+ * regular price. A regular price of `undefined` defers to the store.
  *
- * Store figures here are the published pre-order prices, kept as data for the
- * plan engine. This site never displays them: store items always read "See
- * price on the Fluxline Store" with a link (`describeItemPrice`).
+ * Store figures here are kept as data for the plan engine. This site never
+ * displays them: store items always read "See price on the Fluxline Store"
+ * with a link (`describeItemPrice`).
  */
-const preorderThenStore = (amount: number): readonly DatedPrice[] => [
+const preorderThenRegular = (
+  preorder: number,
+  regular?: number
+): readonly DatedPrice[] => [
   {
-    price: { kind: 'fixed', amount },
+    price: { kind: 'fixed', amount: preorder },
     until: PREORDER_ENDS,
-    label: 'Pre-order price through January 15, 2027',
+    label: PREORDER_LABEL,
   },
-  { price: { kind: 'see-store' }, from: PREORDER_ENDS },
+  {
+    price:
+      regular === undefined
+        ? { kind: 'see-store' }
+        : { kind: 'fixed', amount: regular },
+    from: PREORDER_ENDS,
+  },
 ];
+
+/** Date the audiobooks become available, sold direct on Fluxline. */
+export const AUDIOBOOKS_AVAILABLE = '2027-01-04';
+
+/**
+ * Editions sold outside the Fluxline Store, on Amazon and other retailers.
+ * Informational: they are not plan items, and the Fluxline Store does not
+ * sell them.
+ */
+export interface RetailEdition {
+  id: string;
+  name: string;
+  /** Retail price in US dollars. */
+  amount: number;
+  seller: string;
+  /** The retail listing, when one is live. */
+  url?: string;
+  live: boolean;
+}
+
+const KINDLE_URL = 'https://www.amazon.com/dp/B0HVDX7BK4';
+const PRINT_URL = 'https://www.amazon.com/dp/B0HVGN29FL';
+
+export const RETAIL_EDITIONS: readonly RetailEdition[] = [
+  {
+    id: 'kindle',
+    name: 'Kindle eBook',
+    amount: 12.99,
+    seller: 'Amazon',
+    url: KINDLE_URL,
+    live: true,
+  },
+  {
+    // Shares the Kindle listing once live; it is not live yet.
+    id: 'softcover-bw',
+    name: 'Softcover (black and white)',
+    amount: 34.99,
+    seller: 'Amazon (KDP)',
+    live: false,
+  },
+  {
+    id: 'softcover-color',
+    name: 'Softcover (color)',
+    amount: 89.99,
+    seller: 'Amazon (IngramSpark)',
+    url: PRINT_URL,
+    live: true,
+  },
+  {
+    id: 'hardcover-color',
+    name: 'Hardcover (color)',
+    amount: 109.99,
+    seller: 'Amazon (IngramSpark)',
+    url: PRINT_URL,
+    live: true,
+  },
+];
+
+/** The Volume 1 audiobook costs more on Audible, INaudio, and ACX. */
+export const VOLUME_1_AUDIOBOOK_RETAIL_AMOUNT = 29.99;
 
 /**
  * Fluxline Store pages. PLACEHOLDERS (F-018) until the store's product links
@@ -72,7 +146,7 @@ export const RESONANCE_CORE_COACHING: Offering = {
       price: { kind: 'fixed', amount: 1500 },
       includes: [
         '12 weekly one-on-one sessions',
-        'The Complete Bundle (audiobook, eBook, and workbook)',
+        'The Complete Bundle (audiobook series, series eBook, and workbook)',
       ],
       timelineWeeks: { min: 12, max: 12 },
     },
@@ -108,7 +182,7 @@ export const IDENTITY_IN_MOTION: Offering = {
     },
   ],
   notes: [
-    '$49 when added to a book pre-order, through January 15, 2027.',
+    '$49 when added to a book pre-order, through January 4, 2027.',
     'Begins after the book is released.',
   ],
   decisions: ['D-014', 'D-040', 'D-041'],
@@ -246,20 +320,42 @@ export const RESONANCE_CORE_PRODUCTS: Offering = {
   },
   tiers: [
     {
+      id: 'ebook-volume-1',
+      group: 'Digital editions',
+      storePath: STORE_BOOK,
+      name: 'Volume 1 eBook',
+      idealFor: 'Volume 1 on any device; released December 21, 2026',
+      // The regular price after pre-order is not set yet: defers to the store.
+      price: preorderThenRegular(19.99),
+    },
+    {
       id: 'ebook',
       group: 'Digital editions',
       storePath: STORE_BOOK,
-      name: 'eBook',
-      idealFor: 'Reading on any device',
-      price: preorderThenStore(34.99),
+      name: 'Series eBook (Volumes 1-3)',
+      idealFor: 'Reading the whole series on any device',
+      price: preorderThenRegular(44.99, 49.99),
+    },
+    {
+      id: 'audiobook-volume-1',
+      group: 'Digital editions',
+      storePath: STORE_BOOK,
+      name: 'Volume 1 audiobook',
+      idealFor: 'Listening to Volume 1, narrated by the author',
+      price: { kind: 'fixed', amount: 24.99 },
+      notes: [
+        'Available January 4, 2027.',
+        'Sold direct on Fluxline only. It costs more on Audible, INaudio, and ACX.',
+      ],
     },
     {
       id: 'audiobook',
       group: 'Digital editions',
       storePath: STORE_BOOK,
-      name: 'Audiobook',
-      idealFor: 'Listening, narrated by the author',
-      price: preorderThenStore(34.99),
+      name: 'Audiobook Series (Volumes 1-3)',
+      idealFor: 'Listening to the whole series, narrated by the author',
+      price: { kind: 'fixed', amount: 49.99 },
+      notes: ['Available January 4, 2027, sold direct on Fluxline.'],
     },
     {
       id: 'workbook',
@@ -267,40 +363,24 @@ export const RESONANCE_CORE_PRODUCTS: Offering = {
       storePath: STORE_BOOK,
       name: 'Workbook',
       idealFor: 'Writing it out: exercises, prompts, and progress tracking',
-      price: preorderThenStore(19.99),
+      price: preorderThenRegular(19.99, 39.99),
     },
     {
       id: 'ebook-workbook',
       group: 'Bundles',
       storePath: STORE_DEALS,
-      name: 'eBook + Workbook',
+      name: 'Series eBook + Workbook',
       idealFor: 'Reading and practicing together',
-      price: preorderThenStore(39.99),
+      price: preorderThenRegular(54.99, 64.99),
     },
     {
       id: 'complete-bundle',
       group: 'Bundles',
       storePath: STORE_DEALS,
       name: 'Complete Bundle',
-      idealFor: 'The audiobook, the eBook, and the workbook',
-      price: preorderThenStore(69.99),
-    },
-    {
-      id: 'everything-bundle',
-      group: 'Bundles',
-      storePath: STORE_DEALS,
-      name: 'Everything Bundle',
-      idealFor:
-        'The Complete Bundle, the Companion first-year pass, and Identity in Motion',
-      price: [
-        {
-          price: { kind: 'fixed', amount: 109.99 },
-          until: PREORDER_ENDS,
-          label: 'Pre-order only, through January 15, 2027',
-        },
-      ],
-      availableUntil: PREORDER_ENDS,
-      regions: US_REGIONS,
+      idealFor: 'The audiobook series, the series eBook, and the workbook',
+      price: preorderThenRegular(79.99, 99.99),
+      badges: ['MOST POPULAR', 'BEST VALUE'],
     },
     {
       id: 'companion',
@@ -314,42 +394,26 @@ export const RESONANCE_CORE_PRODUCTS: Offering = {
       regions: US_REGIONS,
     },
     {
-      // PLACEHOLDER (F-017): keeps selling at $89 with no end date until the
-      // owner confirms otherwise.
       id: 'founders-pass',
       notes: [
-        'A one-time payment for the first year. Nothing renews automatically.',
+        'A one-time $89 payment for the first year. Renewal is optional at $99; nothing renews automatically.',
+        'Limited to 20 seats. Available in the United States only.',
+        'The community group, cohort sessions, and CMS content start in mid-February 2027.',
       ],
       group: 'Passes & the Companion',
       storePath: STORE_DEALS,
       name: 'Founders Pass',
       idealFor:
-        'Every digital edition, the Companion, Identity in Motion, lessons, community, and monthly group sessions',
+        'Every digital edition, the Companion, Identity in Motion, lessons, community, and cohort sessions',
       price: { kind: 'fixed', amount: 89 },
       includes: [
         'eBook, audiobook, and workbook',
         'Companion first-year pass',
         'Identity in Motion',
         'Lessons and training as they are released',
-        'Private community and monthly group sessions',
+        'Private community and cohort sessions, starting mid-February 2027',
       ],
       regions: US_REGIONS,
-    },
-    {
-      id: 'hardcover',
-      group: 'Print (coming soon)',
-      storePath: STORE_BOOK,
-      name: 'Hardcover',
-      idealFor: 'A durable printed edition',
-      price: { kind: 'coming-soon' },
-    },
-    {
-      id: 'softcover',
-      group: 'Print (coming soon)',
-      storePath: STORE_BOOK,
-      name: 'Softcover',
-      idealFor: 'A lighter printed edition',
-      price: { kind: 'coming-soon' },
     },
     {
       id: 'workbook-softcover',
@@ -376,7 +440,7 @@ export const RESONANCE_CORE_PRODUCTS: Offering = {
         {
           price: { kind: 'fixed', amount: 19.99 },
           until: PREORDER_ENDS,
-          label: 'Pre-order price through January 15, 2027',
+          label: PREORDER_LABEL,
         },
       ],
       tierIds: ['complete-bundle', 'ebook-workbook'],
@@ -390,11 +454,13 @@ export const RESONANCE_CORE_PRODUCTS: Offering = {
         {
           price: { kind: 'fixed', amount: 49 },
           until: PREORDER_ENDS,
-          label: 'Pre-order price through January 15, 2027',
+          label: PREORDER_LABEL,
         },
       ],
       tierIds: [
+        'ebook-volume-1',
         'ebook',
+        'audiobook-volume-1',
         'audiobook',
         'workbook',
         'ebook-workbook',
@@ -404,5 +470,5 @@ export const RESONANCE_CORE_PRODUCTS: Offering = {
       availableUntil: PREORDER_ENDS,
     },
   ],
-  decisions: ['D-008', 'D-015', 'D-041', 'F-016', 'F-017'],
+  decisions: ['D-008', 'D-015', 'D-041'],
 };
