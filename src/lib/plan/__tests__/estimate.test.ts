@@ -262,7 +262,7 @@ describe('estimate: prices and dates', () => {
     ]);
   });
 
-  it('switches store items to "see the store" after pre-order pricing ends', () => {
+  it('keeps store items on "see the store" after pre-order pricing ends and reports retired tiers', () => {
     const est = estimate(
       {
         items: [

@@ -1,3 +1,5 @@
+import { RETAIL_EDITIONS } from '@/lib/offerings';
+
 /**
  * Book-specific content for `/books`.
  *
@@ -25,39 +27,58 @@ export const RCF_BOOK_SLUG = 'resonance-core-framework';
 
 /** Lede under the page heading. */
 export const RCF_LEDE =
-  'The book and companion workbook that put The Resonance Core Framework™ in your hands. Volume 1 is in final production.';
+  'The book and companion workbook that put The Resonance Core Framework™ in your hands. Volume 1 releases December 21, 2026.';
+
+const retailUrl = (id: string) => RETAIL_EDITIONS.find((e) => e.id === id)?.url;
+const KINDLE_URL = retailUrl('kindle');
+const PRINT_URL = retailUrl('softcover-color');
 
 /**
- * What will be offered alongside the book. Mirrors the storefront catalog —
- * see fluxline-pro-storefront-app/src/lib/catalog/catalog.ts.
+ * What is offered alongside the book. Formats and dates follow the storefront
+ * catalog; prices live there, never here.
  */
 export const RCF_OFFERINGS: {
   group: string;
-  items: { name: string; body: string; note?: string }[];
+  items: { name: string; body: string; note?: string; href?: string }[];
 }[] = [
   {
     group: 'The book',
     items: [
       {
-        name: 'Hardcover',
-        body: 'The full framework in a durable hardcover edition, printed on demand and shipped to you.',
+        name: 'Volume 1 eBook',
+        body: 'Volume 1, released December 21, 2026. Read online, hosted on Fluxline: searchable, resumable, and available on every device you sign in from.',
       },
       {
-        name: 'Softcover',
-        body: 'The same complete text in a lighter, more portable softcover edition.',
-      },
-      {
-        name: 'eBook',
-        body: 'Read online, hosted on Fluxline. Searchable, resumable, and available on every device you sign in from.',
+        name: 'Series eBook (Volumes 1-3)',
+        body: 'The whole series as one eBook, hosted on Fluxline.',
       },
       {
         name: 'Audiobook',
-        body: 'A narrated edition for reading with your hands full. Instant digital access after purchase.',
+        body: 'Narrated by the author, for reading with your hands full. Available January 4, 2027, as the Volume 1 audiobook or the Audiobook Series (Volumes 1-3).',
+        note: 'Sold direct on Fluxline.',
       },
       {
         name: 'Kindle',
-        body: 'Also coming to Amazon Kindle.',
+        body: 'Volume 1 on Amazon Kindle, available now.',
         note: 'Sold and delivered through Amazon.',
+        href: KINDLE_URL,
+      },
+      {
+        name: 'Softcover (color)',
+        body: 'The full text in a lighter, more portable color softcover.',
+        note: 'Available on Amazon.',
+        href: PRINT_URL,
+      },
+      {
+        name: 'Hardcover (color)',
+        body: 'The full framework in a durable color hardcover edition.',
+        note: 'Available on Amazon.',
+        href: PRINT_URL,
+      },
+      {
+        name: 'Softcover (black and white)',
+        body: 'A lower-cost black-and-white softcover.',
+        note: 'Coming soon on Amazon. It is not available yet.',
       },
     ],
   },
@@ -65,12 +86,13 @@ export const RCF_OFFERINGS: {
     group: 'The companion workbook',
     items: [
       {
-        name: 'Workbook — Softcover',
-        body: 'Self-assessments, guided exercises, reflection prompts, action plans, and progress tracking. Built to be written in.',
+        name: 'Workbook — eBook',
+        body: 'Self-assessments, guided exercises, reflection prompts, action plans, and progress tracking, hosted on Fluxline and readable alongside the book.',
       },
       {
-        name: 'Workbook — eBook',
-        body: 'The same workbook in digital form, hosted on Fluxline and readable alongside the book.',
+        name: 'Workbook — Printed',
+        body: 'A printed workbook built to be written in.',
+        note: 'Coming soon.',
       },
     ],
   },
@@ -78,16 +100,13 @@ export const RCF_OFFERINGS: {
     group: 'Bundles',
     items: [
       {
-        name: 'Hardcover + Workbook',
-        body: 'The hardcover book and the softcover workbook, printed and shipped together.',
+        name: 'Series eBook + Workbook',
+        body: 'The series eBook and the workbook eBook as one digital bundle, with instant access to both.',
       },
       {
-        name: 'Softcover + Workbook',
-        body: 'The softcover book and the softcover workbook, printed and shipped together.',
-      },
-      {
-        name: 'eBooks Together',
-        body: 'The book eBook and the workbook eBook as one digital bundle, with instant access to both.',
+        name: 'Complete Bundle',
+        body: 'The audiobook series, the series eBook, and the workbook in one bundle.',
+        note: 'Most popular and best value.',
       },
     ],
   },

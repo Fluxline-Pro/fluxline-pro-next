@@ -1,4 +1,7 @@
 import {
+  AUDIOBOOKS_AVAILABLE,
+  RETAIL_EDITIONS,
+  VOLUME_1_AUDIOBOOK_RETAIL_AMOUNT,
   amountForTerm,
   formatPrice,
   getOffering,
@@ -78,23 +81,100 @@ describe('Round 4–5 prices (D-040, D-041)', () => {
     ).toEqual([59, 129, 249]);
   });
 
-  it('store items show pre-order prices now and defer to the store after January 15, 2027', () => {
-    expect(
-      formatPrice(priceOf('resonance-core-products', 'complete-bundle'))
-    ).toBe('$69.99');
-    const later = resolvePrice(
-      getTier('resonance-core-products', 'complete-bundle').price,
-      new Date('2027-02-01T00:00:00Z')
+  const amountAt = (tierId: string, iso: string) =>
+    resolvePrice(
+      getTier('resonance-core-products', tierId).price,
+      new Date(iso)
     );
-    expect(later).toEqual({ kind: 'see-store' });
+
+  it.each([
+    ['ebook', 44.99, 49.99],
+    ['ebook-workbook', 54.99, 64.99],
+    ['complete-bundle', 79.99, 99.99],
+    ['workbook', 19.99, 39.99],
+  ])(
+    '%s is $%s through January 4, 2027 and $%s from January 5, 2027',
+    (tierId, preorder, regular) => {
+      expect(amountAt(tierId, '2026-12-21T00:00:00Z')).toEqual({
+        kind: 'fixed',
+        amount: preorder,
+      });
+      expect(amountAt(tierId, '2027-01-04T23:00:00Z')).toEqual({
+        kind: 'fixed',
+        amount: preorder,
+      });
+      expect(amountAt(tierId, '2027-01-05T00:00:00Z')).toEqual({
+        kind: 'fixed',
+        amount: regular,
+      });
+    }
+  );
+
+  it('the Volume 1 eBook is $19.99 pre-order and defers to the store after (regular price not set)', () => {
+    expect(amountAt('ebook-volume-1', '2026-12-21T00:00:00Z')).toEqual({
+      kind: 'fixed',
+      amount: 19.99,
+    });
+    expect(amountAt('ebook-volume-1', '2027-01-05T00:00:00Z')).toEqual({
+      kind: 'see-store',
+    });
   });
 
-  it('the Founders Pass stays at $89 (F-017 placeholder)', () => {
-    const later = resolvePrice(
-      getTier('resonance-core-products', 'founders-pass').price,
-      new Date('2027-06-01T00:00:00Z')
-    );
-    expect(later).toEqual({ kind: 'fixed', amount: 89 });
+  it('the Complete Bundle carries the permanent MOST POPULAR and BEST VALUE badges', () => {
+    const tier = getTier('resonance-core-products', 'complete-bundle');
+    expect(tier.badges).toEqual(['MOST POPULAR', 'BEST VALUE']);
+    const all = JSON.stringify(OFFERINGS);
+    expect(all).not.toContain('BEST OFFER');
+  });
+
+  it('audiobooks are direct prices that do not change: $49.99 series, $24.99 Volume 1', () => {
+    for (const [id, amount] of [
+      ['audiobook', 49.99],
+      ['audiobook-volume-1', 24.99],
+    ] as const) {
+      expect(getTier('resonance-core-products', id).price).toEqual({
+        kind: 'fixed',
+        amount,
+      });
+    }
+    expect(AUDIOBOOKS_AVAILABLE).toBe('2027-01-04');
+    expect(VOLUME_1_AUDIOBOOK_RETAIL_AMOUNT).toBe(29.99);
+  });
+
+  it('retail editions carry the Amazon prices and links; the black-and-white softcover is not live', () => {
+    const by = Object.fromEntries(RETAIL_EDITIONS.map((e) => [e.id, e]));
+    expect(by['kindle']).toMatchObject({
+      amount: 12.99,
+      live: true,
+      url: 'https://www.amazon.com/dp/B0HVDX7BK4',
+    });
+    expect(by['softcover-bw']).toMatchObject({ amount: 34.99, live: false });
+    expect(by['softcover-color']).toMatchObject({
+      amount: 89.99,
+      live: true,
+      url: 'https://www.amazon.com/dp/B0HVGN29FL',
+    });
+    expect(by['hardcover-color']).toMatchObject({
+      amount: 109.99,
+      url: 'https://www.amazon.com/dp/B0HVGN29FL',
+    });
+  });
+
+  it('the Founders Pass is $89 for the first year, with no end date and no $149 anywhere', () => {
+    const tier = getTier('resonance-core-products', 'founders-pass');
+    expect(amountAt('founders-pass', '2027-06-01T00:00:00Z')).toEqual({
+      kind: 'fixed',
+      amount: 89,
+    });
+    const text = [...(tier.notes ?? []), ...(tier.includes ?? [])].join(' ');
+    expect(text).toContain('$99');
+    expect(text).toContain('20 seats');
+    expect(text).toContain('mid-February 2027');
+    expect(text).not.toContain('149');
+    expect(
+      JSON.stringify(getOffering('resonance-core-products'))
+    ).not.toContain('149');
+    expect(tier.regions).toEqual(['wasatch-front', 'united-states']);
   });
 });
 

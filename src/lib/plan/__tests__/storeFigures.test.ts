@@ -11,8 +11,8 @@ const SEE_STORE = 'See price on the Fluxline Store';
 const FIGURE = /\$\s?\d/;
 const DATES = [
   '2026-12-10T12:00:00Z',
-  '2027-01-15T23:59:00Z',
-  '2027-01-16T00:00:00Z',
+  '2027-01-04T23:59:00Z', // 16:59 in Denver, the last minute before the UTC cutoff
+  '2027-01-05T00:00:00Z',
   '2027-02-01T12:00:00Z',
 ];
 
@@ -142,9 +142,15 @@ describe.each(DATES)('store products on %s', (iso) => {
 
   it('exercised every rule that suggests a store product', () => {
     const always = [11, 13, 14, 15];
-    const preorder = [19, 20, 21, 22, 23];
-    const expected =
-      Date.parse(iso) < PREORDER_ENDS_AT ? [...always, ...preorder] : always;
+    // Regular prices are known, so the saving rules (19-21) hold all the time;
+    // the pre-order add-ons (22, 23) end with pre-order pricing.
+    const savings = [19, 20, 21];
+    const preorderOnly = [22, 23];
+    const expected = [
+      ...always,
+      ...savings,
+      ...(Date.parse(iso) < PREORDER_ENDS_AT ? preorderOnly : []),
+    ].sort((x, y) => x - y);
     const fired = new Set(PERSONAS.flatMap((p) => [...sweep(p)]));
     expect([...fired].sort((a, b) => a - b)).toEqual(expected);
   });

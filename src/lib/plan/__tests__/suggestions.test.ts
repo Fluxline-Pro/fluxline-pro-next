@@ -624,8 +624,14 @@ describe('rules 19–23: book and pass savings', () => {
       'The Complete Bundle includes them for less than buying each one.',
       SEE_STORE,
     ]);
-    // eBook + audiobook ($69.98) is a cent less than the Complete Bundle: no suggestion.
-    expect(byRule([book('ebook'), book('audiobook')], 20)).toBeUndefined();
+    // Series eBook + audiobook series ($94.98) costs more than the Complete Bundle ($79.99).
+    expect(byRule([book('ebook'), book('audiobook')], 20)?.title).toBe(
+      'Bundle and save'
+    );
+    // Volume 1 editions are not bundled by rule 20 (the Volume 1 eBook has no regular price yet).
+    expect(
+      byRule([book('ebook-volume-1'), book('audiobook-volume-1')], 20)
+    ).toBeUndefined();
     const next = applySuggestion(
       { items: [book('ebook'), book('audiobook'), book('workbook')] },
       all
@@ -642,7 +648,7 @@ describe('rules 19–23: book and pass savings', () => {
     ];
     const s = byRule(items, 21)!;
     expect([s.because, s.priceText]).toEqual([
-      'Every digital edition, the Companion, and Identity in Motion, plus community and monthly group sessions, for less than buying them separately.',
+      'Every digital edition, the Companion, and Identity in Motion, plus community and cohort sessions, for less than buying them separately.',
       SEE_STORE,
     ]);
     const next = applySuggestion({ items }, s);
@@ -666,7 +672,7 @@ describe('rules 19–23: book and pass savings', () => {
     const s = byRule(items, 22)!;
     expect([s.title, s.because, s.priceText]).toEqual([
       'Get Identity in Motion with your pre-order',
-      'Added to your book pre-order, Identity in Motion costs less than on its own, through January 15, 2027.',
+      'Added to your book pre-order, Identity in Motion costs less than on its own, through January 4, 2027.',
       SEE_STORE,
     ]);
     const next = applySuggestion({ items }, s);
@@ -695,7 +701,7 @@ describe('rules 19–23: book and pass savings', () => {
     expect(storeLinesHaveNoFigure(next)).toBe(true);
   });
 
-  it('make no price claims after pre-order pricing ends', () => {
+  it('drop the pre-order add-ons after pre-order pricing ends', () => {
     const later = ctx('individual', { at: new Date('2027-02-01T12:00:00Z') });
     const items = [
       book('ebook'),
@@ -707,7 +713,7 @@ describe('rules 19–23: book and pass savings', () => {
     expect(
       fire(items, later)
         .map((s) => s.ruleId)
-        .filter((r) => r >= 19)
+        .filter((r) => r === 22 || r === 23)
     ).toEqual([]);
   });
 

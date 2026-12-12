@@ -105,7 +105,7 @@ const MONTHS = [
   'November',
   'December',
 ];
-/** The last day of pre-order pricing (PREORDER_ENDS is exclusive), e.g. "January 15, 2027". */
+/** The last day of pre-order pricing (PREORDER_ENDS is exclusive), e.g. "January 4, 2027". */
 const PREORDER_LAST_DAY = (() => {
   const d = new Date(Date.parse(PREORDER_ENDS) - 86_400_000);
   return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
@@ -133,18 +133,18 @@ const addOnPrice = (offeringId: OfferingId, addOnId: string, at: Date) => {
  */
 const SINGLES = ['ebook', 'audiobook', 'workbook'];
 const BOOKS = [
+  'ebook-volume-1',
   'ebook',
+  'audiobook-volume-1',
   'audiobook',
   'workbook',
   'ebook-workbook',
   'complete-bundle',
-  'everything-bundle',
 ];
 const WORKBOOK_COVERED = [
   'workbook',
   'ebook-workbook',
   'complete-bundle',
-  'everything-bundle',
   'founders-pass',
 ];
 const PASS_COVERS = [...BOOKS, 'companion'];
@@ -284,7 +284,7 @@ const RULES: Rule[] = [
       return {
         title: 'The Founders Pass includes all of it',
         because:
-          'Every digital edition, the Companion, and Identity in Motion, plus community and monthly group sessions, for less than buying them separately.',
+          'Every digital edition, the Companion, and Identity in Motion, plus community and cohort sessions, for less than buying them separately.',
         action: {
           type: 'add',
           item: newItem('resonance-core-products', 'founders-pass'),

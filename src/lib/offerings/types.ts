@@ -166,6 +166,8 @@ export interface Tier {
   storePath?: string;
   /** Visitor-facing notes about this tier only. */
   notes?: readonly string[];
+  /** Permanent badges such as "MOST POPULAR" (never time-limited). */
+  badges?: readonly string[];
 }
 
 export interface AddOn {

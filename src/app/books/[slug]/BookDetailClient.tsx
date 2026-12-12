@@ -55,8 +55,8 @@ function AvailabilitySection({ book }: { book: Book }) {
           </>
         ) : isRcf ? (
           <>
-            Volume 1 and its companion workbook are in final production.{' '}
-            {RCF_RELEASE_LINE} Pre-orders are open on the Fluxline Store.
+            {RCF_RELEASE_LINE} Pre-orders are open on the Fluxline Store, and
+            Kindle is available now on Amazon.
           </>
         ) : (
           <>
@@ -79,7 +79,7 @@ function AvailabilitySection({ book }: { book: Book }) {
             marginBottom: 'var(--fx-space-s)',
           }}
         >
-          What will be offered
+          What is offered
         </div>
 
         <div
@@ -142,6 +142,18 @@ function AvailabilitySection({ book }: { book: Book }) {
                         }}
                       >
                         {item.note}
+                      </div>
+                    )}
+                    {item.href && (
+                      <div style={{ marginTop: 'var(--fx-space-xs)' }}>
+                        <a
+                          href={item.href}
+                          target='_blank'
+                          rel='noopener noreferrer'
+                          style={{ fontSize: 13, color: 'var(--fx-accent)' }}
+                        >
+                          View on Amazon
+                        </a>
                       </div>
                     )}
                   </FxCard>
