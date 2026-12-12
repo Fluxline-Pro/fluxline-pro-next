@@ -130,7 +130,7 @@ export const ProgramTiersTable: React.FC<ProgramTiersTableProps> = ({
                 Ideal For
               </th>
               <th scope='col' style={{ ...headerCell, whiteSpace: 'nowrap' }}>
-                Monthly Rate
+                Price
               </th>
             </tr>
           </thead>
@@ -165,7 +165,7 @@ export const ProgramTiersTable: React.FC<ProgramTiersTableProps> = ({
                   <p style={idealFor}>{tier.idealFor}</p>
                 </td>
                 <td style={{ ...bodyCell, width: '1%' }}>
-                  <p style={price}>{tier.monthlyRate}</p>
+                  <p style={price}>{tier.priceLabel}</p>
                   {tier.rateNote && <p style={rateNote}>{tier.rateNote}</p>}
                 </td>
               </tr>
@@ -199,7 +199,7 @@ export const ProgramTiersTable: React.FC<ProgramTiersTableProps> = ({
               {tier.name}
             </h3>
             <p style={{ ...price, marginTop: 'var(--fx-space-xxs)' }}>
-              {tier.monthlyRate}
+              {tier.priceLabel}
             </p>
             {tier.rateNote && <p style={rateNote}>{tier.rateNote}</p>}
             <p

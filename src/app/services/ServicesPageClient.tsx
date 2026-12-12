@@ -34,6 +34,12 @@ const CATEGORY_SECTIONS: {
       'Brand design and web development that give your work a clear, lasting presence online.',
   },
   {
+    key: 'technology',
+    title: 'Technology & Operations',
+    description:
+      'Microsoft 365 and Azure support that keeps your technology secure, current, and out of your way.',
+  },
+  {
     key: 'body-practice',
     title: 'Body & Practice',
     description: 'Physical training rooted in identity work and embodiment.',

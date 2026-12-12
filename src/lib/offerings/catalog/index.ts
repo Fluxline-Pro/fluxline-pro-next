@@ -1,0 +1,56 @@
+import type { Offering } from '../types';
+import { CONSULTING } from './consulting';
+import { DESIGN } from './design';
+import { DEVELOPMENT } from './development';
+import { AZURE_MANAGEMENT, IT_HOURS, IT_SUPPORT } from './itSupport';
+import { CORPORATE_WELLNESS, PERSONAL_TRAINING } from './personalTraining';
+import {
+  IDENTITY_IN_MOTION,
+  MENTORING,
+  RESONANCE_CORE_COACHING,
+  RESONANCE_CORE_COHORTS,
+  RESONANCE_CORE_PRODUCTS,
+  RESONANCE_CORE_TEAMS,
+  WORKSHOPS_SPEAKING,
+} from './resonanceCore';
+import { WEBSITE_CARE } from './websiteCare';
+
+/** Every offering, in the order the plan presents them within an area. */
+export const OFFERINGS: readonly Offering[] = [
+  DESIGN,
+  DEVELOPMENT,
+  WEBSITE_CARE,
+  IT_SUPPORT,
+  AZURE_MANAGEMENT,
+  IT_HOURS,
+  CONSULTING,
+  RESONANCE_CORE_COACHING,
+  IDENTITY_IN_MOTION,
+  MENTORING,
+  RESONANCE_CORE_PRODUCTS,
+  RESONANCE_CORE_TEAMS,
+  RESONANCE_CORE_COHORTS,
+  WORKSHOPS_SPEAKING,
+  PERSONAL_TRAINING,
+  CORPORATE_WELLNESS,
+];
+
+export {
+  AZURE_MANAGEMENT,
+  CONSULTING,
+  CORPORATE_WELLNESS,
+  DESIGN,
+  DEVELOPMENT,
+  IDENTITY_IN_MOTION,
+  IT_HOURS,
+  IT_SUPPORT,
+  MENTORING,
+  PERSONAL_TRAINING,
+  RESONANCE_CORE_COACHING,
+  RESONANCE_CORE_COHORTS,
+  RESONANCE_CORE_PRODUCTS,
+  RESONANCE_CORE_TEAMS,
+  WEBSITE_CARE,
+  WORKSHOPS_SPEAKING,
+};
+export { PREORDER_ENDS, STORE_BOOK, STORE_DEALS } from './resonanceCore';

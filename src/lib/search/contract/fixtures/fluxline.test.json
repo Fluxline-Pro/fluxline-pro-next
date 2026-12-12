@@ -1,0 +1,63 @@
+{
+  "contractVersion": 2,
+  "site": "fluxline",
+  "environment": "test",
+  "generatedAt": "2026-12-10T12:00:00Z",
+  "documents": [
+    {
+      "id": "fluxline:page:resonance-core-framework",
+      "site": "fluxline",
+      "type": "page",
+      "title": "The Resonance Core Framework",
+      "path": "/resonance-core-framework/",
+      "excerpt": "Sample excerpt for a site page.",
+      "headings": ["Overview", "How It Works"],
+      "body": "Sample plain-text body for a site page.",
+      "tags": [],
+      "audience": "public",
+      "source": {
+        "system": "markdown",
+        "ref": "src/app/resonance-core-framework/page.tsx"
+      },
+      "contentHash": "20814f064915714cceb11c9aaa91ccc886c1f9bd9136e9b14458acdd0304da7e"
+    },
+    {
+      "id": "fluxline:blog-post:sample-post",
+      "site": "fluxline",
+      "type": "blog-post",
+      "title": "[Sample] Blog Post",
+      "path": "/blog/sample-post/",
+      "excerpt": "Sample excerpt for a blog post.",
+      "headings": ["First Section"],
+      "body": "Sample plain-text body for a blog post.",
+      "tags": ["Sample"],
+      "category": "Sample Category",
+      "publishedAt": "2026-01-15",
+      "audience": "public",
+      "source": {
+        "system": "markdown",
+        "ref": "public/blog/posts/sample-post/markdown/post.md"
+      },
+      "contentHash": "b84c9fc30e604be02c397be8d020b306b158674dd65f99855d318b224eae14f6"
+    },
+    {
+      "id": "fluxline:support-article:reset-password",
+      "site": "fluxline",
+      "type": "support-article",
+      "title": "[Sample] Reset A Forgotten Password",
+      "path": "/support/account/reset-password/",
+      "excerpt": "Sample excerpt for a support article.",
+      "headings": [],
+      "body": "Sample plain-text body for a support article.",
+      "tags": [],
+      "category": "Account and Sign-In",
+      "updatedAt": "2026-11-02",
+      "audience": "public",
+      "source": {
+        "system": "sanity",
+        "ref": "a-reset"
+      },
+      "contentHash": "6e074d0afd030e3deb79f19507aa0781f980dac218953953f91daede5c23ec7f"
+    }
+  ]
+}
