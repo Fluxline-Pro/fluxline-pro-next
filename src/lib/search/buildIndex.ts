@@ -3,8 +3,9 @@
  *
  * - {@link buildFluxlineIndex}: fluxline.pro's own documents as a contract v2
  *   `search-index.json` (served at `/search-index.json`).
- * - {@link buildMergedIndex}: what the /search/ page loads: fluxline.pro plus,
- *   in dev and test builds, the sibling-site fixtures.
+ * - {@link buildMergedIndex}: what the /search/ page loads: fluxline.pro plus
+ *   the sibling sites' published indexes (fetched at build time in test
+ *   builds; sample fixtures in local dev builds only).
  *
  * Server/build time only: the content loaders read the file system and
  * Support articles come from Sanity (or fixtures). Content comes from the
@@ -47,7 +48,10 @@ import {
   type SearchIndexFile,
   type SearchSource,
 } from './contract/types';
-import { assertValidSearchIndexFile } from './contract/validate';
+import {
+  assertValidSearchIndexFile,
+  validateSearchIndexFile,
+} from './contract/validate';
 import { isSearchEnabled } from './flags';
 import {
   extractHeadings,
@@ -56,6 +60,7 @@ import {
 } from './markdownToText';
 import { MOCK_SIBLING_INDEXES } from './mocks';
 import { getPageEntries } from './pageRegistry';
+import { loadSiblingIndexes } from './siblingIndexes';
 import type { SearchMergedIndex } from './types';
 
 /** Raw fields for one fluxline.pro document, before normalization. */
@@ -320,6 +325,16 @@ export interface BuildSearchOptions {
   environment?: Environment;
 }
 
+export interface BuildMergedIndexOptions extends BuildSearchOptions {
+  /**
+   * Sibling-site files to merge in place of the default source (sample
+   * fixtures in dev builds, fetched files in test builds). Used by tests.
+   */
+  siblingIndexes?: SearchIndexFile[];
+  /** Warning sink for left-out sites; defaults to `console.warn`. */
+  warn?: (message: string) => void;
+}
+
 /**
  * fluxline.pro's own `search-index.json` (contract v2). Empty while the
  * search feature flag is off (PROD).
@@ -342,15 +357,19 @@ export async function buildFluxlineIndex({
 }
 
 /**
- * The index the /search/ page loads. Merges fluxline.pro's file with the
- * sibling-site fixtures (dev and test builds only), validating each file
- * first and rejecting ids that collide across files. Empty while the search
- * feature flag is off (PROD).
+ * The index the /search/ page loads: fluxline.pro's file plus the sibling
+ * sites' files. Test builds fetch the siblings' published
+ * `/search-index.json`; dev builds use the sample fixtures; PROD is empty
+ * while the search feature flag is off. A sibling file that is missing,
+ * invalid or collides with an id already merged is left out with a warning;
+ * fluxline.pro's own file is validated strictly and fails the build.
  */
 export async function buildMergedIndex({
   now = new Date(),
   environment = getEnvironment(),
-}: BuildSearchOptions = {}): Promise<SearchMergedIndex> {
+  siblingIndexes,
+  warn = console.warn,
+}: BuildMergedIndexOptions = {}): Promise<SearchMergedIndex> {
   const merged: SearchMergedIndex = {
     contractVersion: SEARCH_CONTRACT_VERSION,
     environment,
@@ -360,20 +379,41 @@ export async function buildMergedIndex({
   };
   if (!isSearchEnabled(environment)) return merged;
 
-  const files = [
-    await buildFluxlineIndex({ now, environment }),
-    ...(environment === 'prod' ? [] : MOCK_SIBLING_INDEXES),
-  ];
+  const own = await buildFluxlineIndex({ now, environment });
+  const siblings =
+    siblingIndexes ??
+    (environment === 'dev'
+      ? MOCK_SIBLING_INDEXES
+      : (await loadSiblingIndexes(environment, { warn })).files);
+
   const seen = new Set<string>();
-  for (const file of files) {
-    assertValidSearchIndexFile(file, { targetEnvironment: environment });
-    for (const doc of file.documents) {
-      if (seen.has(doc.id))
-        throw new Error(`Search index: duplicate id "${doc.id}" across sites`);
-      seen.add(doc.id);
-    }
+  const add = (file: SearchIndexFile) => {
     merged.sites.push(file.site);
-    merged.documents.push(...file.documents);
+    for (const doc of file.documents) {
+      seen.add(doc.id);
+      merged.documents.push(doc);
+    }
+  };
+
+  assertValidSearchIndexFile(own, { targetEnvironment: environment });
+  add(own);
+
+  for (const file of siblings) {
+    const { valid } = validateSearchIndexFile(file, {
+      targetEnvironment: environment,
+    });
+    const clash = valid
+      ? file.documents.find((doc) => seen.has(doc.id))
+      : undefined;
+    if (!valid || clash) {
+      warn(
+        `[search] ${file.site}: left out of the merged index. ${
+          !valid ? 'Invalid file.' : `Duplicate id "${clash?.id}" across sites.`
+        }`
+      );
+      continue;
+    }
+    add(file);
   }
   return merged;
 }
