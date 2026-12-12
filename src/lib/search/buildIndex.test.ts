@@ -26,6 +26,9 @@ import {
 } from './buildIndex';
 import { SEARCH_BODY_MAX, SEARCH_EXCERPT_MAX } from './contract/types';
 import { validateSearchIndexFile } from './contract/validate';
+import { CMS_MOCK_INDEX } from './mocks/cms';
+import { STORE_MOCK_INDEX } from './mocks/store';
+import { TRI_MOCK_INDEX } from './mocks/tri';
 import { metaTitle } from './pageRegistry';
 import type { SearchDocument } from './types';
 
@@ -260,8 +263,11 @@ describe('buildFluxlineIndex', () => {
 describe('buildMergedIndex', () => {
   const now = new Date('2026-12-01T12:00:00.000Z');
 
-  it('merges the four sibling fixtures in a test build', async () => {
-    const merged = await buildMergedIndex({ now, environment: 'test' });
+  const warn = jest.fn();
+  beforeEach(() => warn.mockClear());
+
+  it('merges the sample fixtures in a dev build', async () => {
+    const merged = await buildMergedIndex({ now, environment: 'dev', warn });
     expect(merged.sites).toEqual([
       'fluxline',
       'store',
@@ -277,6 +283,55 @@ describe('buildMergedIndex', () => {
     ).toHaveLength(documents.length);
     const ids = merged.documents.map((doc) => doc.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('a test build with no sibling files has fluxline.pro documents only, and never uses fixtures', async () => {
+    const merged = await buildMergedIndex({
+      now,
+      environment: 'test',
+      siblingIndexes: [],
+      warn,
+    });
+    expect(merged.sites).toEqual(['fluxline']);
+    expect(
+      merged.documents.some((doc) => doc.mock && doc.site !== 'fluxline')
+    ).toBe(false);
+  });
+
+  it('merges valid sibling files and leaves out a duplicate-id file with a warning', async () => {
+    const store = { ...STORE_MOCK_INDEX, environment: 'test' as const };
+    const dupe = {
+      ...CMS_MOCK_INDEX,
+      environment: 'test' as const,
+      documents: [
+        { ...CMS_MOCK_INDEX.documents[0], id: store.documents[0].id },
+      ],
+    };
+    const merged = await buildMergedIndex({
+      now,
+      environment: 'test',
+      siblingIndexes: [store, dupe],
+      warn,
+    });
+    expect(merged.sites).toEqual(['fluxline', 'store']);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('cms'));
+  });
+
+  it('leaves out an invalid sibling file', async () => {
+    const merged = await buildMergedIndex({
+      now,
+      environment: 'test',
+      siblingIndexes: [
+        {
+          ...TRI_MOCK_INDEX,
+          environment: 'test' as const,
+          contractVersion: 9,
+        } as never,
+      ],
+      warn,
+    });
+    expect(merged.sites).toEqual(['fluxline']);
+    expect(warn).toHaveBeenCalledTimes(1);
   });
 
   it('is empty in PROD: no documents and no mock data', async () => {
