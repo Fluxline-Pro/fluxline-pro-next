@@ -15,7 +15,7 @@ const PREORDER_LABEL = 'Pre-order price through January 4, 2027';
 
 /**
  * A store price that holds until pre-order pricing ends, then moves to the
- * regular price. A regular price of `undefined` defers to the store.
+ * regular price.
  *
  * Store figures here are kept as data for the plan engine. This site never
  * displays them: store items always read "See price on the Fluxline Store"
@@ -23,20 +23,14 @@ const PREORDER_LABEL = 'Pre-order price through January 4, 2027';
  */
 const preorderThenRegular = (
   preorder: number,
-  regular?: number
+  regular: number
 ): readonly DatedPrice[] => [
   {
     price: { kind: 'fixed', amount: preorder },
     until: PREORDER_ENDS,
     label: PREORDER_LABEL,
   },
-  {
-    price:
-      regular === undefined
-        ? { kind: 'see-store' }
-        : { kind: 'fixed', amount: regular },
-    from: PREORDER_ENDS,
-  },
+  { price: { kind: 'fixed', amount: regular }, from: PREORDER_ENDS },
 ];
 
 /** Date the audiobooks become available, sold direct on Fluxline. */
@@ -325,8 +319,8 @@ export const RESONANCE_CORE_PRODUCTS: Offering = {
       storePath: STORE_BOOK,
       name: 'Volume 1 eBook',
       idealFor: 'Volume 1 on any device; released December 21, 2026',
-      // The regular price after pre-order is not set yet: defers to the store.
-      price: preorderThenRegular(19.99),
+      // $14.99 on Fluxline in both windows. EPUB retailers sell it for $19.99.
+      price: { kind: 'fixed', amount: 14.99 },
     },
     {
       id: 'ebook',
