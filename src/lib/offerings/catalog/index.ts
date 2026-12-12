@@ -53,4 +53,12 @@ export {
   WEBSITE_CARE,
   WORKSHOPS_SPEAKING,
 };
-export { PREORDER_ENDS, STORE_BOOK, STORE_DEALS } from './resonanceCore';
+export {
+  AUDIOBOOKS_AVAILABLE,
+  PREORDER_ENDS,
+  RETAIL_EDITIONS,
+  STORE_BOOK,
+  STORE_DEALS,
+  VOLUME_1_AUDIOBOOK_RETAIL_AMOUNT,
+} from './resonanceCore';
+export type { RetailEdition } from './resonanceCore';

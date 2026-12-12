@@ -48,7 +48,7 @@ export const STORE_MOCK_INDEX = mockIndex('store', [
   }),
   ...RCF_OFFERINGS.flatMap((group) =>
     group.items
-      .filter((item) => !item.note) // Kindle is sold by Amazon, not the store
+      .filter((item) => !item.href) // Amazon editions are not sold by the store
       .map((item) => product(item.name, item.body, group.group))
   ),
   product(

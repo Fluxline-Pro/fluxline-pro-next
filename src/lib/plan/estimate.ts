@@ -135,6 +135,11 @@ function storeLine(
   };
 }
 
+/** Tiers removed from the catalog, so saved plans that hold them read well. */
+const RETIRED_TIER_NAMES: Record<string, string> = {
+  'resonance-core-products/everything-bundle': 'Everything Bundle',
+};
+
 function tierLine(
   offering: Offering,
   tier: Tier,
@@ -321,11 +326,14 @@ export function estimate(selection: PlanSelection, ctx: PlanContext): Estimate {
     if (item.tierId) {
       const tier = offering.tiers.find((t) => t.id === item.tierId);
       if (!tier) {
+        const retired = RETIRED_TIER_NAMES[`${offering.id}/${item.tierId}`];
         removed.push({
           itemIndex: indexOf.get(item),
           offeringId: offering.id,
           tierId: item.tierId,
-          reason: `Unknown option "${item.tierId}".`,
+          reason: retired
+            ? `${retired} is no longer offered.`
+            : `Unknown option "${item.tierId}".`,
         });
         continue;
       }

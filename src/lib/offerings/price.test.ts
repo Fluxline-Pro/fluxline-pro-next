@@ -20,7 +20,7 @@ const d = (iso: string) => new Date(`${iso}T12:00:00Z`);
 describe('formatUsd', () => {
   it('uses whole dollars for whole amounts and cents otherwise', () => {
     expect(formatUsd(1750)).toBe('$1,750');
-    expect(formatUsd(34.99)).toBe('$34.99');
+    expect(formatUsd(44.99)).toBe('$44.99');
     expect(formatUsd(89)).toBe('$89');
   });
 });
@@ -62,29 +62,29 @@ describe('formatPrice', () => {
 describe('dated schedules', () => {
   const schedule: DatedPrice[] = [
     {
-      price: { kind: 'fixed', amount: 34.99 },
-      until: '2027-01-16',
+      price: { kind: 'fixed', amount: 44.99 },
+      until: '2027-01-05',
       label: 'Pre-order price',
     },
-    { price: { kind: 'see-store' }, from: '2027-01-16' },
+    { price: { kind: 'see-store' }, from: '2027-01-05' },
   ];
 
-  it('resolves the pre-order price through January 15, 2027', () => {
+  it('resolves the pre-order price through January 4, 2027', () => {
     expect(resolvePrice(schedule, d('2026-12-02'))).toEqual({
       kind: 'fixed',
-      amount: 34.99,
+      amount: 44.99,
     });
-    expect(resolvePrice(schedule, d('2027-01-15'))).toEqual({
+    expect(resolvePrice(schedule, d('2027-01-04'))).toEqual({
       kind: 'fixed',
-      amount: 34.99,
+      amount: 44.99,
     });
-    expect(resolveDatedPrice(schedule, d('2027-01-15'))?.label).toBe(
+    expect(resolveDatedPrice(schedule, d('2027-01-04'))?.label).toBe(
       'Pre-order price'
     );
   });
 
-  it('switches on January 16, 2027', () => {
-    expect(resolvePrice(schedule, new Date('2027-01-16T00:00:00Z'))).toEqual({
+  it('switches on January 5, 2027', () => {
+    expect(resolvePrice(schedule, new Date('2027-01-05T00:00:00Z'))).toEqual({
       kind: 'see-store',
     });
   });
@@ -109,8 +109,8 @@ describe('dated schedules', () => {
   });
 
   it('retires items on their availableUntil date', () => {
-    expect(isRetired('2027-01-16', d('2027-01-15'))).toBe(false);
-    expect(isRetired('2027-01-16', d('2027-01-16'))).toBe(true);
+    expect(isRetired('2027-01-05', d('2027-01-04'))).toBe(false);
+    expect(isRetired('2027-01-05', d('2027-01-05'))).toBe(true);
     expect(isRetired(undefined, d('2099-01-01'))).toBe(false);
   });
 
@@ -206,16 +206,16 @@ describe('describePrice', () => {
       describePrice(
         [
           {
-            price: { kind: 'fixed', amount: 34.99 },
-            until: '2027-01-16',
+            price: { kind: 'fixed', amount: 44.99 },
+            until: '2027-01-05',
             label: 'Pre-order price',
           },
-          { price: { kind: 'see-store' }, from: '2027-01-16' },
+          { price: { kind: 'see-store' }, from: '2027-01-05' },
         ],
         undefined,
         d('2026-12-02')
       )
-    ).toEqual({ price: '$34.99', note: 'Pre-order price' });
+    ).toEqual({ price: '$44.99', note: 'Pre-order price' });
   });
 
   it('formats everything else', () => {

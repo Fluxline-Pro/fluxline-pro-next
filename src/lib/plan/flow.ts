@@ -681,7 +681,7 @@ const IDENTITY: FlowQuestion[] = [
     kind: 'single',
     title: () => 'Would a community help?',
     help: () =>
-      'Others working through the same framework, plus monthly group sessions.',
+      'Others working through the same framework, plus cohort sessions.',
     applies: (a) =>
       identityEngaged(a) && isUS(a) && read(a, 'identity', 'style') === 'own',
     options: options([

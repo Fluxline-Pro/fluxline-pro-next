@@ -13,7 +13,7 @@ import type { OfferingId } from './types';
 
 const ids = (list: { id: string }[]) => list.map((o) => o.id);
 const NOW = new Date('2026-12-02T12:00:00Z');
-const AFTER_PREORDER = new Date('2027-01-20T12:00:00Z');
+const AFTER_PREORDER = new Date('2027-01-05T12:00:00Z');
 
 describe('availability rules from the interview', () => {
   it('D-003: no IT support of any kind for individuals', () => {
@@ -131,24 +131,21 @@ describe('availability rules from the interview', () => {
     );
   });
 
-  it('retires pre-order-only items after January 15, 2027', () => {
+  it('the Everything Bundle is retired: the Founders Pass replaced it', () => {
+    const ids = getOffering('resonance-core-products').tiers.map((t) => t.id);
+    expect(ids).not.toContain('everything-bundle');
+    expect(ids).toContain('founders-pass');
+  });
+
+  it('retires pre-order-only add-ons after January 4, 2027', () => {
     const products = getOffering('resonance-core-products');
-    const everything = getTier('resonance-core-products', 'everything-bundle');
-    expect(
-      tierStatus(products, everything, 'individual', 'united-states', NOW)
-    ).toBe('featured');
-    expect(
-      tierStatus(
-        products,
-        everything,
-        'individual',
-        'united-states',
-        AFTER_PREORDER
-      )
-    ).toBe('hidden');
+    const justBefore = new Date('2027-01-04T12:00:00Z');
     const withBundle = products.addOns!.find(
       (a) => a.id === 'companion-with-bundle'
     )!;
+    expect(
+      addOnApplies(withBundle, 'complete-bundle', 'united-states', justBefore)
+    ).toBe(true);
     expect(
       addOnApplies(withBundle, 'complete-bundle', 'united-states', NOW)
     ).toBe(true);
