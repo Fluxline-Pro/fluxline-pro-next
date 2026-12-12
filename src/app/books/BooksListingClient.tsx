@@ -22,7 +22,8 @@ import {
   RCF_BRIEF,
   RCF_LOGO_IMAGE,
   RCF_PREVIEW_PDF,
-  RCF_RELEASE_WINDOW,
+  RCF_RELEASE_LINE,
+  RCF_RELEASE_SHORT,
   RCF_TRADEMARK,
   TRI_SITE_URL,
 } from '@/lib/resonanceCore';
@@ -54,7 +55,7 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
       <FxSectionHeading
         kicker='Books'
         title={RCF_TRADEMARK}
-        subhead={`The book & companion workbook, targeted for ${RCF_RELEASE_WINDOW}. Pre-orders are open on the Fluxline Store.`}
+        subhead={`The book and companion workbook. ${RCF_RELEASE_SHORT}, with pre-orders open on the Fluxline Store.`}
         as='h1'
       />
 
@@ -80,7 +81,7 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
         }}
       >
         <FxChip kind='badge' tone='gold'>
-          Targeted for {RCF_RELEASE_WINDOW}
+          {RCF_RELEASE_SHORT}
         </FxChip>
         <FxChip kind='badge' tone='gold'>
           Pre-orders open now
@@ -147,7 +148,7 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
                     fontFamily: 'var(--fx-font)',
                   }}
                 >
-                  The book and workbook are targeted for {RCF_RELEASE_WINDOW}
+                  The book arrives as a three-volume set
                 </h2>
                 <p
                   style={{
@@ -639,7 +640,7 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
       <FxReveal>
         <FxCTABand
           title='Want to know when it lands?'
-          body={`The book and workbook are targeted for ${RCF_RELEASE_WINDOW}, with pre-orders open on the Fluxline Store. Join the TRI Newsletter and we'll let you know the moment they're available. Book launch updates included. No spam, ever.`}
+          body={`${RCF_RELEASE_LINE} Pre-orders are open on the Fluxline Store. Join the TRI Newsletter and we'll let you know the moment they're available. Book launch updates included. No spam, ever.`}
           secondaryLabel='Explore Our Services →'
           secondaryHref='/services'
         >

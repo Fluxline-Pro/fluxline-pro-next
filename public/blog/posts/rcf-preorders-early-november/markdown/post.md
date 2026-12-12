@@ -1,6 +1,6 @@
 ---
 title: 'Pre-orders for The Resonance Core Framework™ Are Open'
-excerpt: 'The last manual bottleneck in the book pipeline is gone. The eBook and the InDesign print files are now built together, and pre-orders for The Resonance Core Framework™ are open on the Fluxline Store. The book is targeted for Q1 2027.'
+excerpt: 'The last manual bottleneck in the book pipeline is gone. The eBook and the InDesign print files are now built together, and pre-orders for The Resonance Core Framework™ are open on the Fluxline Store. Volume 1 of the book releases December 21, 2026.'
 author: 'Terence Waters'
 publishedDate: '2026-10-22'
 category: 'Framework Announcement'
@@ -16,7 +16,7 @@ imageUrl: '/blog/posts/rcf-preorders-early-november/images/The-Resonance-Core-Bo
 imageAlt: 'The Resonance Core Framework™ book by Terence Waters'
 featured: true
 seoTitle: 'The Resonance Core Framework™ Pre-orders Are Open'
-seoDescription: 'Pre-orders for The Resonance Core Framework™ are open on the Fluxline Store, and the book is targeted for Q1 2027. See what changed in the production pipeline.'
+seoDescription: 'Pre-orders for The Resonance Core Framework™ are open on the Fluxline Store, and Volume 1 of the book releases December 21, 2026. See what changed in the production pipeline.'
 seoKeywords:
   - 'Resonance Core Framework'
   - 'RCF preorder'
@@ -34,7 +34,7 @@ seoKeywords:
 
 _Updated November 20, 2026. This post first announced pre-orders for early November. They opened on November 20._
 
-_The Resonance Core Framework™_ is a practical system for making change that holds, built on alignment rather than force. Pre-orders are **open on the Fluxline Store**, and the book is targeted for **Q1 2027**.
+_The Resonance Core Framework™_ is a practical system for making change that holds, built on alignment rather than force. Pre-orders are **open on the Fluxline Store**, and Volume 1 of the book releases **December 21, 2026**.
 
 [Pre-order the book on the Fluxline Store.](https://store.fluxline.pro/book)
 
