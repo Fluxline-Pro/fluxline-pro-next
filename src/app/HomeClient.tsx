@@ -23,7 +23,7 @@ import {
   RCF_ONE_LINER,
   RCF_PREVIEW_PDF,
   RCF_STORE_BOOK_URL,
-  RCF_RELEASE_WINDOW,
+  RCF_RELEASE_SHORT,
   RCF_FRAMEWORK_PATH,
   RCF_TRADEMARK,
   TRI_START_HERE_URL,
@@ -438,7 +438,7 @@ export default function HomeClient() {
                   }}
                 >
                   Available through 1:1 coaching engagements and the forthcoming
-                  book (targeted for {RCF_RELEASE_WINDOW}, with pre-orders open
+                  book ({RCF_RELEASE_SHORT}, with pre-orders open
                   on the Fluxline Store).{' '}
                   <a
                     href={RCF_STORE_BOOK_URL}
@@ -870,7 +870,7 @@ export default function HomeClient() {
                     marginBottom: 8,
                   }}
                 >
-                  Targeted for {RCF_RELEASE_WINDOW}
+                  {RCF_RELEASE_SHORT}
                 </div>
                 <div
                   style={{

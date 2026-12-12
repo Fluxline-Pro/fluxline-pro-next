@@ -319,6 +319,6 @@ It is also the clearest example of orchestration over automation in the whole ec
 
 > **Key Insight: Remove the Long Pole, Not the Human.** The value was not in removing me from print. It was in moving my attention from producing the layout to judging it. That one shift turned a step measured in months into one measured in review sessions, and it is what makes a pre-order date possible.
 
-_Updated November 20, 2026._ That date arrived: pre-orders for the RCF book are open, and the book is targeted for Q1 2027. [Pre-order the book on the Fluxline Store.](https://store.fluxline.pro/book)
+_Updated November 20, 2026._ That date arrived: pre-orders for the RCF book are open, and Volume 1 of the book releases December 21, 2026. [Pre-order the book on the Fluxline Store.](https://store.fluxline.pro/book)
 
 The system is still being built. Now it is building the book.

@@ -3,6 +3,8 @@ mode: agent
 description: Fluxline.pro voice and congruence pass (copy and links only). Applies the owner's decisions, holds the open items, opens a PR to develop.
 ---
 
+> **Superseded 2026-12-11:** the book date is now "Volume 1, The Self and Inner Alignment, releases December 21, 2026. Volumes 2 and 3 follow through 2027." Follow `.github/rcf-voice-core.md`, not the Q1 2027 wording below.
+
 # fluxline.pro: voice and congruence pass
 
 Repos: `Fluxline-Pro/fluxline-pro-next` (code) and `Fluxline-Pro/fluxline-pro-cms` (Sanity content). Find where each string lives (component, MDX, Sanity fixture, or CMS content). If a string lives only in the live CMS and not in the repo, **do not guess**: list it under "Questions for the owner" with the exact current text and the replacement.
