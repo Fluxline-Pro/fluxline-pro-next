@@ -65,10 +65,24 @@ describe('search index routes', () => {
     expect(body().documents.length).toBeGreaterThan(0);
   });
 
-  it('/search/ecosystem-index.json serves all five sites in a test build', async () => {
-    process.env = { ...env, NEXT_PUBLIC_ENVIRONMENT: 'test' };
+  it('/search/ecosystem-index.json serves all five sites in a dev build', async () => {
+    process.env = { ...env, NEXT_PUBLIC_ENVIRONMENT: 'dev' };
     await getEcosystemIndex();
     expect(body().sites).toHaveLength(5);
+  });
+
+  it('/search/ecosystem-index.json falls back to fluxline.pro alone in a test build when no sibling answers', async () => {
+    process.env = { ...env, NEXT_PUBLIC_ENVIRONMENT: 'test' };
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const original = globalThis.fetch;
+    globalThis.fetch = jest.fn().mockRejectedValue(new Error('offline'));
+    try {
+      await getEcosystemIndex();
+      expect(body().sites).toEqual(['fluxline']);
+    } finally {
+      globalThis.fetch = original;
+      warn.mockRestore();
+    }
   });
 
   it('both are empty in a PROD build', async () => {

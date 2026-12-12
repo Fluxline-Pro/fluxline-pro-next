@@ -2,8 +2,9 @@ import { buildMergedIndex } from '@/lib/search/buildIndex';
 
 /**
  * The index the /search/ page fetches, written at export time to
- * `out/search/ecosystem-index.json`: fluxline.pro's documents plus, in dev
- * and test builds, the sibling-site fixtures. Empty while search is off (PROD).
+ * `out/search/ecosystem-index.json`: fluxline.pro's documents plus the
+ * sibling sites' published indexes (fetched at build time in test builds;
+ * sample fixtures in dev builds). Empty while search is off (PROD).
  */
 export const dynamic = 'force-static';
 
