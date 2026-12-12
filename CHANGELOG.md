@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The Fluxline Volume 1 eBook is $14.99 in both the pre-order and regular windows (#494). EPUB retailers stay at $19.99 and Kindle at $12.99.
 - Book facts match the December 2026 launch (#489): Volume 1 releases December 21, 2026, pre-order pricing ends January 4, 2027 (regular prices from January 5), audiobooks are available January 4, Kindle and color print are live on Amazon, and the Founders Pass is $89 for the first year with an optional $99 renewal, 20 seats, and a mid-February 2027 start for the community group, cohort sessions and CMS content. The Everything Bundle is retired. Proposed legal wording changes are in `docs/legal-proposals/2026-12-rcf-launch-updates.md` for counsel review; the live legal documents are unchanged.
 - Ecosystem search pulls the other sites' `/search-index.json` files in at build time (#483). A site whose file is missing, slow, invalid, or from the wrong site or environment is left out with a build warning, never a build failure. Test builds no longer include sample data; dev builds still do. Results refresh when fluxline.pro rebuilds.
 - Analytics never sees search queries (#466): GA page views drop the `q` parameter from the path, location and referrer everywhere; GA is switched off on `/search/` (before the header search navigates there, and on Back/Forward); and Google Tag Manager does not load on a page load of `/search/`.

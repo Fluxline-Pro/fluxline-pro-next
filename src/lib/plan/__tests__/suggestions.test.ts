@@ -628,7 +628,7 @@ describe('rules 19–23: book and pass savings', () => {
     expect(byRule([book('ebook'), book('audiobook')], 20)?.title).toBe(
       'Bundle and save'
     );
-    // Volume 1 editions are not bundled by rule 20 (the Volume 1 eBook has no regular price yet).
+    // Volume 1 editions are not bundled by rule 20 (rule 20 covers the series editions only).
     expect(
       byRule([book('ebook-volume-1'), book('audiobook-volume-1')], 20)
     ).toBeUndefined();

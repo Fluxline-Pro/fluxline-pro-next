@@ -110,13 +110,14 @@ describe('Round 4–5 prices (D-040, D-041)', () => {
     }
   );
 
-  it('the Volume 1 eBook is $19.99 pre-order and defers to the store after (regular price not set)', () => {
+  it('the Volume 1 eBook is $14.99 on Fluxline in both the pre-order and regular windows', () => {
     expect(amountAt('ebook-volume-1', '2026-12-21T00:00:00Z')).toEqual({
       kind: 'fixed',
-      amount: 19.99,
+      amount: 14.99,
     });
     expect(amountAt('ebook-volume-1', '2027-01-05T00:00:00Z')).toEqual({
-      kind: 'see-store',
+      kind: 'fixed',
+      amount: 14.99,
     });
   });
 
