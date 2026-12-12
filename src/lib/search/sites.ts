@@ -8,9 +8,6 @@
  * integrations layer already reads (`src/lib/integrations/config.ts`). Every
  * origin is HTTPS: a bare host or an `http://` override is upgraded, except
  * for localhost during local development.
- *
- * TerenceWaters.com has no known test host yet, so dev and test builds link
- * to its PROD origin until one exists (or `NEXT_PUBLIC_TW_URL` is set).
  */
 import {
   getEnvironment,
@@ -39,7 +36,7 @@ export const SEARCH_SITE_ORIGINS: Record<SearchSite, SiteOrigins> = {
   },
   terencewaters: {
     prod: 'https://terencewaters.com',
-    test: 'https://terencewaters.com',
+    test: 'https://tw-next-test.terencewaters.com',
   },
   tri: {
     prod: 'https://theresonantidentity.com',

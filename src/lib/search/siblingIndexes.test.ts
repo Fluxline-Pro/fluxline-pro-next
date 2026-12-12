@@ -1,5 +1,9 @@
 import type { SearchDocument, SearchIndexFile } from './contract/types';
-import { fetchSiblingIndex, loadSiblingIndexes } from './siblingIndexes';
+import {
+  fetchSiblingIndex,
+  loadSiblingIndexes,
+  platformFetch,
+} from './siblingIndexes';
 import { STORE_MOCK_INDEX } from './mocks/store';
 
 const storeTest: SearchIndexFile = {
@@ -97,6 +101,41 @@ describe('fetchSiblingIndex', () => {
     expect(wrongSite).toEqual({
       reason: expect.stringContaining('Expected site "cms"'),
     });
+  });
+});
+
+describe('request options', () => {
+  it('does not opt out of static rendering or into Next’s fetch cache, and follows redirects', async () => {
+    const fetchImpl = ok(storeTest);
+    await fetchSiblingIndex('store', 'test', { fetchImpl, warn: jest.fn() });
+    const init = (fetchImpl as jest.Mock).mock.calls[0][1];
+    // `cache: 'no-store'` / `revalidate: 0` makes a force-static route fail.
+    expect(init).not.toHaveProperty('cache');
+    expect(init).not.toHaveProperty('next');
+    expect(init.redirect).toBeUndefined();
+  });
+
+  it('falls back to the global fetch when Next’s original is absent', () => {
+    const plain = jest.fn();
+    const saved = globalThis.fetch;
+    globalThis.fetch = plain as unknown as typeof fetch;
+    try {
+      expect(platformFetch()).toBe(plain);
+    } finally {
+      globalThis.fetch = saved;
+    }
+  });
+
+  it('prefers the platform fetch over Next’s patched one', () => {
+    const original = jest.fn();
+    const patched = Object.assign(jest.fn(), { _nextOriginalFetch: original });
+    const saved = globalThis.fetch;
+    globalThis.fetch = patched as unknown as typeof fetch;
+    try {
+      expect(platformFetch()).toBe(original);
+    } finally {
+      globalThis.fetch = saved;
+    }
   });
 });
 
