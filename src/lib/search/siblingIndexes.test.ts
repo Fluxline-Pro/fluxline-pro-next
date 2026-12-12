@@ -52,8 +52,10 @@ describe('fetchSiblingIndex', () => {
       fetchImpl,
       warn,
       timeoutMs: 20,
+      retryDelayMs: 0,
     });
     expect(result).toEqual({ reason: expect.stringContaining('20 ms') });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
     expect(warn).toHaveBeenCalledTimes(1);
   });
 
@@ -64,9 +66,80 @@ describe('fetchSiblingIndex', () => {
     ).toEqual({ reason: 'HTTP 404' });
     const down = jest.fn().mockRejectedValue(new Error('ENOTFOUND'));
     expect(
-      await fetchSiblingIndex('cms', 'test', { fetchImpl: down, warn })
+      await fetchSiblingIndex('cms', 'test', {
+        fetchImpl: down,
+        warn,
+        retryDelayMs: 0,
+      })
     ).toEqual({ reason: expect.stringContaining('ENOTFOUND') });
+    expect(down).toHaveBeenCalledTimes(2);
     expect(warn).toHaveBeenCalledTimes(2);
+  });
+
+  it('retries after a cold-start timeout and then succeeds', async () => {
+    const fetchImpl = jest
+      .fn()
+      .mockImplementationOnce(
+        (_url: string, init?: RequestInit) =>
+          new Promise((_resolve, reject) =>
+            init?.signal?.addEventListener('abort', () =>
+              reject(init.signal?.reason)
+            )
+          )
+      )
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => storeTest,
+      });
+    const result = await fetchSiblingIndex('store', 'test', {
+      fetchImpl,
+      warn,
+      timeoutMs: 20,
+      retryDelayMs: 0,
+    });
+    expect(result).toEqual({ file: storeTest });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('retries a 5xx once, then gives up after the configured attempts', async () => {
+    const fetchImpl = jest.fn().mockResolvedValue({ ok: false, status: 503 });
+    const result = await fetchSiblingIndex('store', 'test', {
+      fetchImpl,
+      warn,
+      retryDelayMs: 0,
+    });
+    expect(result).toEqual({ reason: 'HTTP 503' });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not retry a 4xx or a body that is not JSON', async () => {
+    const notFound = jest.fn().mockResolvedValue({ ok: false, status: 404 });
+    const notFoundResult = await fetchSiblingIndex('cms', 'test', {
+      fetchImpl: notFound,
+      warn,
+      retryDelayMs: 0,
+    });
+    expect(notFound).toHaveBeenCalledTimes(1);
+    expect(notFoundResult).toEqual({ reason: 'HTTP 404' });
+    const html = jest.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => {
+        throw new SyntaxError('Unexpected token <');
+      },
+    });
+    const htmlResult = await fetchSiblingIndex('cms', 'test', {
+      fetchImpl: html,
+      warn,
+      retryDelayMs: 0,
+    });
+    expect(html).toHaveBeenCalledTimes(1);
+    expect(htmlResult).toEqual({
+      reason: expect.stringContaining('not JSON'),
+    });
   });
 
   it('leaves the site out when the file is invalid', async () => {
