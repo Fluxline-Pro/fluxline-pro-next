@@ -262,6 +262,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 'Brand Design',
                 'Personal Training',
                 'Coaching',
+                'IT Support',
+                'Microsoft 365',
+                'Azure',
                 'Digital Transformation',
                 'Operational Alignment',
               ],
@@ -299,6 +302,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                       '@type': 'Service',
                       name: 'Personal Training & Wellness',
                       url: 'https://www.fluxline.pro/services/personal-training',
+                    },
+                  },
+                  {
+                    '@type': 'Offer',
+                    itemOffered: {
+                      '@type': 'Service',
+                      name: 'IT Support: Microsoft 365 & Azure',
+                      url: 'https://www.fluxline.pro/services/it-support',
                     },
                   },
                   {

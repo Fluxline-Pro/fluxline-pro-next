@@ -1,51 +1,48 @@
 /**
  * Service Pricing Data
- * Pricing information for services that offer tiered programs
+ * Tier tables and "What's Included" comparisons for services with tiered
+ * programs.
+ *
+ * Tiers (names, who they're for, prices) come from the offerings catalog in
+ * src/lib/offerings, the single source of truth for prices (Slice 0). This file
+ * keeps only the feature comparison matrices, which are display content.
  */
 
-import { ServicePricing } from './types';
+import { formatPrice, getOffering, resolvePrice } from '@/lib/offerings';
+import { featureToKey, toProgramTiers } from './program-tiers';
+import type {
+  ComparisonValue,
+  ProgramFeature,
+  ServicePricing,
+  ServicePricingData,
+} from './types';
+
+/**
+ * Builds `features` + `comparison` from named rows, keyed the same way the
+ * comparison modal looks them up.
+ */
+function comparisonFrom(
+  rows: [name: string, values: Record<string, ComparisonValue>][]
+): Pick<ServicePricingData, 'features' | 'comparison'> {
+  const features: ProgramFeature[] = rows.map(([name]) => ({ name }));
+  const comparison = Object.fromEntries(
+    rows.map(([name, values]) => [featureToKey(name), values])
+  );
+  return { features, comparison };
+}
+
+const included = (note: string): ComparisonValue => ({ included: true, note });
+const USES_HOURS = 'Uses your support hours';
+const securityTraining = getOffering('it-support').addOns!.find(
+  (a) => a.id === 'security-training'
+)!;
+const TRAINING_ADD_ON = `Available as add-on: ${formatPrice(
+  resolvePrice(securityTraining.price)!
+)}`;
 
 export const SERVICE_PRICING: ServicePricing = {
   'personal-training': {
-    tiers: [
-      {
-        id: 'single-session',
-        name: 'Single Session',
-        idealFor:
-          'Clients needing simplified instruction, unsure about performing exercises, not wanting to commit to a monthly cadence',
-        monthlyRate: '$100/session',
-      },
-      {
-        id: 'online-pt-only',
-        name: 'Online PT Only',
-        idealFor: 'Remote clients, creatives seeking flexible support',
-        monthlyRate: 'Starting at $225/month',
-        rateNote: '(Varies by term length)',
-      },
-      {
-        id: 'hybrid-pt',
-        name: 'Hybrid PT',
-        idealFor: 'Local clients seeking in-person sessions + remote structure',
-        monthlyRate: 'Starting at $350/month',
-        rateNote: '(Varies by term length)',
-      },
-      {
-        id: 'online-hypertrophy',
-        name: 'Online PT-Hypertrophy',
-        idealFor:
-          'Remote clients focused on physique, nutrition, and metabolic coaching',
-        monthlyRate: 'Starting at $275/month',
-        rateNote: '(Varies by term length)',
-      },
-      {
-        id: 'hybrid-hypertrophy',
-        name: 'Hybrid PT-Hypertrophy',
-        idealFor:
-          'Full-spectrum transformation: movement, nutrition, emotional integration',
-        monthlyRate: 'Starting at $450/month',
-        rateNote: '(Varies by term length)',
-      },
-    ],
+    tiers: toProgramTiers(getOffering('personal-training')),
     features: [
       { name: 'Custom Training Plan' },
       { name: 'Biweekly Check-Ins' },
@@ -220,28 +217,7 @@ export const SERVICE_PRICING: ServicePricing = {
     },
   },
   design: {
-    tiers: [
-      {
-        id: 'starter',
-        name: 'Starter',
-        idealFor:
-          'A starting company needing initial branding and logo design',
-        monthlyRate: '$800',
-      },
-      {
-        id: 'signature',
-        name: 'Signature',
-        idealFor:
-          'Redesign, needed styling and style guide, setup with custom artwork',
-        monthlyRate: '$1,450',
-      },
-      {
-        id: 'premium',
-        name: 'Premium',
-        idealFor: 'Full brand redesign, app, and website design package',
-        monthlyRate: '$2,700',
-      },
-    ],
+    tiers: toProgramTiers(getOffering('design')),
     features: [
       { name: 'Logo Design' },
       { name: 'Pitch Deck' },
@@ -302,32 +278,7 @@ export const SERVICE_PRICING: ServicePricing = {
     },
   },
   development: {
-    tiers: [
-      {
-        id: 'starter',
-        name: 'Starter (Lean Launches)',
-        idealFor:
-          'Simple websites or landing pages for individuals, entrepreneurs and small businesses',
-        monthlyRate: '$1,750+',
-        rateNote: 'Basic website setup with up to 3 pages',
-      },
-      {
-        id: 'signature',
-        name: 'Signature (Growth Phase)',
-        idealFor:
-          'Full website (5-8 pages) or basic web app for growing businesses',
-        monthlyRate: '$3,500+',
-        rateNote: 'Includes content management and basic backend features',
-      },
-      {
-        id: 'premium',
-        name: 'Premium (Legacy Builders)',
-        idealFor:
-          'Custom web application or mobile app for established organizations',
-        monthlyRate: '$6,500+',
-        rateNote: 'Complete custom solution with ongoing support available',
-      },
-    ],
+    tiers: toProgramTiers(getOffering('development')),
     features: [
       { name: 'Custom Website Design' },
       { name: 'Mobile-Friendly Layout' },
@@ -428,5 +379,118 @@ export const SERVICE_PRICING: ServicePricing = {
         premium: true,
       },
     },
+  },
+
+  /**
+   * IT Support: Microsoft 365 & Azure. Plan scope per decision D-031.
+   */
+  'it-support': {
+    tiers: toProgramTiers(getOffering('it-support')),
+    ...comparisonFrom([
+      [
+        'Microsoft 365 support (routine administration)',
+        { starter: true, signature: true, premium: true },
+      ],
+      [
+        'IT support hours each month',
+        {
+          starter: included('1 hour'),
+          signature: included('2 hours'),
+          premium: included('4 hours'),
+        },
+      ],
+      [
+        'Two-step sign-in for everyone',
+        { starter: true, signature: true, premium: true },
+      ],
+      [
+        'Email spoofing protection',
+        { starter: true, signature: true, premium: true },
+      ],
+      [
+        'Security setup',
+        {
+          starter: 'Essential security setup',
+          signature: included('Full security setup'),
+          premium: included('Full security setup'),
+        },
+      ],
+      [
+        'Security alert monitoring (business hours)',
+        {
+          starter: true,
+          signature: true,
+          premium: included('Priority handling'),
+        },
+      ],
+      [
+        'Microsoft 365 data backup',
+        { starter: false, signature: true, premium: true },
+      ],
+      [
+        'Copilot readiness and setup',
+        { starter: false, signature: true, premium: true },
+      ],
+      [
+        'Company device management',
+        { starter: USES_HOURS, signature: true, premium: true },
+      ],
+      [
+        'Teams and SharePoint cleanup',
+        {
+          starter: USES_HOURS,
+          signature: USES_HOURS,
+          premium: included('Once a year'),
+        },
+      ],
+      [
+        'Data protection rules',
+        {
+          starter: false,
+          signature: USES_HOURS,
+          premium: included('Basic setup'),
+        },
+      ],
+      [
+        'Automations (Power Automate, Forms, Bookings)',
+        { starter: USES_HOURS, signature: USES_HOURS, premium: USES_HOURS },
+      ],
+      [
+        'Security awareness training',
+        {
+          starter: TRAINING_ADD_ON,
+          signature: TRAINING_ADD_ON,
+          premium: included('Quarterly'),
+        },
+      ],
+      [
+        'Monthly report',
+        {
+          starter: 'Short monthly summary',
+          signature: true,
+          premium: true,
+        },
+      ],
+      [
+        'Quarterly review and planning call',
+        { starter: false, signature: false, premium: true },
+      ],
+      [
+        'Help with cyber insurance forms',
+        {
+          starter: USES_HOURS,
+          signature: USES_HOURS,
+          premium: included('Once a year'),
+        },
+      ],
+      [
+        'Microsoft Teams chat support',
+        { starter: false, signature: true, premium: true },
+      ],
+      [
+        'Direct phone line for urgent issues',
+        { starter: false, signature: false, premium: true },
+      ],
+    ]),
   },
 };

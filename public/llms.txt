@@ -22,6 +22,7 @@ Fluxline builds systems that work, brands that connect, and practices that last.
 - [Brand & Experience Design](https://www.fluxline.pro/services/design): Visual identity expressed through simplified human-centered design and experience
 - [Web Development & Digital Architecture](https://www.fluxline.pro/services/development): Custom web applications scaled with maximum precision and modularity
 - [Personal Training & Wellness](https://www.fluxline.pro/services/personal-training): Embodied identity work through physical and emotional transformation
+- [IT Support: Microsoft 365 & Azure](https://www.fluxline.pro/services/it-support): Monthly Microsoft 365 support, security, and hands-on IT help for solopreneurs and small teams in the United States; Azure management as an add-on
 
 ## Key terms
 
