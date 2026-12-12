@@ -40,9 +40,31 @@ This project separates environment variables into three distinct scopes:
 | `NEXT_PUBLIC_MSAL_CLIENT_ID`     | SHARED Fluxline Entra app registration (client) ID — header sign-in/avatar               | `00000000-0000-...`                              |
 | `NEXT_PUBLIC_MSAL_AUTHORITY`     | Entra authority URL for the shared tenant (CIAM authority for External ID)               | `https://login.microsoftonline.com/<tenant-id>`  |
 | `NEXT_PUBLIC_ACCOUNT_URL`        | Account portal URL for the avatar menu's "My Account" link (optional, has default)       | `https://account.fluxline.pro`                   |
+| `NEXT_PUBLIC_CMS_URL`            | CMS origin: content gate, and where CMS search results link (optional, see below)        | `https://cms-test.fluxline.pro`                  |
+| `NEXT_PUBLIC_STORE_URL`          | Storefront origin: checkout hand-off, and where store search results link (optional)     | `https://test-store.fluxline.pro`                |
+| `NEXT_PUBLIC_TW_URL`             | Where TerenceWaters.com search results link (optional)                                   | `https://terencewaters.com`                      |
+| `NEXT_PUBLIC_TRI_URL`            | Where TheResonantIdentity.com search results link (optional)                             | `https://tri-test.theresonantidentity.com`       |
 | `SITE_URL`                       | Canonical site URL                                                                       | `https://fluxline.pro`                           |
 | `GITHUB_TOKEN`                   | Optional build-time GitHub API token for the `/github` page (server-only, never public)  | `ghp_...`                                        |
 | `GITHUB_API_TOKEN`               | Fallback alias for `GITHUB_TOKEN`                                                        | `ghp_...`                                        |
+
+#### Ecosystem search origins
+
+Ecosystem search (`/search/` and the header search icon) is on in dev and
+test builds and off in PROD, by `NEXT_PUBLIC_ENVIRONMENT`
+(`src/lib/search/flags.ts`). Where a result from another site links is
+resolved in this order (`src/lib/search/sites.ts`):
+
+1. The site's variable above (`NEXT_PUBLIC_STORE_URL`, `NEXT_PUBLIC_CMS_URL`,
+   `NEXT_PUBLIC_TW_URL`, `NEXT_PUBLIC_TRI_URL`), upgraded to `https://`
+   except on localhost.
+2. Otherwise the default for the build: PROD origins in PROD builds, test
+   origins in dev and test builds. TerenceWaters.com has no test host yet,
+   so it links to its PROD origin in every build.
+
+Leave the variables unset in local `.env` files, so a test build never links
+to PROD by accident. The test deploy workflow sets the store and CMS test
+origins explicitly.
 
 ### Local Development Variables (`.env.local.example`)
 
