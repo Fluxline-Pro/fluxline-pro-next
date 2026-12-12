@@ -1,4 +1,4 @@
-import type { SearchIndexFile } from './contract/types';
+import type { SearchDocument, SearchIndexFile } from './contract/types';
 import { fetchSiblingIndex, loadSiblingIndexes } from './siblingIndexes';
 import { STORE_MOCK_INDEX } from './mocks/store';
 
@@ -6,10 +6,11 @@ const storeTest: SearchIndexFile = {
   ...STORE_MOCK_INDEX,
   environment: 'test',
   // A site's real file carries no mock flags.
-  documents: STORE_MOCK_INDEX.documents.map((doc) => ({
-    ...doc,
-    mock: undefined,
-  })),
+  documents: STORE_MOCK_INDEX.documents.map((doc) => {
+    const real: SearchDocument = { ...doc };
+    delete real.mock;
+    return real;
+  }),
 };
 
 const ok = (body: unknown): typeof fetch =>
