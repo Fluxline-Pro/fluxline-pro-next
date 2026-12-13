@@ -173,7 +173,7 @@ describe('site pages', () => {
     '/legal/personal-training-waiver/',
     '/legal/articles-of-conversion/',
     '/legal/glossary/',
-    '/legal/glossary/core-mythic-terms/',
+    '/resonance-core-framework/glossary/',
     '/legal/glossary/technical-terms/',
   ])('indexes %s', (pagePath) => {
     const doc = documents.find((d) => d.type === 'page' && d.path === pagePath);

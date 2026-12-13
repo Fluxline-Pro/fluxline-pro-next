@@ -31,6 +31,11 @@
       "statusCode": 301
     },
     {
+      "route": "/legal/glossary/core-mythic-terms*",
+      "redirect": "/resonance-core-framework/glossary/",
+      "statusCode": 301
+    },
+    {
       "route": "/api/*",
       "allowedRoles": ["anonymous"],
       "headers": {

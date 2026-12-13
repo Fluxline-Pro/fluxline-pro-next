@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The glossary now follows the book. A new `/resonance-core-framework/glossary/` page lists all 265 entries of Glossary – Part I from *The Resonance Core Framework™*, First Edition, Volume I, word for word with their chapter tags, dated December 13, 2026 (`src/assets/rcf/glossary-part-1.ts`). It replaces the Core Mythic Terms page, whose last version is archived in `src/assets/legal/archive/2026-12-13/glossary-mythic-terms.md`; `/legal/glossary/core-mythic-terms*` now redirects (301) to the new page. The older combined glossary (`src/assets/legal/glossary.md`, unused by any page) is archived as `src/assets/legal/archive/2026-12-13/glossary.md`, and its unused copy `src/assets/legal/glossary.ts` is removed. The glossary landing page links to the new page, and the search index lists it in place of the old one. Technical & Professional Terms is unchanged.
+
 ## [v3_7_1.PROD] - 2026-12-12
 
 Ecosystem search is turned on in production (#501), plus the end-to-end test fix (#504). Tag: `v3_7_1.PROD`.
