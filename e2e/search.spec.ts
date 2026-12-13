@@ -5,9 +5,10 @@ import { test, expect, type Page } from '@playwright/test';
  * Like smoke.spec.ts, these run on `out/` served by `yarn serve:static`: run
  * `yarn build` first.
  *
- * Search is on in dev and test builds and off in PROD. CI builds without
- * NEXT_PUBLIC_ENVIRONMENT, which is PROD, so CI checks that search stays off;
- * build with NEXT_PUBLIC_ENVIRONMENT=test to run the search checks.
+ * Search is on in every build (dev, test and PROD). CI builds without
+ * NEXT_PUBLIC_ENVIRONMENT, which is PROD, so CI exercises search against the
+ * PROD sibling sites' published indexes. If a build ever has search off, the
+ * `search on` blocks skip themselves.
  */
 
 const CONSENT = JSON.stringify({
@@ -51,7 +52,9 @@ async function searchEnabled(
   return index.documents.length > 0;
 }
 
-test.describe('search off (PROD build)', () => {
+// Only reachable in a build where the search flag is off (none today; kept so
+// switching search off in an environment is still covered).
+test.describe('search off (flag off in this build)', () => {
   test.beforeEach(async ({ request }) => {
     test.skip(await searchEnabled(request), 'search is on in this build');
   });
@@ -92,7 +95,7 @@ async function openHeaderSearch(page: Page) {
 
 test.describe('search page', () => {
   test.beforeEach(async ({ request }) => {
-    test.skip(!(await searchEnabled(request)), 'PROD build: search is off');
+    test.skip(!(await searchEnabled(request)), 'search is off in this build');
   });
 
   test('opened directly, shows just the search bar and a prompt', async ({
@@ -129,10 +132,13 @@ test.describe('search page', () => {
     await page.goto('/search/');
     await page.getByRole('searchbox').fill('window of choice');
     await expect(page).toHaveURL(/\/search\/\?q=window\+of\+choice$/);
-    await expect(results(page).first()).toBeVisible();
-    await expect(results(page).first().locator('h2')).toContainText(
-      'Window of Choice'
-    );
+    // Other sites' live results can rank first, so check that the Fluxline.pro
+    // page is among the results and not that it is the first one.
+    await expect(
+      results(page)
+        .filter({ has: page.locator('h2', { hasText: 'Window of Choice' }) })
+        .first()
+    ).toBeVisible();
   });
 
   test('type chips filter the results and update the URL', async ({ page }) => {
@@ -224,7 +230,7 @@ test.describe('search page', () => {
 
 test.describe('header search', () => {
   test.beforeEach(async ({ request }) => {
-    test.skip(!(await searchEnabled(request)), 'PROD build: search is off');
+    test.skip(!(await searchEnabled(request)), 'search is off in this build');
   });
 
   test('no page links to /search/: the header icon is the only entry point', async ({

@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [v3_7_1.PROD] - 2026-12-12
+
+Ecosystem search is turned on in production (#501), plus the end-to-end test fix (#504). Tag: `v3_7_1.PROD`.
+
+### Changed
+
+- Ecosystem search is on in PROD (#501): the header search icon, the `/search/` page and fluxline.pro's own `/search-index.json` now work in production builds. PROD builds merge the other sites' production `/search-index.json` files and never use sample data. A sibling file that is missing, slow, invalid or from the wrong site or environment is still left out with a warning, never a build failure.
+
 ## [v3_7_0.PROD] - 2026-12-12
 
 Ecosystem search (dev and test only), the shared AI gateway, the Support Center, the December 2026 launch book facts, and the Volume 1 eBook at $14.99. Tag: `v3_7_0.PROD`.

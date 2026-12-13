@@ -254,9 +254,11 @@ describe('buildFluxlineIndex', () => {
     expect(index.documents).toHaveLength(documents.length);
   });
 
-  it('is empty in PROD, where the search flag is off', async () => {
+  it('has the real documents in PROD, where the search flag is on', async () => {
     const index = await buildFluxlineIndex({ now, environment: 'prod' });
-    expect(index.documents).toEqual([]);
+    expect(index).toMatchObject({ site: 'fluxline', environment: 'prod' });
+    expect(index.documents).toHaveLength(documents.length);
+    expect(index.documents.some((doc) => doc.mock)).toBe(false);
   });
 });
 
@@ -334,13 +336,28 @@ describe('buildMergedIndex', () => {
     expect(warn).toHaveBeenCalledTimes(1);
   });
 
-  it('is empty in PROD: no documents and no mock data', async () => {
-    const merged = await buildMergedIndex({ now, environment: 'prod' });
-    expect(merged).toMatchObject({
+  it('a PROD build with no sibling files has fluxline.pro documents only, and never uses fixtures', async () => {
+    const merged = await buildMergedIndex({
+      now,
       environment: 'prod',
-      sites: [],
-      documents: [],
+      siblingIndexes: [],
+      warn,
     });
+    expect(merged.environment).toBe('prod');
+    expect(merged.sites).toEqual(['fluxline']);
+    expect(merged.documents).toHaveLength(documents.length);
+    expect(merged.documents.some((doc) => doc.mock)).toBe(false);
+  });
+
+  it('a PROD build leaves out a sibling file that carries mock documents', async () => {
+    const merged = await buildMergedIndex({
+      now,
+      environment: 'prod',
+      siblingIndexes: [{ ...STORE_MOCK_INDEX, environment: 'prod' as const }],
+      warn,
+    });
+    expect(merged.sites).toEqual(['fluxline']);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('store'));
   });
 });
 
