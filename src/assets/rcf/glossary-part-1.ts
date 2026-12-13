@@ -9,10 +9,11 @@
  *
  * Part II and Part III terms are added when Volumes II and III publish.
  * The Fluxline Core Mythic Terms this page replaces are archived in
- * src/assets/legal/archive/2026-12-13/glossary-mythic-terms.md.
+ * src/assets/legal/archive/2026-12-13/glossary-mythic-terms.md, and the
+ * older combined glossary in src/assets/legal/archive/2026-12-13/glossary.md.
  */
 
-import { RCF_FRAMEWORK_PATH } from '@/lib/resonanceCore';
+import { RCF_FRAMEWORK_PATH, RCF_TRADEMARK } from '@/lib/resonanceCore';
 
 /** Where the glossary lives on fluxline.pro (no trailing slash). */
 export const RCF_GLOSSARY_PATH = `${RCF_FRAMEWORK_PATH}/glossary`;
@@ -35,6 +36,9 @@ export const RCF_GLOSSARY_UPDATED = 'December 13, 2026';
 
 export const RCF_GLOSSARY_SOURCE =
   'The Resonance Core Framework™, First Edition, Volume I: Glossary – Part I';
+
+/** One-line description shared by the page metadata and the landing card. */
+export const RCF_GLOSSARY_DESCRIPTION = `Every term in the Glossary – Part I of ${RCF_TRADEMARK}, First Edition, Volume I, word for word from the book.`;
 
 export const RCF_GLOSSARY: RcfGlossaryEntry[] = [
   {
@@ -209,8 +213,7 @@ export const RCF_GLOSSARY: RcfGlossaryEntry[] = [
     id: 'catastrophe-illusion',
     term: 'Catastrophe Illusion',
     letter: 'C',
-    definition:
-      "States that our entire goal's success is at risk of failure.",
+    definition: "States that our entire goal's success is at risk of failure.",
     chapter: 'Ch 9',
   },
   {
@@ -473,8 +476,7 @@ export const RCF_GLOSSARY: RcfGlossaryEntry[] = [
     id: 'dii-scoring',
     term: 'DII Scoring',
     letter: 'D',
-    definition:
-      'See DII Score.',
+    definition: 'See DII Score.',
     chapter: 'Ch 5',
   },
   {
@@ -649,8 +651,7 @@ export const RCF_GLOSSARY: RcfGlossaryEntry[] = [
     id: 'ethical-guardrails',
     term: 'Ethical Guardrails',
     letter: 'E',
-    definition:
-      'See Moral and Ethical Guardrails.',
+    definition: 'See Moral and Ethical Guardrails.',
     chapter: 'Ch 7',
   },
   {
@@ -969,8 +970,7 @@ export const RCF_GLOSSARY: RcfGlossaryEntry[] = [
     id: 'identity-erosion',
     term: 'Identity Erosion',
     letter: 'I',
-    definition:
-      'The gradual process that ends in Identity Collapse.',
+    definition: 'The gradual process that ends in Identity Collapse.',
     chapter: 'Ch 11',
   },
   {
@@ -1337,8 +1337,7 @@ export const RCF_GLOSSARY: RcfGlossaryEntry[] = [
     id: 'moral-guardrails',
     term: 'Moral Guardrails',
     letter: 'M',
-    definition:
-      'See Moral and Ethical Guardrails.',
+    definition: 'See Moral and Ethical Guardrails.',
     chapter: 'Ch 7',
   },
   {
@@ -2033,8 +2032,7 @@ export const RCF_GLOSSARY: RcfGlossaryEntry[] = [
     id: 'urgency-illusion',
     term: 'Urgency Illusion',
     letter: 'U',
-    definition:
-      'States that our goals require immediate attention.',
+    definition: 'States that our goals require immediate attention.',
     chapter: 'Ch 9',
   },
   {

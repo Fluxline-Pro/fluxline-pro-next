@@ -128,8 +128,8 @@ export default function RcfGlossaryClient() {
               philosophy as The RCF uses them.
             </p>
             <p style={{ margin: 0 }}>
-              Part II and Part III terms will be added as Volumes II and III
-              are published.
+              Part II and Part III terms will be added as Volumes II and III are
+              published.
             </p>
           </div>
 
