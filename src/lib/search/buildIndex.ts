@@ -328,7 +328,7 @@ export interface BuildSearchOptions {
 export interface BuildMergedIndexOptions extends BuildSearchOptions {
   /**
    * Sibling-site files to merge in place of the default source (sample
-   * fixtures in dev builds, fetched files in test builds). Used by tests.
+   * fixtures in dev builds, fetched files in test and PROD builds). Used by tests.
    */
   siblingIndexes?: SearchIndexFile[];
   /** Warning sink for left-out sites; defaults to `console.warn`. */
@@ -336,8 +336,8 @@ export interface BuildMergedIndexOptions extends BuildSearchOptions {
 }
 
 /**
- * fluxline.pro's own `search-index.json` (contract v2). Empty while the
- * search feature flag is off (PROD).
+ * fluxline.pro's own `search-index.json` (contract v2). Empty only in an
+ * environment where the search feature flag is off.
  */
 export async function buildFluxlineIndex({
   now = new Date(),
@@ -359,8 +359,9 @@ export async function buildFluxlineIndex({
 /**
  * The index the /search/ page loads: fluxline.pro's file plus the sibling
  * sites' files. Test builds fetch the siblings' published
- * `/search-index.json`; dev builds use the sample fixtures; PROD is empty
- * while the search feature flag is off. A sibling file that is missing,
+ * `/search-index.json` (PROD builds fetch the PROD files, and never use sample
+ * fixtures); dev builds use the sample fixtures; an environment where the
+ * search feature flag is off is empty. A sibling file that is missing,
  * invalid or collides with an id already merged is left out with a warning;
  * fluxline.pro's own file is validated strictly and fails the build.
  */

@@ -85,11 +85,29 @@ describe('search index routes', () => {
     }
   });
 
-  it('both are empty in a PROD build', async () => {
+  it('/search-index.json serves real fluxline documents in a PROD build', async () => {
     process.env = { ...env, NEXT_PUBLIC_ENVIRONMENT: 'prod' };
     await GET();
-    await getEcosystemIndex();
-    for (const [served] of json.mock.calls as [Body][])
-      expect(served.documents).toEqual([]);
+    expect(body()).toMatchObject({
+      contractVersion: 2,
+      site: 'fluxline',
+      environment: 'prod',
+    });
+    expect(body().documents.length).toBeGreaterThan(0);
+  });
+
+  it('/search/ecosystem-index.json falls back to fluxline.pro alone in a PROD build when no sibling answers, with no fixtures', async () => {
+    process.env = { ...env, NEXT_PUBLIC_ENVIRONMENT: 'prod' };
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const original = globalThis.fetch;
+    globalThis.fetch = jest.fn().mockRejectedValue(new Error('offline'));
+    try {
+      await getEcosystemIndex();
+      expect(body().sites).toEqual(['fluxline']);
+      expect(body().documents.length).toBeGreaterThan(0);
+    } finally {
+      globalThis.fetch = original;
+      warn.mockRestore();
+    }
   });
 });

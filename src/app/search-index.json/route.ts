@@ -5,7 +5,7 @@ import { buildFluxlineIndex } from '@/lib/search/buildIndex';
  * written at export time to `out/search-index.json`. Other tools read this
  * file; the /search/ page loads the merged index instead.
  *
- * Contract: docs/search/CONTRACT.md. Empty while search is off (PROD).
+ * Contract: docs/search/CONTRACT.md. Empty where search is off.
  */
 export const dynamic = 'force-static';
 
