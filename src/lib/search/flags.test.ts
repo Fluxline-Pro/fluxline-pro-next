@@ -1,9 +1,9 @@
 import { isSearchEnabled } from './flags';
 
 describe('isSearchEnabled', () => {
-  it('is on in dev and test builds and off in PROD', () => {
+  it('is on in dev, test and PROD builds', () => {
     expect(isSearchEnabled('dev')).toBe(true);
     expect(isSearchEnabled('test')).toBe(true);
-    expect(isSearchEnabled('prod')).toBe(false);
+    expect(isSearchEnabled('prod')).toBe(true);
   });
 });
