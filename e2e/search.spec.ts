@@ -132,10 +132,13 @@ test.describe('search page', () => {
     await page.goto('/search/');
     await page.getByRole('searchbox').fill('window of choice');
     await expect(page).toHaveURL(/\/search\/\?q=window\+of\+choice$/);
-    await expect(results(page).first()).toBeVisible();
-    await expect(results(page).first().locator('h2')).toContainText(
-      'Window of Choice'
-    );
+    // Other sites' live results can rank first, so check that the Fluxline.pro
+    // page is among the results and not that it is the first one.
+    await expect(
+      results(page)
+        .filter({ has: page.locator('h2', { hasText: 'Window of Choice' }) })
+        .first()
+    ).toBeVisible();
   });
 
   test('type chips filter the results and update the URL', async ({ page }) => {
