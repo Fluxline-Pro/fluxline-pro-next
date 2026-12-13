@@ -102,8 +102,7 @@ export default function FxNav({
   const [isNavHidden, setIsNavHidden] = React.useState(false);
   const lastScrollY = React.useRef(0);
 
-  // Header search panel (FxNavSearch), shown only where search is on (dev and
-  // test builds). Never open together with the phone menu, closed on route
+  // Header search panel (FxNavSearch), shown only where search is on. Never open together with the phone menu, closed on route
   // changes, and it keeps the header on screen.
   const searchEnabled = isSearchEnabled();
   const [searchOpen, setSearchOpen] = React.useState(false);

@@ -50,8 +50,8 @@ This project separates environment variables into three distinct scopes:
 
 #### Ecosystem search origins
 
-Ecosystem search (`/search/` and the header search icon) is on in dev and
-test builds and off in PROD, by `NEXT_PUBLIC_ENVIRONMENT`
+Ecosystem search (`/search/` and the header search icon) is on in every
+environment (dev, test and PROD), controlled by `NEXT_PUBLIC_ENVIRONMENT`
 (`src/lib/search/flags.ts`). Where a result from another site links is
 resolved in this order (`src/lib/search/sites.ts`):
 
