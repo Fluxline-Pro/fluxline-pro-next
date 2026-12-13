@@ -3,6 +3,15 @@
  * Data and configuration for the Services page
  */
 
+import {
+  AZURE_MANAGEMENT,
+  formatPrice,
+  formatUsd,
+  IT_SUPPORT,
+  resolvePrice,
+} from '@/lib/offerings';
+import type { Price } from '@/lib/offerings';
+
 export const FLUXLINE_TAGLINE =
   "We're not done yet—\nbut we're already extraordinary.";
 export const FLUXLINE_SECONDARY_TAGLINE =
@@ -26,10 +35,33 @@ export const PERSONAL_TRAINING_SUMMARY =
 export const RESONANCE_CORE_SUMMARY =
   '<strong>A transformational system for decoding your cues, reframing your narratives, and authoring the identity you choose to live from.</strong> <a href="/resonance-core-framework/">The Resonance Core Framework™</a> is a guided, structured process that helps you understand the patterns shaping your life — somatic, emotional, narrative, and identity based. Through archetypal mapping, reflective inquiry, and identity recalibration, you learn to align your inner world with the life, work, and relationships you\'re trying to build.<br /><br />This isn\'t generic coaching. This is <strong>identity work</strong>, <strong>narrative work</strong>, and <strong>embodiment work</strong> — woven into a single, coherent system.<br /><br /><strong>Identity in Motion</strong> is a $99, four-week guided program for people who keep getting stuck with their health goals. It uses the framework to map internal roles and blocks, define an identity that supports consistency, and build sustainable habits through embodied practice. <a href="/scrolls/pdfs/Fluxline_RCF_4Week_Unblocking_Program_v4.pdf" target="_blank" rel="noopener noreferrer">Download the Identity in Motion white paper (PDF)</a>.';
 
+/** Prices quoted in IT Support copy, read from the offerings catalog. */
+const itPrice = (tierId: string) => {
+  const tier = IT_SUPPORT.tiers.find((t) => t.id === tierId)!;
+  return (resolvePrice(tier.price) as Extract<Price, { kind: 'recurring' }>)
+    .amount;
+};
+const IT_STARTER = formatUsd(itPrice('starter'));
+const IT_SIGNATURE = formatUsd(itPrice('signature'));
+const IT_PREMIUM = formatUsd(itPrice('premium'));
+const IT_USERS = IT_SUPPORT.tiers[0].users!;
+const itHours = (tierId: string) =>
+  IT_SUPPORT.tiers.find((t) => t.id === tierId)!.includedHoursPerMonth;
+const IT_ASSESSMENT = formatPrice(
+  resolvePrice(IT_SUPPORT.addOns!.find((a) => a.id === 'assessment')!.price)!
+);
+const AZURE_PRICES = AZURE_MANAGEMENT.tiers
+  .slice(0, 2)
+  .map((t) => `${t.name} (${formatPrice(resolvePrice(t.price)!)})`)
+  .join(' or ');
+
+export const IT_SUPPORT_SUMMARY = `<strong>Monthly Microsoft 365 support and hands-on IT help, so your technology stays secure and out of your way.</strong> Fluxline IT Support looks after the Microsoft 365 your business runs on: adding and removing people, licenses, passwords, mailboxes, permissions, and the security settings that keep it all protected. Each plan also includes hands-on support hours for everything else, from a laptop that won't cooperate to a new shared calendar.<br /><br />Plans are built for solopreneurs and small teams across the United States, start with an IT Assessment so we know exactly what you have, and run month to month. Azure management is available as an add-on. You always keep full ownership of your accounts.`;
+
 export type ServiceCategoryType =
   | 'foundation'
   | 'body-practice'
   | 'brand-digital'
+  | 'technology'
   | 'depth-strategy';
 
 export interface ServiceFAQ {
@@ -52,6 +84,8 @@ export interface ServiceCategory {
   seoDescription?: string;
   /** Alt text for the detail page's rail image. Defaults to `title`. */
   imageAlt?: string;
+  /** Where the service is offered, for structured data. Defaults to "Worldwide". */
+  areaServed?: string;
 }
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
@@ -243,6 +277,58 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
           'Can Fluxline help with content ecosystem design and content strategy?',
         answer:
           "Yes. Content ecosystem design — structuring, tagging, publishing, and distributing content so it works as a coherent, searchable, AI-ingestible knowledge base — is one of Fluxline's core competencies.",
+      },
+    ],
+  },
+  {
+    id: 'it-support',
+    title: 'IT Support: Microsoft 365 & Azure',
+    description:
+      'Monthly Microsoft 365 support, security, and hands-on IT help for solopreneurs and small teams.',
+    summary: IT_SUPPORT_SUMMARY,
+    icon: 'Settings',
+    path: '/services/it-support',
+    seoTitle: 'IT Support for Microsoft 365 & Azure',
+    seoDescription:
+      'Monthly IT support for solopreneurs and small teams in the United States: Microsoft 365 administration, security, backup, Copilot readiness, and Azure care.',
+    // PLACEHOLDER (F-022): no IT Support image yet, so the page uses the
+    // services fallback image this alt text describes.
+    imageAlt:
+      'A hand touching a five-star customer service rating in front of a person in a suit',
+    areaServed: 'United States',
+    category: 'technology',
+    faqs: [
+      {
+        question: "What does Fluxline's IT support include?",
+        answer: `Every plan includes Microsoft 365 support (adding and removing people, licenses, password resets, mailboxes, permissions, and security alert monitoring) plus hands-on IT support hours each month: ${itHours('starter')} hour on Starter, ${itHours('signature')} on Signature, and ${itHours('premium')} on Premium. Signature and Premium add Microsoft 365 data backup, Copilot readiness and setup, and company device management. Premium adds quarterly security awareness training and a quarterly review and planning call.`,
+      },
+      {
+        question: 'How much does IT support cost?',
+        answer: `Plans are ${IT_STARTER}, ${IT_SIGNATURE}, or ${IT_PREMIUM} a month and cover up to ${IT_USERS.included} users, plus ${formatUsd(IT_USERS.extraUserMonthly)} a month for each additional user. A 12-month agreement saves 10%. Every plan starts with a ${IT_ASSESSMENT} IT Assessment, credited toward your plan when you start within 30 days. Teams of more than ${IT_USERS.max} people receive a custom quote.`,
+      },
+      {
+        question: 'Does Fluxline manage Azure?',
+        answer: `Yes, as an add-on to any IT Support plan: ${AZURE_PRICES}. Larger environments receive a custom quote. Azure usage itself is billed by Microsoft directly to you.`,
+      },
+      {
+        question: 'Is IT support remote or on-site?',
+        answer:
+          "Support is remote, for businesses in the United States. On-site visits happen only in extenuating circumstances along Utah's Wasatch Front, with a transportation fee.",
+      },
+      {
+        question: 'Do I have to sign a long contract?',
+        answer:
+          "No. Plans run month to month with 30 days' notice, or you can choose a 12-month agreement at 10% off. If you leave a 12-month agreement early, you pay back only the discount you received.",
+      },
+      {
+        question: 'Who owns my Microsoft 365 and Azure accounts?',
+        answer:
+          'You do. You keep full admin ownership of your accounts at all times, and when you leave, we hand everything back with documentation and remove our access.',
+      },
+      {
+        question: 'Does Fluxline sell Microsoft 365 licenses?',
+        answer:
+          'Not at this time. You buy licenses directly from Microsoft, and the IT Assessment tells you which ones you need.',
       },
     ],
   },

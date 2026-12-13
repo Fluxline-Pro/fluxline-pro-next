@@ -1,0 +1,27 @@
+{
+  "contractVersion": 2,
+  "site": "terencewaters",
+  "environment": "dev",
+  "generatedAt": "2026-12-10T12:00:00Z",
+  "documents": [
+    {
+      "id": "terencewaters:blog-post:sample-post",
+      "site": "terencewaters",
+      "type": "blog-post",
+      "title": "[Sample] Article",
+      "path": "/blog/sample-post/",
+      "excerpt": "Sample excerpt for an article.",
+      "headings": [],
+      "body": "Sample plain-text body for an article.",
+      "tags": [],
+      "publishedAt": "2026-03-01T09:30:00-05:00",
+      "audience": "public",
+      "source": {
+        "system": "markdown",
+        "ref": "content/blog/sample-post.md"
+      },
+      "mock": true,
+      "contentHash": "6cbf035e2f2c31cdbb0f187b2544675fb4b2b142f385bb85f07aeb57f046ecea"
+    }
+  ]
+}

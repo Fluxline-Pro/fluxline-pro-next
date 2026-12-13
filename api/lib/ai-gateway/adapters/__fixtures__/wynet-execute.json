@@ -1,0 +1,15 @@
+{
+  "_comment": "PROVISIONAL fixture: WYNet has not published its flow-execution response yet. Replace with a real response when it does, and update mapWynetResponse in wynet.js.",
+  "completed": {
+    "outcome": "completed",
+    "output": {
+      "text": "Window of Choice is the space between a trigger and a response [1]."
+    },
+    "finishReason": "stop",
+    "usage": { "inputTokens": 220, "outputTokens": 18 }
+  },
+  "blocked": {
+    "outcome": "blocked",
+    "policy": "prompt-guard"
+  }
+}

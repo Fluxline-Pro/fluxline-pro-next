@@ -45,6 +45,7 @@ const SERVICE_LABELS = {
   it_consulting: 'IT / Business Consulting',
   graphic_design: 'Graphic Design',
   web_development: 'Web Development',
+  it_support: 'IT Support: Microsoft 365 & Azure',
   resonance_coaching: 'Resonance Core Framework Coaching',
   podcast_guest: 'Podcast Guest Pitch — The Resonant Identity',
   help_me_choose: "I don't know",

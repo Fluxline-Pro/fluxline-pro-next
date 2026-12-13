@@ -4,12 +4,23 @@ import React from 'react';
 import FxCard from '@/theme/components/dsm/FxCard';
 import { SERVICE_CATEGORIES } from '../../constants';
 
+/**
+ * Hand-picked neighbors, where the first three other services aren't the
+ * natural next step. Every other service keeps the default.
+ */
+const RELATED_OVERRIDES: Record<string, string[]> = {
+  'it-support': ['development', 'consulting', 'design'],
+};
+
 export const RelatedServices: React.FC<{ currentServiceId: string }> = ({
   currentServiceId,
 }) => {
-  const relatedServices = SERVICE_CATEGORIES.filter(
-    (s) => s.id !== currentServiceId
-  ).slice(0, 3);
+  const override = RELATED_OVERRIDES[currentServiceId];
+  const relatedServices = override
+    ? override
+        .map((id) => SERVICE_CATEGORIES.find((s) => s.id === id))
+        .filter((s): s is (typeof SERVICE_CATEGORIES)[number] => Boolean(s))
+    : SERVICE_CATEGORIES.filter((s) => s.id !== currentServiceId).slice(0, 3);
 
   if (relatedServices.length === 0) return null;
 

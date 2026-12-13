@@ -1,12 +1,12 @@
 ---
 title: 'Pre-Orders Open for The Resonance Core Framework™ Book'
-subtitle: 'The book by Terence Waters is available to pre-order on the Fluxline Store, with release targeted for Q1 2027'
-description: 'Fluxline Resonance Group opens pre-orders for The Resonance Core Framework™, the book by founder Terence Waters, on the Fluxline Store. Release is targeted for Q1 2027.'
+subtitle: 'The book by Terence Waters is available to pre-order on the Fluxline Store, with Volume 1 releasing December 21, 2026'
+description: 'Fluxline Resonance Group opens pre-orders for The Resonance Core Framework™, the book by founder Terence Waters, on the Fluxline Store. Volume 1 releases December 21, 2026.'
 author: 'Fluxline Resonance Group'
 # Noon UTC, not a bare date: the page formats this in the reader's time zone,
 # and a bare date (midnight UTC) shows as November 19 in the Americas.
 publishedDate: '2026-11-20T12:00:00Z'
-lastUpdated: '2026-11-21T12:00:00Z'
+lastUpdated: '2026-12-12T12:00:00Z'
 category: 'Product Release'
 tags: ['Resonance Core Framework', 'book', 'pre-order', 'launch']
 imageUrl: '/books/posts/resonance-core-framework/images/The-Resonance-Core-Book.jpg'
@@ -14,7 +14,7 @@ imageAlt: 'The Resonance Core Framework book cover'
 glyphTag: '🜂'
 emotionalCue: 'Ignition'
 seoTitle: 'Pre-Orders Open: The Resonance Core Framework™ Book'
-seoDescription: 'Pre-orders are open on the Fluxline Store for The Resonance Core Framework™, the book by Terence Waters. Release is targeted for Q1 2027.'
+seoDescription: 'Pre-orders are open on the Fluxline Store for The Resonance Core Framework™, the book by Terence Waters. Volume 1 releases December 21, 2026.'
 seoKeywords:
   [
     'Resonance Core Framework',
@@ -30,7 +30,7 @@ seoKeywords:
   ]
 ---
 
-**Salt Lake City, Utah, November 20, 2026.** Fluxline Resonance Group, LLC today opened pre-orders for **The Resonance Core Framework™**, the book by founder and CEO Terence Waters. Pre-orders are open now on the [Fluxline Store](https://store.fluxline.pro/book). Release is targeted for Q1 2027. The [pre-order options](https://store.fluxline.pro/deals) are led by the RCF Founders Pass, a founding-member pass covering every current and future digital offering, at $89 for the first year.
+**Salt Lake City, Utah, November 20, 2026.** Fluxline Resonance Group, LLC today opened pre-orders for **The Resonance Core Framework™**, the book by founder and CEO Terence Waters. Pre-orders are open now on the [Fluxline Store](https://store.fluxline.pro/book). Volume 1 releases December 21, 2026; pre-order pricing runs through January 4, 2027. The [pre-order options](https://store.fluxline.pro/deals) are led by the RCF Founders Pass, a founding-member pass covering every current and future digital offering, at $89 for the first year.
 
 > "It's an honor to think that my dissertation about identity-aligned decision-making and resonance would become the foundation for everything Fluxline stands for. I'm truly touched to know I will be bringing this framework to the world, fulfilling my chosen identity as a visionary and published author!"
 >
@@ -64,16 +64,18 @@ The book is for founders, leaders, creatives, small teams, and growing businesse
 
 Every option is listed side by side on the [pre-order deals page](https://store.fluxline.pro/deals). Prices are in US dollars, before tax.
 
-- **RCF Founders Pass, $89 for the first year.** Every current and future digital offering in one pass: the audiobook, eBook and workbook, the RCF AI Companion, Identity in Motion, and lessons and training as they ship. It also includes the private Facebook Group and Discord Server, monthly group cohort sessions, and individualized trainings. Nothing renews automatically. After the first year it becomes the RCF All-Access Pass, with optional yearly renewal at $149. Available in the United States only; a US billing address is required.
-- **Complete Bundle, $69.99.** The audiobook, the eBook and the workbook.
-- **eBook + Workbook bundle, $39.99.**
-- **Single editions.** eBook (PDF and EPUB), $34.99. Audiobook, narrated by the author, $34.99. Workbook, $19.99.
-- **RCF AI Companion: First-Year Pass, $29.99.** An AI chatbot for the book. Ask it a question and get a short answer with chapter citations. It is $19.99 when added to the Complete Bundle or the eBook and workbook bundle. One payment covers the first year. Available in the United States only; a US billing address is required.
+- **RCF Founders Pass, $89 for the first year (one-time).** Every current and future digital offering in one pass: the audiobook, eBook and workbook, the RCF AI Companion, Identity in Motion, and lessons and training as they ship. It also includes the private community group, cohort sessions, individualized trainings, and CMS content, all of which start in mid-February 2027. Nothing renews automatically; renewal after the first year is optional at $99. Limited to 20 seats. Available in the United States only; a US billing address is required.
+- **Complete Bundle, $79.99 pre-order ($99.99 regular).** The audiobook series, the series eBook and the workbook. Most popular and best value.
+- **Series eBook + Workbook bundle, $54.99 pre-order ($64.99 regular).**
+- **Single editions.** Volume 1 eBook, $14.99 on Fluxline, releasing December 21, 2026 (EPUB retailers sell it for $19.99). Series eBook (Volumes 1-3), $44.99 pre-order ($49.99 regular). Workbook, $19.99 pre-order ($39.99 regular).
+- **Audiobooks, narrated by the author, sold direct on Fluxline and available January 4, 2027.** Audiobook Series (Volumes 1-3), $49.99. Volume 1 audiobook, $24.99 on Fluxline only; it is $29.99 on Audible, INaudio, and ACX.
+- **Kindle and print on Amazon.** Kindle, $12.99, is available now. The color softcover ($89.99) and color hardcover ($109.99) are also on Amazon. A black-and-white softcover ($34.99) is coming soon and is not available yet.
+- **RCF AI Companion: First-Year Pass, $29.99.** An AI chatbot for the book. Ask it a question and get a short answer with chapter citations. It is $19.99 when added to the Complete Bundle or the Series eBook + Workbook bundle. One payment covers the first year. Available in the United States only; a US billing address is required.
 - **Identity in Motion, $49 with a book pre-order.** A guided, individualized 4-week program to stop starting over. It begins after the book's release, and is $99 after the pre-order window. Available in the United States only; a US billing address is required.
 
-Pre-order pricing on the book editions, the bundles, the $19.99 Companion price and Identity in Motion holds until release. The Founders Pass is $89 for the first year.
+Pre-order pricing on the book editions, the bundles, the $19.99 Companion price and Identity in Motion runs through January 4, 2027 (11:59 p.m. Mountain Time). Regular prices apply from January 5, 2027. The Founders Pass is $89 for the first year, and the Volume 1 eBook stays $14.99 on Fluxline.
 
-_Updated November 21, 2026: the Everything Bundle has been retired, since the RCF Founders Pass includes everything it did. Pre-order prices now hold until release rather than ending January 15, 2027._
+_Updated December 12, 2026: Volume 1 releases December 21, 2026, and pre-order pricing ends January 4, 2027. The audiobooks are available January 4, 2027. The Everything Bundle has been retired, since the RCF Founders Pass includes everything it did. The Founders Pass renewal is $99 and optional, limited to 20 seats._
 
 ## Read the introduction first
 

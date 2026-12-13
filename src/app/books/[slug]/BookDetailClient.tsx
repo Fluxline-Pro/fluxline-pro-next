@@ -8,7 +8,7 @@ import FxCallout from '@/theme/components/dsm/FxCallout';
 import { UnifiedContentDetail } from '@/components/UnifiedContentDetail';
 import type { UnifiedContentDetailConfig } from '@/components/UnifiedContentDetail';
 import { RCF_BOOK_SLUG, RCF_OFFERINGS, STOREFRONT_URL } from '../constants';
-import { RCF_PREVIEW_PDF, RCF_RELEASE_WINDOW } from '@/lib/resonanceCore';
+import { RCF_PREVIEW_PDF, RCF_RELEASE_LINE, RCF_RELEASE_SHORT } from '@/lib/resonanceCore';
 
 interface BookDetailClientProps {
   book: Book;
@@ -44,7 +44,7 @@ function AvailabilitySection({ book }: { book: Book }) {
           isReleased
             ? 'Available now'
             : isRcf
-              ? `Targeted for ${RCF_RELEASE_WINDOW}`
+              ? RCF_RELEASE_SHORT
               : 'Coming soon'
         }
       >
@@ -55,9 +55,8 @@ function AvailabilitySection({ book }: { book: Book }) {
           </>
         ) : isRcf ? (
           <>
-            The book and its companion workbook are in final production,
-            targeted for {RCF_RELEASE_WINDOW}. Pre-orders are open on the
-            Fluxline Store.
+            {RCF_RELEASE_LINE} Pre-orders are open on the Fluxline Store, and
+            Kindle is available now on Amazon.
           </>
         ) : (
           <>
@@ -80,7 +79,7 @@ function AvailabilitySection({ book }: { book: Book }) {
             marginBottom: 'var(--fx-space-s)',
           }}
         >
-          What will be offered
+          What is offered
         </div>
 
         <div
@@ -145,6 +144,18 @@ function AvailabilitySection({ book }: { book: Book }) {
                         {item.note}
                       </div>
                     )}
+                    {item.href && (
+                      <div style={{ marginTop: 'var(--fx-space-xs)' }}>
+                        <a
+                          href={item.href}
+                          target='_blank'
+                          rel='noopener noreferrer'
+                          style={{ fontSize: 13, color: 'var(--fx-accent)' }}
+                        >
+                          View on Amazon
+                        </a>
+                      </div>
+                    )}
                   </FxCard>
                 ))}
               </div>
@@ -198,7 +209,7 @@ export default function BookDetailClient({ book }: BookDetailClientProps) {
         book.status === 'available'
           ? 'Available Now'
           : isRcf
-            ? `Targeted for ${RCF_RELEASE_WINDOW}`
+            ? RCF_RELEASE_SHORT
             : 'Coming Soon',
     },
   ];

@@ -434,3 +434,48 @@
     color: var(--fx-text-heading);
   }
 }
+
+/* ===== Header search (FxNavSearch) =====
+   The icon reuses .prefsButton. Below 1024px the panel spans the header like
+   .mobileMenuDropdown; from 1024px it is a drop-down under the icon like
+   .dropdown / .userMenuPopup. */
+
+.searchWrap {
+  display: flex;
+
+  /* Anchor the drop-down to the icon only on wide screens; below that the
+     panel positions against the sticky header, like the phone menu. */
+  @media (min-width: 1024px) {
+    position: relative;
+  }
+}
+
+.searchPanel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  padding: 12px 32px;
+  background: var(--fx-nav-bg);
+  backdrop-filter: var(--fx-nav-blur);
+  -webkit-backdrop-filter: var(--fx-nav-blur);
+  border-bottom: 1px solid var(--fx-border-subtle);
+  transform-origin: top;
+
+  /* Line up with the header content (.fx-c uses 5vw on phones). */
+  @media (max-width: 767px) {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  @media (min-width: 1024px) {
+    top: calc(100% + 10px);
+    left: auto;
+    width: min(460px, calc(100vw - 64px));
+    padding: 12px;
+    border: 1px solid var(--fx-border);
+    border-radius: 10px;
+    z-index: 1001;
+  }
+}

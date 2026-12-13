@@ -6,15 +6,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [v3_7_0.PROD] - 2026-12-12
+
+Ecosystem search (dev and test only), the shared AI gateway, the Support Center, the December 2026 launch book facts, and the Volume 1 eBook at $14.99. Tag: `v3_7_0.PROD`.
+
 ### Added
 
+- Ecosystem search, in dev and test builds only (off in PROD) (#466): a header search icon and a `/search/` results page that search fluxline.pro's pages, posts, portfolio, case studies, press releases, books and Support Center articles in the browser, built at deploy time into `/search-index.json` (search document contract v2, `docs/search/CONTRACT.md`) and validated during the build. Store, CMS, TerenceWaters.com and TheResonantIdentity.com results come from sample data until those sites publish their own indexes.
+- Shared AI gateway (`api/lib/ai-gateway`) with `mock`, `azure` (test only) and `wynet` upstreams, a Table storage AI quota store, and `/api/search-summary` on top of them (#467). Off by default everywhere; no AI calls run in PROD.
 - Support Center at `/support`: browse by topic, search, and article pages built at deploy time from public Sanity `supportArticle` content, with a footer link, sitemap entries and a "Still Need Help?" contact band (#453). Builds empty until `SANITY_PROJECT_ID` is set; see `docs/SUPPORT_CENTER.md` and `ENVIRONMENT_VARIABLES.md`.
 - "I Want to Be a Guest on The Resonant Identity Podcast" as a Book a Conversation service option, with its own step-2 question ("What would you like to discuss on the show?"). A `?service=<key>` query param on `/book/` (e.g. `/book/?service=podcast_guest`) pre-selects a service when the dialog opens, so entry links from terencewaters.com and theresonantidentity.com land with the option already checked. `/contact/` links to it directly.
 - `/api/lead-status?itemId=` — a read-only polling endpoint the booking flow uses to learn when TidyCal's webhook (`/api/tidycal-webhook`) has recorded a booking, returning only `{ confirmed: boolean }`.
 
 ### Changed
 
+- The Fluxline Volume 1 eBook is $14.99 in both the pre-order and regular windows (#494). EPUB retailers stay at $19.99 and Kindle at $12.99.
+- Book facts match the December 2026 launch (#489): Volume 1 releases December 21, 2026, pre-order pricing ends January 4, 2027 (regular prices from January 5), audiobooks are available January 4, Kindle and color print are live on Amazon, and the Founders Pass is $89 for the first year with an optional $99 renewal, 20 seats, and a mid-February 2027 start for the community group, cohort sessions and CMS content. The Everything Bundle is retired. Proposed legal wording changes are in `docs/legal-proposals/2026-12-rcf-launch-updates.md` for counsel review; the live legal documents are unchanged.
+- Ecosystem search pulls the other sites' `/search-index.json` files in at build time (#483). A site whose file is missing, slow, invalid, or from the wrong site or environment is left out with a build warning, never a build failure. Test builds no longer include sample data; dev builds still do. Results refresh when fluxline.pro rebuilds.
+- Analytics never sees search queries (#466): GA page views drop the `q` parameter from the path, location and referrer everywhere; GA is switched off on `/search/` (before the header search navigates there, and on Back/Forward); and Google Tag Manager does not load on a page load of `/search/`.
 - Newsletter unsubscribe (`/api/newsletter-unsubscribe`) keeps the Email Distribution List row and marks it: `Status` = `Unsubscribed` and `UnsubscribedAt` = the time of the request, instead of deleting it. Fluxline Books reads those two columns to honour unsubscribes. Re-subscribing (`/api/newsletter-subscribe`) clears both columns on the existing row. Column names default to `Status` and `UnsubscribedAt`; override with `SHAREPOINT_STATUS_FIELD` / `SHAREPOINT_UNSUBSCRIBED_AT_FIELD`. The `Status` check is case-insensitive and ignores surrounding spaces, so a hand-typed `unsubscribed` still counts, and reactivation is logged as such.
+- Book release copy on fluxline.pro now reads "The Resonance Core Framework: Volume 1 • Part I: The Self — Inner Alignment releases December 21, 2026. Volumes 2 and 3 follow through 2027." in place of "targeted for Q1 2027"; the book is 31 chapters in three parts, a three-volume set (#473, #477).
+- The `/books` call-to-action band is cut to three sentences: the Volume 1 release line, then pre-orders and the newsletter in one (#480).
 
 ### Fixed
 

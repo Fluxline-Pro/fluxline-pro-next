@@ -7,6 +7,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FxBookingTrigger } from './FxBookingModal';
 import FxUserMenu from './FxUserMenu';
 import FxNavMenu, { type FxNavMenuLink } from './FxNavMenu';
+import FxNavSearch from './FxNavSearch';
+import { isSearchEnabled } from '@/lib/search/flags';
 import styles from './FxNav.module.scss';
 
 interface BreadcrumbItem {
@@ -99,6 +101,25 @@ export default function FxNav({
   const menuButtonRef = React.useRef<HTMLButtonElement>(null);
   const [isNavHidden, setIsNavHidden] = React.useState(false);
   const lastScrollY = React.useRef(0);
+
+  // Header search panel (FxNavSearch), shown only where search is on (dev and
+  // test builds). Never open together with the phone menu, closed on route
+  // changes, and it keeps the header on screen.
+  const searchEnabled = isSearchEnabled();
+  const [searchOpen, setSearchOpen] = React.useState(false);
+  const [searchPathname, setSearchPathname] = React.useState(pathname);
+  if (pathname !== searchPathname) {
+    setSearchPathname(pathname);
+    setSearchOpen(false);
+  }
+  const handleSearchOpenChange = React.useCallback((next: boolean) => {
+    setSearchOpen(next);
+    if (next) setMobileMenuOpen(false);
+  }, []);
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(!mobileMenuOpen);
+    setSearchOpen(false);
+  };
 
   // Scroll hide/show effect
   React.useEffect(() => {
@@ -253,7 +274,8 @@ export default function FxNav({
         backdropFilter: 'var(--fx-nav-blur)',
         WebkitBackdropFilter: 'var(--fx-nav-blur)',
         borderBottom: '1px solid var(--fx-border-subtle)',
-        transform: isNavHidden ? 'translateY(-100%)' : 'translateY(0)',
+        transform:
+          isNavHidden && !searchOpen ? 'translateY(-100%)' : 'translateY(0)',
         transition: 'transform 0.3s ease-in-out',
       }}
     >
@@ -296,11 +318,17 @@ export default function FxNav({
             </nav>
             {/* Right-side actions: appearance button + mobile hamburger */}
             <div className={styles.navActions}>
+              {searchEnabled && (
+                <FxNavSearch
+                  open={searchOpen}
+                  onOpenChange={handleSearchOpenChange}
+                />
+              )}
               {preferencesButton}
               <FxUserMenu />
               <button
                 ref={menuButtonRef}
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                onClick={toggleMobileMenu}
                 className={styles.hamburgerButton}
                 aria-label='Toggle menu'
               >
@@ -362,11 +390,17 @@ export default function FxNav({
             </nav>
             {/* Right-side actions: appearance button, user avatar, mobile hamburger (Subpage) */}
             <div className={styles.navActions}>
+              {searchEnabled && (
+                <FxNavSearch
+                  open={searchOpen}
+                  onOpenChange={handleSearchOpenChange}
+                />
+              )}
               {preferencesButton}
               <FxUserMenu />
               <button
                 ref={menuButtonRef}
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                onClick={toggleMobileMenu}
                 className={styles.hamburgerButton}
                 aria-label='Toggle menu'
               >

@@ -40,9 +40,31 @@ This project separates environment variables into three distinct scopes:
 | `NEXT_PUBLIC_MSAL_CLIENT_ID`     | SHARED Fluxline Entra app registration (client) ID — header sign-in/avatar               | `00000000-0000-...`                              |
 | `NEXT_PUBLIC_MSAL_AUTHORITY`     | Entra authority URL for the shared tenant (CIAM authority for External ID)               | `https://login.microsoftonline.com/<tenant-id>`  |
 | `NEXT_PUBLIC_ACCOUNT_URL`        | Account portal URL for the avatar menu's "My Account" link (optional, has default)       | `https://account.fluxline.pro`                   |
+| `NEXT_PUBLIC_CMS_URL`            | CMS origin: content gate, and where CMS search results link (optional, see below)        | `https://cms-test.fluxline.pro`                  |
+| `NEXT_PUBLIC_STORE_URL`          | Storefront origin: checkout hand-off, and where store search results link (optional)     | `https://test-store.fluxline.pro`                |
+| `NEXT_PUBLIC_TW_URL`             | Where TerenceWaters.com search results link (optional)                                   | `https://terencewaters.com`                      |
+| `NEXT_PUBLIC_TRI_URL`            | Where TheResonantIdentity.com search results link (optional)                             | `https://tri-test.theresonantidentity.com`       |
 | `SITE_URL`                       | Canonical site URL                                                                       | `https://fluxline.pro`                           |
 | `GITHUB_TOKEN`                   | Optional build-time GitHub API token for the `/github` page (server-only, never public)  | `ghp_...`                                        |
 | `GITHUB_API_TOKEN`               | Fallback alias for `GITHUB_TOKEN`                                                        | `ghp_...`                                        |
+
+#### Ecosystem search origins
+
+Ecosystem search (`/search/` and the header search icon) is on in dev and
+test builds and off in PROD, by `NEXT_PUBLIC_ENVIRONMENT`
+(`src/lib/search/flags.ts`). Where a result from another site links is
+resolved in this order (`src/lib/search/sites.ts`):
+
+1. The site's variable above (`NEXT_PUBLIC_STORE_URL`, `NEXT_PUBLIC_CMS_URL`,
+   `NEXT_PUBLIC_TW_URL`, `NEXT_PUBLIC_TRI_URL`), upgraded to `https://`
+   except on localhost.
+2. Otherwise the default for the build: PROD origins in PROD builds, test
+   origins in dev and test builds. TerenceWaters.com has no test host yet,
+   so it links to its PROD origin in every build.
+
+Leave the variables unset in local `.env` files, so a test build never links
+to PROD by accident. The test deploy workflow sets the store and CMS test
+origins explicitly.
 
 ### Local Development Variables (`.env.local.example`)
 
@@ -81,6 +103,7 @@ SITE_URL=http://localhost:3000
 | `TIDYCAL_WEBHOOK_SECRET` | TidyCal webhook HMAC secret | `/api/tidycal-webhook`                                                              |
 | `ENTRAID_SP_*` / `SHAREPOINT_*` / `LEADS_LIST_ID` | Graph service principal + SharePoint list config (optional `SHAREPOINT_STATUS_FIELD` / `SHAREPOINT_UNSUBSCRIBED_AT_FIELD`, default `Status` / `UnsubscribedAt`) | `/api/newsletter-subscribe`, `/api/newsletter-unsubscribe`, `/api/lead` |
 | `ENTRA_*` / `SHARED_STORAGE_CONNECTION_STRING` / `ENTITLEMENTS_TABLE` / `EVENTS_TABLE` | Fluxline ecosystem integration (see below) | `/api/entitlements`, `api/lib/*` |
+| `AI_*` / `SEARCH_SUMMARY_ENABLED` / `SEARCH_INDEX_URL` | AI gateway, AI quota and the search summary (see below) | `api/lib/ai-gateway`, `api/lib/ai-quota`, `/api/search-summary` |
 
 #### Fluxline ecosystem integration (`/api/entitlements`)
 
@@ -98,6 +121,24 @@ picture.
 | `SHARED_STORAGE_CONNECTION_STRING`  | Connection string for the SHARED Fluxline user-data storage account (Entitlements/Events tables — a different account from this site's own `AZURE_STORAGE_CONNECTION_STRING`) | Yes (for `/api/entitlements`)                |
 | `ENTITLEMENTS_TABLE`                | Entitlements table-name override (default `Entitlements`)                                                                                                                   | No (default)                                 |
 | `EVENTS_TABLE`                      | Events table-name override (default `Events`)                                                                                                                               | No (default)                                 |
+
+#### AI gateway and search summary (`/api/search-summary`)
+
+All AI features are off by default and stay off in PROD. Leave credentials empty until they are issued; see `api/README.md` (AI gateway).
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `AI_UPSTREAM` | `mock` (no network) \| `azure` (direct Phi-4; refused unless `ENVIRONMENT` is dev or test) \| `wynet` (governance layer, required for PROD). Anything else disables AI calls | `mock` |
+| `AI_AZURE_ENDPOINT` / `AI_AZURE_KEY` / `AI_AZURE_DEPLOYMENT` | Foundry resource endpoint (https), its key, and the Phi-4 deployment name | empty |
+| `AI_WYNET_BASE` | WYNet base URL (https) | empty |
+| `AI_WYNET_TOKEN_URL` / `AI_WYNET_CLIENT_ID` / `AI_WYNET_CLIENT_SECRET` / `AI_WYNET_SCOPE` | OAuth client-credentials settings for WYNet | empty |
+| `AI_QUOTA_STORAGE` | Table storage connection string for AI quotas. Empty: AI features fail closed everywhere except `ENVIRONMENT=dev` | empty |
+| `AI_QUOTA_TABLE` | Quota table name | `AiQuota` |
+| `AI_QUOTA_IP_SALT` | Secret salt for hashing client IPs (raw IPs are never stored). Required outside dev | empty |
+| `AI_QUOTA_SESSION_TURNS` / `AI_QUOTA_IP_DAILY` / `AI_QUOTA_GLOBAL_DAILY` | Turns per session per day, per IP per day, and model calls per day across all flows | `10` / `20` / `1000` |
+| `AI_CLIENT_IP_HEADER` | Header holding the client IP (right-most hop is used) | `x-forwarded-for` |
+| `SEARCH_SUMMARY_ENABLED` | `true` turns on `/api/search-summary` | off |
+| `SEARCH_INDEX_URL` | Deployed merged search index the summary reads (default `${SITE_URL}/search/ecosystem-index.json`) | empty |
 
 ## Setup Instructions
 

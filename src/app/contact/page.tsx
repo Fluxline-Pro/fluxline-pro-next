@@ -155,7 +155,8 @@ export default function ContactPage() {
             </Link>
             , <Link href='/services/consulting'>business strategy</Link>,{' '}
             <Link href='/services/design'>brand design</Link>,{' '}
-            <Link href='/services/development'>web development</Link>, and{' '}
+            <Link href='/services/development'>web development</Link>,{' '}
+            <Link href='/services/it-support'>IT support</Link>, and{' '}
             <Link href='/services/personal-training'>personal training</Link>.{' '}
             The best place to start is a free consultation — a short call where
             we explore your goals together and map out what&apos;s possible. Or

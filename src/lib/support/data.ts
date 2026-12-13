@@ -134,8 +134,11 @@ export function buildSupportData(
   return { categories, articles };
 }
 
-/** Fixtures are for local previews and tests only, and never in a production build. */
-function shouldUseFixtures(): boolean {
+/**
+ * Fixtures are for local previews and tests only, and never in a production
+ * build. Exported so the search index can flag fixture articles as mock data.
+ */
+export function shouldUseFixtures(): boolean {
   return process.env.SUPPORT_USE_FIXTURES === '1' && getEnvironment() !== 'prod';
 }
 

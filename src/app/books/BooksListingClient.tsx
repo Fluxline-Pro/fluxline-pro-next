@@ -22,7 +22,8 @@ import {
   RCF_BRIEF,
   RCF_LOGO_IMAGE,
   RCF_PREVIEW_PDF,
-  RCF_RELEASE_WINDOW,
+  RCF_RELEASE_LINE,
+  RCF_RELEASE_SHORT,
   RCF_TRADEMARK,
   TRI_SITE_URL,
 } from '@/lib/resonanceCore';
@@ -54,7 +55,7 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
       <FxSectionHeading
         kicker='Books'
         title={RCF_TRADEMARK}
-        subhead={`The book & companion workbook, targeted for ${RCF_RELEASE_WINDOW}. Pre-orders are open on the Fluxline Store.`}
+        subhead={`The book and companion workbook. ${RCF_RELEASE_SHORT}, with pre-orders open on the Fluxline Store.`}
         as='h1'
       />
 
@@ -80,7 +81,7 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
         }}
       >
         <FxChip kind='badge' tone='gold'>
-          Targeted for {RCF_RELEASE_WINDOW}
+          {RCF_RELEASE_SHORT}
         </FxChip>
         <FxChip kind='badge' tone='gold'>
           Pre-orders open now
@@ -147,7 +148,7 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
                     fontFamily: 'var(--fx-font)',
                   }}
                 >
-                  The book and workbook are targeted for {RCF_RELEASE_WINDOW}
+                  The book arrives as a three-volume set
                 </h2>
                 <p
                   style={{
@@ -160,10 +161,10 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
                 >
                   The complete framework, the DRIVE Model (Directional,
                   Repeatable, Identity-Aligned Virtuous Expressions), and the
-                  companion workbook that turns it into daily practice. The introduction
-                  preview is available to read right now — it covers why
-                  self-help usually fails, where the framework came from, and
-                  who it is built for.
+                  companion workbook that turns it into daily practice. The
+                  introduction preview is available to read right now — it
+                  covers why self-help usually fails, where the framework came
+                  from, and who it is built for.
                 </p>
                 <div
                   style={{
@@ -389,6 +390,21 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
                             {item.note}
                           </div>
                         )}
+                        {item.href && (
+                          <div style={{ marginTop: 'var(--fx-space-xs)' }}>
+                            <a
+                              href={item.href}
+                              target='_blank'
+                              rel='noopener noreferrer'
+                              style={{
+                                fontSize: 13,
+                                color: 'var(--fx-accent)',
+                              }}
+                            >
+                              View on Amazon
+                            </a>
+                          </div>
+                        )}
                       </FxCard>
                     ))}
                   </div>
@@ -553,8 +569,8 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
                   margin: '0 0 var(--fx-space-l)',
                 }}
               >
-                Why the framework exists, how it was built, and the
-                DRIVE Model walked through step by step.
+                Why the framework exists, how it was built, and the DRIVE Model
+                walked through step by step.
               </p>
               <span
                 style={{
@@ -639,7 +655,7 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
       <FxReveal>
         <FxCTABand
           title='Want to know when it lands?'
-          body={`The book and workbook are targeted for ${RCF_RELEASE_WINDOW}, with pre-orders open on the Fluxline Store. Join the TRI Newsletter and we'll let you know the moment they're available. Book launch updates included. No spam, ever.`}
+          body={`${RCF_RELEASE_LINE} Pre-orders are open on the Fluxline Store; join the TRI Newsletter for launch updates.`}
           secondaryLabel='Explore Our Services →'
           secondaryHref='/services'
         >
@@ -659,7 +675,10 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
         }}
       >
         {RCF_TRADEMARK} is the practice underneath everything Fluxline builds.{' '}
-        <Link href='/resonance-core-framework' style={{ color: 'var(--fx-accent)' }}>
+        <Link
+          href='/resonance-core-framework'
+          style={{ color: 'var(--fx-accent)' }}
+        >
           Read what the framework is →
         </Link>
       </p>

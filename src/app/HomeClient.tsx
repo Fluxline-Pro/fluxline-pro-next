@@ -23,7 +23,7 @@ import {
   RCF_ONE_LINER,
   RCF_PREVIEW_PDF,
   RCF_STORE_BOOK_URL,
-  RCF_RELEASE_WINDOW,
+  RCF_RELEASE_SHORT,
   RCF_FRAMEWORK_PATH,
   RCF_TRADEMARK,
   TRI_START_HERE_URL,
@@ -32,6 +32,7 @@ import Link from 'next/link';
 
 const HOME_SERVICE_GROUPS: { key: string; label: string }[] = [
   { key: 'brand-digital', label: 'Brand & Digital Presence' },
+  { key: 'technology', label: 'Technology & Operations' },
   { key: 'body-practice', label: 'Body & Practice' },
 ];
 
@@ -190,7 +191,7 @@ export default function HomeClient() {
                 value='20+'
                 label='Years in Design, Development, Architecture & Product Management'
               />
-              <FxStatCard value='5' label='Offerings' />
+              <FxStatCard value='6' label='Offerings' />
               <FxStatCard value='13' label='Case studies' />
             </FxReveal>
 
@@ -379,7 +380,7 @@ export default function HomeClient() {
                 Choose What Kind Of Support You Need
               </h2>
               <p style={{ fontSize: 16, lineHeight: 1.7, margin: 0 }}>
-                Every service is a doorway to transformation. Five modular
+                Every service is a doorway to transformation. Six modular
                 offerings. Each links to its full detail page.
               </p>
             </FxReveal>
@@ -437,7 +438,7 @@ export default function HomeClient() {
                   }}
                 >
                   Available through 1:1 coaching engagements and the forthcoming
-                  book (targeted for {RCF_RELEASE_WINDOW}, with pre-orders open
+                  book ({RCF_RELEASE_SHORT}, with pre-orders open
                   on the Fluxline Store).{' '}
                   <a
                     href={RCF_STORE_BOOK_URL}
@@ -869,7 +870,7 @@ export default function HomeClient() {
                     marginBottom: 8,
                   }}
                 >
-                  Targeted for {RCF_RELEASE_WINDOW}
+                  {RCF_RELEASE_SHORT}
                 </div>
                 <div
                   style={{

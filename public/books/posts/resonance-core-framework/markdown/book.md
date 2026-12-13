@@ -133,11 +133,17 @@ Our eBook editions include enhanced digital features:
 
 ## Where To Get It
 
-Every edition — hardcover, softcover, eBook, audiobook, the companion workbook,
-and the bundles — will be sold through the Fluxline store at
-[store.fluxline.pro](https://store.fluxline.pro). Pricing is announced there.
+The eBooks (Volume 1 and the three-volume series), the companion workbook, and
+the bundles are sold through the Fluxline Store at
+[store.fluxline.pro](https://store.fluxline.pro). Pricing is on the store.
 
-The Kindle edition will be sold and delivered through Amazon.
+The audiobooks (Volume 1 and the three-volume series) are available January 4,
+2027, sold direct on Fluxline.
+
+The [Kindle edition](https://www.amazon.com/dp/B0HVDX7BK4) is available now on
+Amazon. The [color softcover and color hardcover](https://www.amazon.com/dp/B0HVGN29FL)
+are also available on Amazon. A black-and-white softcover is coming soon on
+Amazon and is not available yet.
 
 ## Read The Introduction Now
 
@@ -147,4 +153,4 @@ on, and what the book and workbook will guide you through.
 
 **[Download the Introduction Preview PDF](/scrolls/pdfs/resonance-core-framework-preview-terence-waters.pdf)**
 
-**Targeted for Q1 2027. Pre-orders are open on the [Fluxline Store](https://store.fluxline.pro/book).**
+**The Resonance Core Framework: Volume 1 • Part I: The Self — Inner Alignment releases December 21, 2026. Volumes 2 and 3 follow through 2027. Pre-orders are open on the [Fluxline Store](https://store.fluxline.pro/book).**
