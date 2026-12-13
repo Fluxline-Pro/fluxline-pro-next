@@ -53,9 +53,10 @@ export default function HomeClient() {
         title='FLUXLINE'
         body={
           <>
-            We build{' '}
-            <strong style={{ color: 'var(--fx-accent)' }}>congruence</strong>.
-            Strong bodies. Clear brands. Resilient systems.
+            <strong style={{ color: 'var(--fx-accent)' }}>
+              STRUCTURE THE SHIFT
+            </strong>
+            . Strong bodies. Clear brands. Resilient systems.
             <br />
             <br />
             Fluxline partners with individuals and businesses to create

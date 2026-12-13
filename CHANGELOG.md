@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Retired the "We build congruence" and "Modular by design, resonant by nature" taglines in favor of STRUCTURE THE SHIFT (web alignment plan, Phase 1).
+
 ## [v3_7_1.PROD] - 2026-12-12
 
 Ecosystem search is turned on in production (#501), plus the end-to-end test fix (#504). Tag: `v3_7_1.PROD`.
