@@ -8,17 +8,19 @@ import { FadeUp } from '@/animations/fade-animations';
 import Callout from '@/theme/components/callout/Callout';
 import { FormButton } from '@/theme/components/form/FormButton';
 import { useRouter } from 'next/navigation';
+import { RCF_TRADEMARK } from '@/lib/resonanceCore';
+import { RCF_GLOSSARY_PATH } from '@/assets/rcf/glossary-part-1';
 
 export default function GlossaryLandingClient() {
   const router = useRouter();
 
   const glossarySections = [
     {
-      id: 'core-mythic',
-      title: 'Core Mythic Terms',
+      id: 'rcf',
+      title: `${RCF_TRADEMARK} Glossary`,
       description:
-        "Archetypal terminology, emotional stewardship concepts, ritual language, and the foundational vocabulary of Fluxline's mythic architecture.",
-      href: '/legal/glossary/core-mythic-terms',
+        'Every term in the Glossary – Part I of The Resonance Core Framework™, First Edition, Volume I, word for word from the book.',
+      href: `${RCF_GLOSSARY_PATH}/`,
     },
     {
       id: 'technical',
@@ -107,9 +109,9 @@ export default function GlossaryLandingClient() {
               marginBottom: '2rem',
             }}
           >
-            Fluxline operates across both mythic and technical domains. Our
-            comprehensive glossary is divided into two specialized sections to
-            serve different aspects of our work and communication.
+            Our glossary has two parts: the terms of {RCF_TRADEMARK}, taken
+            word for word from the book, and the technical and professional
+            terms used across Fluxline&apos;s services.
           </p>
 
           {/* Glossary Sections Grid */}
