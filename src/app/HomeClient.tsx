@@ -197,9 +197,7 @@ export default function HomeClient() {
             </FxReveal>
 
             <FxReveal delay={200}>
-              <FxCallout tone='gold' title='Fluxline: We Structure the Shift'>
-                <em>{FLUXLINE_SECONDARY_TAGLINE}</em>
-              </FxCallout>
+              <FxCallout tone='gold' title='Fluxline: We Structure the Shift' />
             </FxReveal>
 
             <FxReveal delay={300}>

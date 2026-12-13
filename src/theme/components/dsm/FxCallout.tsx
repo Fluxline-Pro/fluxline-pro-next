@@ -5,7 +5,7 @@ import React from 'react';
 interface FxCalloutProps {
   tone?: 'gold' | 'success' | 'error' | 'warning' | 'info';
   title?: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   style?: React.CSSProperties;
 }
 
@@ -68,15 +68,17 @@ export default function FxCallout({
           {title}
         </div>
       )}
-      <div
-        style={{
-          fontSize: 14.5,
-          lineHeight: 1.6,
-          color: 'var(--fx-text-body)',
-        }}
-      >
-        {children}
-      </div>
+      {children && (
+        <div
+          style={{
+            fontSize: 14.5,
+            lineHeight: 1.6,
+            color: 'var(--fx-text-body)',
+          }}
+        >
+          {children}
+        </div>
+      )}
     </div>
   );
 }

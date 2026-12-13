@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Retired the "We build congruence" and "Modular by design, resonant by nature" taglines in favor of STRUCTURE THE SHIFT (web alignment plan, Phase 1).
+- Dropped the repeated tagline line under the home page callout; the callout body is now optional.
 - Retired the "Modular by design. Resonant by nature." variant on the home page and Services subhead (now STRUCTURE THE SHIFT); added a Search link to the footer.
 
 ## [v3_7_1.PROD] - 2026-12-12
