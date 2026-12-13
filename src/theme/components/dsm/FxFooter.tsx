@@ -97,6 +97,20 @@ export default function FxFooter({ backLink, style }: FxFooterProps) {
               >
                 &middot;
               </span>
+              <Link
+                href='/search'
+                style={linkStyle('search')}
+                onMouseEnter={() => setHovered('search')}
+                onMouseLeave={() => setHovered(null)}
+              >
+                Search
+              </Link>
+              <span
+                aria-hidden='true'
+                style={{ color: 'var(--fx-text-faint)', fontSize: 13 }}
+              >
+                &middot;
+              </span>
               <a
                 href='https://fluxline.pro'
                 style={linkStyle('site')}

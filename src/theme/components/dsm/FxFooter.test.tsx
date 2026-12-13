@@ -20,6 +20,10 @@ describe('FxFooter', () => {
       'href',
       '/support'
     );
+    expect(screen.getByRole('link', { name: 'Search' })).toHaveAttribute(
+      'href',
+      '/search'
+    );
     expect(
       screen.getByRole('link', { name: 'fluxline.pro' })
     ).toBeInTheDocument();

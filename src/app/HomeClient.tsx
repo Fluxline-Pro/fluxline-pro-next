@@ -132,7 +132,7 @@ export default function HomeClient() {
                       marginTop: 3,
                     }}
                   >
-                    Modular by design. Resonant by nature.
+                    {FLUXLINE_SECONDARY_TAGLINE}
                   </div>
                 </div>
               </FxReveal>
@@ -198,7 +198,7 @@ export default function HomeClient() {
 
             <FxReveal delay={200}>
               <FxCallout tone='gold' title='Fluxline: We Structure the Shift'>
-                <em>Modular by design. Resonant by nature.</em>
+                <em>{FLUXLINE_SECONDARY_TAGLINE}</em>
               </FxCallout>
             </FxReveal>
 
