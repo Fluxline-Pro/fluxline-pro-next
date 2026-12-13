@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [v3_7_0.PROD] - 2026-12-12
+
+Ecosystem search (dev and test only), the shared AI gateway, the Support Center, the December 2026 launch book facts, and the Volume 1 eBook at $14.99. Tag: `v3_7_0.PROD`.
+
 ### Added
 
 - Ecosystem search, in dev and test builds only (off in PROD) (#466): a header search icon and a `/search/` results page that search fluxline.pro's pages, posts, portfolio, case studies, press releases, books and Support Center articles in the browser, built at deploy time into `/search-index.json` (search document contract v2, `docs/search/CONTRACT.md`) and validated during the build. Store, CMS, TerenceWaters.com and TheResonantIdentity.com results come from sample data until those sites publish their own indexes.
