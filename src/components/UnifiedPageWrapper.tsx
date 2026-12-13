@@ -90,10 +90,6 @@ const PAGE_CONFIGS: Record<
     image: 'FLUXLINE_LOGO',
     imageText: 'Glossary of Terms',
   },
-  '/legal/glossary/core-mythic-terms': {
-    image: 'FLUXLINE_LOGO',
-    imageText: 'Core Mythic Terms',
-  },
   '/legal/glossary/technical-terms': {
     image: 'FLUXLINE_LOGO',
     imageText: 'Technical Terms',
