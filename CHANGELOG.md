@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Retired the "We build congruence" and "Modular by design, resonant by nature" taglines in favor of STRUCTURE THE SHIFT (web alignment plan, Phase 1).
 - Dropped the repeated tagline line under the home page callout; the callout body is now optional.
+- Retired the `/cue-cards` page (web alignment plan, Phase 1). `/cue-cards` now redirects (301) to the TRI Library at theresonantidentity.com/library/, and the page leaves the search index. The shared cue-card theme component stays for now.
 - Retired the "Modular by design. Resonant by nature." variant on the home page and Services subhead (now STRUCTURE THE SHIFT).
 - The glossary now follows the book. A new `/resonance-core-framework/glossary/` page lists all 265 entries of Glossary – Part I from *The Resonance Core Framework™*, First Edition, Volume I, word for word with their chapter tags, dated December 13, 2026 (`src/assets/rcf/glossary-part-1.ts`). It replaces the Core Mythic Terms page, whose last version is archived in `src/assets/legal/archive/2026-12-13/glossary-mythic-terms.md`; `/legal/glossary/core-mythic-terms*` now redirects (301) to the new page. The older combined glossary (`src/assets/legal/glossary.md`, unused by any page) is archived as `src/assets/legal/archive/2026-12-13/glossary.md`, and its unused copy `src/assets/legal/glossary.ts` is removed. The glossary landing page links to the new page, and the search index lists it in place of the old one. Technical & Professional Terms is unchanged.
 

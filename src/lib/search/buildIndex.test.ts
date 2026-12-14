@@ -162,7 +162,6 @@ describe('site pages', () => {
     '/services/',
     '/services/scrolls/',
     '/resonance-core-framework/',
-    '/cue-cards/',
     '/books/',
     '/legal/',
     '/legal/terms/',
