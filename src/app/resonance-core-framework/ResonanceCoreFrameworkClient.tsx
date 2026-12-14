@@ -27,6 +27,7 @@ import {
   TRI_SITE_URL,
   TW_FRAMEWORK_URL,
 } from '@/lib/resonanceCore';
+import { RCF_GLOSSARY_PATH } from '@/assets/rcf/glossary-part-1';
 
 const SECTION_GAP = 'var(--fx-space-xxxxl)';
 
@@ -430,6 +431,12 @@ export default function ResonanceCoreFrameworkClient() {
               </div>
             ))}
           </div>
+          <p style={{ ...cardBody, marginTop: 'var(--fx-space-l)' }}>
+            Every term from the book, word for word:{' '}
+            <Link href={`${RCF_GLOSSARY_PATH}/`} style={textLink}>
+              Read the full RCF Glossary →
+            </Link>
+          </p>
         </FxSectionPanel>
       </FxReveal>
 
