@@ -192,4 +192,4 @@ Whether you're scaling a business, redefining your brand, or architecting person
 
 ---
 
-_Modular by design. Resonant by nature._
+_Structure the Shift_

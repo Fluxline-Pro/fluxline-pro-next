@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s | Fluxline.pro',
   },
   description:
-    'Fluxline Resonance Group — systems-design and consulting practice specializing in cloud architecture, content ecosystem design, UX, brand identity, and strategic consulting. Modular by design, resonant by nature.',
+    'Fluxline Resonance Group — systems-design and consulting practice specializing in cloud architecture, content ecosystem design, UX, brand identity, and strategic consulting. STRUCTURE THE SHIFT.',
   keywords: [
     'Fluxline',
     'Fluxline Resonance Group',
