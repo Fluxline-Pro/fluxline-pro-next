@@ -21,7 +21,6 @@ import { metadata as contentMeta } from '@/app/content/page';
 import { metadata as servicesMeta } from '@/app/services/page';
 import { metadata as scrollsMeta } from '@/app/services/scrolls/layout';
 import { metadata as rcfMeta } from '@/app/resonance-core-framework/page';
-import { metadata as cueCardsMeta } from '@/app/cue-cards/layout';
 import { metadata as booksMeta } from '@/app/books/page';
 import { metadata as legalMeta } from '@/app/legal/page';
 import { metadata as termsMeta } from '@/app/legal/terms/page';
@@ -37,7 +36,6 @@ import { metadata as technicalMeta } from '@/app/legal/glossary/technical-terms/
 
 import { SERVICE_CATEGORIES, SERVICES_SUMMARY } from '@/app/services/constants';
 import { getAllScrolls } from '@/app/services/scrolls/scrollsData';
-import { getAllCueCards } from '@/app/cue-cards/cueCardsData';
 import {
   RCF_ONE_LINER,
   RCF_CANONICAL_PARAGRAPH,
@@ -225,22 +223,6 @@ function scrollPages(): PageEntry[] {
   return [listing, ...details];
 }
 
-function cueCardsPage(): PageEntry {
-  const cards = getAllCueCards();
-  return {
-    ...metadataEntry(
-      'cue-cards',
-      '/cue-cards/',
-      cueCardsMeta,
-      'Cue Cards',
-      cards
-        .map((c) => `${c.title}. ${c.mantra} ${c.action}. ${c.overlay}`)
-        .join('\n\n')
-    ),
-    headings: cards.map((c) => c.title),
-  };
-}
-
 function legalPages(): PageEntry[] {
   return [
     metadataEntry('legal', '/legal/', legalMeta, 'Legal'),
@@ -335,7 +317,6 @@ export function getPageEntries(): PageEntry[] {
     ...scrollPages(),
     // The Resonance Core Framework
     ...resonanceCoreFrameworkPages(),
-    cueCardsPage(),
     metadataEntry('books', '/books/', booksMeta, 'Books'),
     ...legalPages(),
   ];

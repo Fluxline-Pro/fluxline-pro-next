@@ -53,9 +53,10 @@ export default function HomeClient() {
         title='FLUXLINE'
         body={
           <>
-            We build{' '}
-            <strong style={{ color: 'var(--fx-accent)' }}>congruence</strong>.
-            Strong bodies. Clear brands. Resilient systems.
+            <strong style={{ color: 'var(--fx-accent)' }}>
+              STRUCTURE THE SHIFT
+            </strong>
+            . Strong bodies. Clear brands. Resilient systems.
             <br />
             <br />
             Fluxline partners with individuals and businesses to create
@@ -131,7 +132,7 @@ export default function HomeClient() {
                       marginTop: 3,
                     }}
                   >
-                    Modular by design. Resonant by nature.
+                    {FLUXLINE_SECONDARY_TAGLINE}
                   </div>
                 </div>
               </FxReveal>
@@ -196,9 +197,7 @@ export default function HomeClient() {
             </FxReveal>
 
             <FxReveal delay={200}>
-              <FxCallout tone='gold' title='Fluxline: We Structure the Shift'>
-                <em>Modular by design. Resonant by nature.</em>
-              </FxCallout>
+              <FxCallout tone='gold' title='Fluxline: We Structure the Shift' />
             </FxReveal>
 
             <FxReveal delay={300}>

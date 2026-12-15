@@ -49,7 +49,6 @@ const BACK_ROUTES: Record<string, { label: string; href: string }> = {
   '/press-release': { label: '← Back to Home', href: '/' },
   '/github': { label: '← Back to Home', href: '/' },
   '/legal': { label: '← Back to Home', href: '/' },
-  '/cue-cards': { label: '← Back to Home', href: '/' },
   '/unsubscribe': { label: '← Back to Home', href: '/' },
 };
 

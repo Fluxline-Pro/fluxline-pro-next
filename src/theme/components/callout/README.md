@@ -11,7 +11,7 @@ Use for important quotes, mission statements, or key brand messaging that deserv
 <Callout
   variant='accent'
   title="We're not done yet, but we're already extraordinary."
-  subtitle='Modular by design. Resonant by nature.'
+  subtitle='Structure the Shift'
 />
 ```
 
