@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [3.7.2] - 2026-12-17
+
+Patch release: STRUCTURE THE SHIFT copy, the RCF Glossary Part I, the `/cue-cards` redirect and the Volume 1 book facts (December 21 audiobooks, ISBNs, Barnes & Noble links). Tag: `v3_7_2.PROD`.
+
 ### Changed
 
 - RCF Volume 1 facts follow the store: the audiobooks are available December 21, 2026 (was January 4, 2027) on `/books`, the book page, the offerings catalog and `llms.txt`; the book page lists Volume 1 as 698 pages, 7 x 10 inches, with its real ISBNs (black-and-white softcover 979-8-9944063-9-7, color softcover 979-8-9944063-0-4, hardcover 979-8-9944063-1-1, EPUB 979-8-9944063-3-5) instead of the placeholder ISBN, 342 pages and 6 x 9; the color hardcover no longer shares the softcover's Amazon link (its own link is still to be added); Barnes & Noble links added for the color softcover and hardcover.
