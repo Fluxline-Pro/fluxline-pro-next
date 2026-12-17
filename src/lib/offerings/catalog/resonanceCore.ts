@@ -33,8 +33,8 @@ const preorderThenRegular = (
   { price: { kind: 'fixed', amount: regular }, from: PREORDER_ENDS },
 ];
 
-/** Date the audiobooks become available, sold direct on Fluxline. */
-export const AUDIOBOOKS_AVAILABLE = '2027-01-04';
+/** Date the audiobooks become available (Volume 1 release day). */
+export const AUDIOBOOKS_AVAILABLE = '2026-12-21';
 
 /**
  * Editions sold outside the Fluxline Store, on Amazon and other retailers.
@@ -54,6 +54,9 @@ export interface RetailEdition {
 
 const KINDLE_URL = 'https://www.amazon.com/dp/B0HVDX7BK4';
 const PRINT_URL = 'https://www.amazon.com/dp/B0HVGN29FL';
+/** Barnes & Noble book id 1152253593; the EAN picks the edition. */
+const BN_URL = (ean: string) =>
+  `https://www.barnesandnoble.com/w/resonance-core-framework/1152253593?ean=${ean}`;
 
 export const RETAIL_EDITIONS: readonly RetailEdition[] = [
   {
@@ -81,11 +84,28 @@ export const RETAIL_EDITIONS: readonly RetailEdition[] = [
     live: true,
   },
   {
+    // Its own Amazon listing; the link is not known yet, so it is left off
+    // rather than sending buyers to the softcover page.
     id: 'hardcover-color',
     name: 'Hardcover (color)',
     amount: 109.99,
     seller: 'Amazon (IngramSpark)',
-    url: PRINT_URL,
+    live: true,
+  },
+  {
+    id: 'softcover-color-bn',
+    name: 'Softcover (color), Barnes & Noble',
+    amount: 89.99,
+    seller: 'Barnes & Noble',
+    url: BN_URL('9798994406304'),
+    live: true,
+  },
+  {
+    id: 'hardcover-color-bn',
+    name: 'Hardcover (color), Barnes & Noble',
+    amount: 109.99,
+    seller: 'Barnes & Noble',
+    url: BN_URL('9798994406311'),
     live: true,
   },
 ];
@@ -338,7 +358,7 @@ export const RESONANCE_CORE_PRODUCTS: Offering = {
       idealFor: 'Listening to Volume 1, narrated by the author',
       price: { kind: 'fixed', amount: 24.99 },
       notes: [
-        'Available January 4, 2027.',
+        'Available December 21, 2026.',
         'Sold direct on Fluxline only. It costs more on Audible, INaudio, and ACX.',
       ],
     },
@@ -349,7 +369,7 @@ export const RESONANCE_CORE_PRODUCTS: Offering = {
       name: 'Audiobook Series (Volumes 1-3)',
       idealFor: 'Listening to the whole series, narrated by the author',
       price: { kind: 'fixed', amount: 49.99 },
-      notes: ['Available January 4, 2027, sold direct on Fluxline.'],
+      notes: ['Available December 21, 2026, sold direct on Fluxline.'],
     },
     {
       id: 'workbook',

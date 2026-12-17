@@ -138,7 +138,7 @@ describe('Round 4–5 prices (D-040, D-041)', () => {
         amount,
       });
     }
-    expect(AUDIOBOOKS_AVAILABLE).toBe('2027-01-04');
+    expect(AUDIOBOOKS_AVAILABLE).toBe('2026-12-21');
     expect(VOLUME_1_AUDIOBOOK_RETAIL_AMOUNT).toBe(29.99);
   });
 
@@ -155,10 +155,11 @@ describe('Round 4–5 prices (D-040, D-041)', () => {
       live: true,
       url: 'https://www.amazon.com/dp/B0HVGN29FL',
     });
-    expect(by['hardcover-color']).toMatchObject({
-      amount: 109.99,
-      url: 'https://www.amazon.com/dp/B0HVGN29FL',
-    });
+    // The hardcover has its own listing; it must not share the softcover link.
+    expect(by['hardcover-color']).toMatchObject({ amount: 109.99, live: true });
+    expect(by['hardcover-color'].url).not.toBe(by['softcover-color'].url);
+    expect(by['softcover-color-bn'].url).toContain('ean=9798994406304');
+    expect(by['hardcover-color-bn'].url).toContain('ean=9798994406311');
   });
 
   it('the Founders Pass is $89 for the first year, with no end date and no $149 anywhere', () => {
