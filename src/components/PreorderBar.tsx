@@ -1,8 +1,5 @@
 import React from 'react';
-import {
-  RCF_EXPECTED_RELEASE,
-  RCF_STORE_BOOK_URL,
-} from '@/lib/resonanceCore';
+import { RCF_STORE_BOOK_URL } from '@/lib/resonanceCore';
 import styles from './PreorderBar.module.scss';
 
 /**
@@ -13,15 +10,15 @@ import styles from './PreorderBar.module.scss';
  */
 export default function PreorderBar() {
   return (
-    <aside aria-label='Book pre-order' className={styles.bar}>
+    <aside aria-label='Book out now' className={styles.bar}>
       <p className={styles.inner}>
         <strong className={styles.label}>
-          Pre-order for the RCF book now open
+          The RCF book is out now
         </strong>
         <span className={styles.dot} aria-hidden='true'>
           •
         </span>
-        <span>Expected release: {RCF_EXPECTED_RELEASE}</span>
+        <span>Volume 1 is available on the Fluxline Store</span>
         <a href={RCF_STORE_BOOK_URL} className={styles.link}>
           Go to Store <span aria-hidden='true'>→</span>
         </a>
