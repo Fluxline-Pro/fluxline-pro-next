@@ -14,8 +14,7 @@ import type { Price } from '@/lib/offerings';
 
 export const FLUXLINE_TAGLINE =
   "We're not done yet—\nbut we're already extraordinary.";
-export const FLUXLINE_SECONDARY_TAGLINE =
-  'Modular by design. Resonant by nature.';
+export const FLUXLINE_SECONDARY_TAGLINE = 'STRUCTURE THE SHIFT';
 
 export const SERVICES_SUMMARY =
   'We help individuals and businesses build stronger bodies, clearer brands, and resilient systems. From web development and brand design to personal training, coaching, and strategic consulting—we bring technical expertise and emotional intelligence together so your inner and outer work fully match.';

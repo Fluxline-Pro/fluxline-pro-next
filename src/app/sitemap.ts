@@ -124,6 +124,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
+      // Every Glossary – Part I term, word for word from the book.
+      url: `${SITE_URL}/resonance-core-framework/glossary`,
+      lastModified: BUILD_DATE,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: `${SITE_URL}/services/scrolls`,
       lastModified: BUILD_DATE,
       changeFrequency: 'monthly',

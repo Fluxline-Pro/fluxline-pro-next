@@ -23,7 +23,6 @@ import {
   RCF_ONE_LINER,
   RCF_PREVIEW_PDF,
   RCF_STORE_BOOK_URL,
-  RCF_RELEASE_SHORT,
   RCF_FRAMEWORK_PATH,
   RCF_TRADEMARK,
   TRI_START_HERE_URL,
@@ -53,9 +52,10 @@ export default function HomeClient() {
         title='FLUXLINE'
         body={
           <>
-            We build{' '}
-            <strong style={{ color: 'var(--fx-accent)' }}>congruence</strong>.
-            Strong bodies. Clear brands. Resilient systems.
+            <strong style={{ color: 'var(--fx-accent)' }}>
+              STRUCTURE THE SHIFT
+            </strong>
+            . Strong bodies. Clear brands. Resilient systems.
             <br />
             <br />
             Fluxline partners with individuals and businesses to create
@@ -131,7 +131,7 @@ export default function HomeClient() {
                       marginTop: 3,
                     }}
                   >
-                    Modular by design. Resonant by nature.
+                    {FLUXLINE_SECONDARY_TAGLINE}
                   </div>
                 </div>
               </FxReveal>
@@ -196,9 +196,7 @@ export default function HomeClient() {
             </FxReveal>
 
             <FxReveal delay={200}>
-              <FxCallout tone='gold' title='Fluxline: We Structure the Shift'>
-                <em>Modular by design. Resonant by nature.</em>
-              </FxCallout>
+              <FxCallout tone='gold' title='Fluxline: We Structure the Shift' />
             </FxReveal>
 
             <FxReveal delay={300}>
@@ -437,14 +435,13 @@ export default function HomeClient() {
                     margin: '0 0 20px',
                   }}
                 >
-                  Available through 1:1 coaching engagements and the forthcoming
-                  book ({RCF_RELEASE_SHORT}, with pre-orders open
-                  on the Fluxline Store).{' '}
+                  Available through 1:1 coaching engagements and the book
+                  (Volume 1 is out now on the Fluxline Store).{' '}
                   <a
                     href={RCF_STORE_BOOK_URL}
                     style={{ color: 'var(--fx-accent)', fontWeight: 600 }}
                   >
-                    Pre-order the book →
+                    Get the book →
                   </a>
                 </p>
                 <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
@@ -870,7 +867,7 @@ export default function HomeClient() {
                     marginBottom: 8,
                   }}
                 >
-                  {RCF_RELEASE_SHORT}
+                  Out now
                 </div>
                 <div
                   style={{
@@ -891,7 +888,7 @@ export default function HomeClient() {
                   }}
                 >
                   The framework in print, digital, and audio — plus the workbook
-                  that turns it into daily practice. Pre-orders are open on the
+                  that turns it into daily practice. Volume 1 is out now on the
                   Fluxline Store.
                 </div>
                 <span

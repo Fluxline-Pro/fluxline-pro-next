@@ -1,4 +1,4 @@
-export const content = `# Fluxline Core Mythic Terms
+# Fluxline Core Mythic Terms
 
 **Last Updated:** October 13, 2025
 
@@ -211,4 +211,4 @@ Website: https://www.fluxline.pro/contact
 
 &copy; 2025–Present Fluxline Resonance Group, LLC. All rights reserved.
 
-**Last Updated**: October 13, 2025`;
+**Last Updated**: October 13, 2025

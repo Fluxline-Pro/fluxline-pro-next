@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [3.7.2] - 2026-12-17
+
+Patch release: STRUCTURE THE SHIFT copy, the RCF Glossary Part I, the `/cue-cards` redirect and the Volume 1 book facts (December 21 audiobooks, ISBNs, Barnes & Noble links). Tag: `v3_7_2.PROD`.
+
+### Changed
+
+- The site-wide book bar and the home and RCF page announcement now say the RCF book is out now ("Get the book") instead of pre-order. Volume 1 is available on the Fluxline Store.
+- Home page book copy, the Books page subhead and chips, and `llms.txt` now say Volume 1 is out now instead of pre-order or release-date wording.
+- RCF Volume 1 facts follow the store: the audiobooks are available December 21, 2026 (was January 4, 2027) on `/books`, the book page, the offerings catalog and `llms.txt`; the book page lists Volume 1 as 698 pages, 7 x 10 inches, with its real ISBNs (black-and-white softcover 979-8-9944063-9-7, color softcover 979-8-9944063-0-4, hardcover 979-8-9944063-1-1, EPUB 979-8-9944063-3-5) instead of the placeholder ISBN, 342 pages and 6 x 9; the color hardcover no longer shares the softcover's Amazon link (its own link is still to be added); Barnes & Noble links added for the color softcover and hardcover.
+- Retired the "We build congruence" and "Modular by design, resonant by nature" taglines in favor of STRUCTURE THE SHIFT (web alignment plan, Phase 1).
+- Dropped the repeated tagline line under the home page callout; the callout body is now optional.
+- Retired the `/cue-cards` page (web alignment plan, Phase 1). `/cue-cards` now redirects (301) to the TRI Library at theresonantidentity.com/library/, and the page leaves the search index. The shared cue-card theme component stays for now.
+- Retired the "Modular by design. Resonant by nature." variant on the home page and Services subhead (now STRUCTURE THE SHIFT).
+- The glossary now follows the book. A new `/resonance-core-framework/glossary/` page lists all 265 entries of Glossary – Part I from *The Resonance Core Framework™*, First Edition, Volume I, word for word with their chapter tags, dated December 13, 2026 (`src/assets/rcf/glossary-part-1.ts`). It replaces the Core Mythic Terms page, whose last version is archived in `src/assets/legal/archive/2026-12-13/glossary-mythic-terms.md`; `/legal/glossary/core-mythic-terms*` now redirects (301) to the new page. The older combined glossary (`src/assets/legal/glossary.md`, unused by any page) is archived as `src/assets/legal/archive/2026-12-13/glossary.md`, and its unused copy `src/assets/legal/glossary.ts` is removed. The glossary landing page links to the new page, and the search index lists it in place of the old one. Technical & Professional Terms is unchanged.
+- The RCF page links to the new glossary from its Core Concepts section ("Read the full RCF Glossary →").
+
 ## [v3_7_1.PROD] - 2026-12-12
 
 Ecosystem search is turned on in production (#501), plus the end-to-end test fix (#504). Tag: `v3_7_1.PROD`.

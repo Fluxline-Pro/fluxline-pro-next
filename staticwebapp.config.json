@@ -26,8 +26,18 @@
   },
   "routes": [
     {
+      "route": "/cue-cards*",
+      "redirect": "https://www.theresonantidentity.com/library/",
+      "statusCode": 301
+    },
+    {
       "route": "/legal/stewardship-contract*",
       "redirect": "/legal/stewardship-charter/",
+      "statusCode": 301
+    },
+    {
+      "route": "/legal/glossary/core-mythic-terms*",
+      "redirect": "/resonance-core-framework/glossary/",
       "statusCode": 301
     },
     {

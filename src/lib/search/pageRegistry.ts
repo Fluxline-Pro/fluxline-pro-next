@@ -21,7 +21,6 @@ import { metadata as contentMeta } from '@/app/content/page';
 import { metadata as servicesMeta } from '@/app/services/page';
 import { metadata as scrollsMeta } from '@/app/services/scrolls/layout';
 import { metadata as rcfMeta } from '@/app/resonance-core-framework/page';
-import { metadata as cueCardsMeta } from '@/app/cue-cards/layout';
 import { metadata as booksMeta } from '@/app/books/page';
 import { metadata as legalMeta } from '@/app/legal/page';
 import { metadata as termsMeta } from '@/app/legal/terms/page';
@@ -32,12 +31,11 @@ import { metadata as charterMeta } from '@/app/legal/stewardship-charter/page';
 import { metadata as waiverMeta } from '@/app/legal/personal-training-waiver/page';
 import { metadata as conversionMeta } from '@/app/legal/articles-of-conversion/page';
 import { metadata as glossaryMeta } from '@/app/legal/glossary/page';
-import { metadata as mythicMeta } from '@/app/legal/glossary/core-mythic-terms/page';
+import { metadata as rcfGlossaryMeta } from '@/app/resonance-core-framework/glossary/page';
 import { metadata as technicalMeta } from '@/app/legal/glossary/technical-terms/page';
 
 import { SERVICE_CATEGORIES, SERVICES_SUMMARY } from '@/app/services/constants';
 import { getAllScrolls } from '@/app/services/scrolls/scrollsData';
-import { getAllCueCards } from '@/app/cue-cards/cueCardsData';
 import {
   RCF_ONE_LINER,
   RCF_CANONICAL_PARAGRAPH,
@@ -56,7 +54,7 @@ import { content as preorderContent } from '@/assets/legal/preorder-terms';
 import { content as raiContent } from '@/assets/legal/responsible-ai-usage';
 import { content as charterContent } from '@/assets/legal/stewardship-charter';
 import { content as waiverContent } from '@/assets/legal/personal-training-waiver';
-import { content as mythicContent } from '@/assets/legal/glossary-mythic-terms';
+import { rcfGlossaryMarkdown } from '@/assets/rcf/glossary-part-1';
 import { content as technicalContent } from '@/assets/legal/glossary-technical-terms';
 
 /**
@@ -225,22 +223,6 @@ function scrollPages(): PageEntry[] {
   return [listing, ...details];
 }
 
-function cueCardsPage(): PageEntry {
-  const cards = getAllCueCards();
-  return {
-    ...metadataEntry(
-      'cue-cards',
-      '/cue-cards/',
-      cueCardsMeta,
-      'Cue Cards',
-      cards
-        .map((c) => `${c.title}. ${c.mantra} ${c.action}. ${c.overlay}`)
-        .join('\n\n')
-    ),
-    headings: cards.map((c) => c.title),
-  };
-}
-
 function legalPages(): PageEntry[] {
   return [
     metadataEntry('legal', '/legal/', legalMeta, 'Legal'),
@@ -300,10 +282,10 @@ function legalPages(): PageEntry[] {
       'Glossary'
     ),
     markdownEntry(
-      'legal-glossary-core-mythic-terms',
-      '/legal/glossary/core-mythic-terms/',
-      mythicMeta,
-      mythicContent,
+      'resonance-core-framework-glossary',
+      '/resonance-core-framework/glossary/',
+      rcfGlossaryMeta,
+      rcfGlossaryMarkdown(),
       'Glossary'
     ),
     markdownEntry(
@@ -335,7 +317,6 @@ export function getPageEntries(): PageEntry[] {
     ...scrollPages(),
     // The Resonance Core Framework
     ...resonanceCoreFrameworkPages(),
-    cueCardsPage(),
     metadataEntry('books', '/books/', booksMeta, 'Books'),
     ...legalPages(),
   ];

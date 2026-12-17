@@ -90,10 +90,6 @@ const PAGE_CONFIGS: Record<
     image: 'FLUXLINE_LOGO',
     imageText: 'Glossary of Terms',
   },
-  '/legal/glossary/core-mythic-terms': {
-    image: 'FLUXLINE_LOGO',
-    imageText: 'Core Mythic Terms',
-  },
   '/legal/glossary/technical-terms': {
     image: 'FLUXLINE_LOGO',
     imageText: 'Technical Terms',
@@ -168,10 +164,6 @@ const PAGE_CONFIGS: Record<
   //   image: FluxlineTestimonials.src,
   //   imageText: 'Testimonials',
   // },
-  '/cue-cards': {
-    image: 'FLUXLINE_LOGO',
-    imageText: 'The Archetypes',
-  },
 };
 
 // Special configuration for 404 page - uses FLUXLINE_LOGO placeholder

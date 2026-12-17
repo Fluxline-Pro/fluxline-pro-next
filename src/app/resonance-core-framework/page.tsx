@@ -94,7 +94,8 @@ const jsonLd = {
       ],
     },
     {
-      // This page is the canonical glossary for the RCF's named concepts.
+      // The RCF's core concepts as this page explains them. Every book
+      // glossary term, word for word, lives at /resonance-core-framework/glossary.
       '@type': 'DefinedTermSet',
       '@id': `${PAGE_URL}#terms`,
       name: 'The Resonance Core Framework™ — Core Concepts',
