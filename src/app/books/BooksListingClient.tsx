@@ -23,7 +23,6 @@ import {
   RCF_LOGO_IMAGE,
   RCF_PREVIEW_PDF,
   RCF_RELEASE_LINE,
-  RCF_RELEASE_SHORT,
   RCF_TRADEMARK,
   TRI_SITE_URL,
 } from '@/lib/resonanceCore';
@@ -55,7 +54,7 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
       <FxSectionHeading
         kicker='Books'
         title={RCF_TRADEMARK}
-        subhead={`The book and companion workbook. ${RCF_RELEASE_SHORT}, with pre-orders open on the Fluxline Store.`}
+        subhead={`The book and companion workbook. Volume 1 is out now on the Fluxline Store.`}
         as='h1'
       />
 
@@ -81,10 +80,10 @@ export default function BooksListingClient({ books }: BooksListingClientProps) {
         }}
       >
         <FxChip kind='badge' tone='gold'>
-          {RCF_RELEASE_SHORT}
+          Volume 1 out now
         </FxChip>
         <FxChip kind='badge' tone='gold'>
-          Pre-orders open now
+          Get it early
         </FxChip>
         <FxChip kind='tag'>Book</FxChip>
         <FxChip kind='tag'>Companion workbook</FxChip>

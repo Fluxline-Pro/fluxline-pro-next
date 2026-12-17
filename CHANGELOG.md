@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The site-wide book bar and the home and RCF page announcement now say the RCF book is out now ("Get the book") instead of pre-order. Volume 1 is available on the Fluxline Store.
+- Home page book copy, the Books page subhead and chips, and `llms.txt` now say Volume 1 is out now instead of pre-order or release-date wording.
 - RCF Volume 1 facts follow the store: the audiobooks are available December 21, 2026 (was January 4, 2027) on `/books`, the book page, the offerings catalog and `llms.txt`; the book page lists Volume 1 as 698 pages, 7 x 10 inches, with its real ISBNs (black-and-white softcover 979-8-9944063-9-7, color softcover 979-8-9944063-0-4, hardcover 979-8-9944063-1-1, EPUB 979-8-9944063-3-5) instead of the placeholder ISBN, 342 pages and 6 x 9; the color hardcover no longer shares the softcover's Amazon link (its own link is still to be added); Barnes & Noble links added for the color softcover and hardcover.
 - Retired the "We build congruence" and "Modular by design, resonant by nature" taglines in favor of STRUCTURE THE SHIFT (web alignment plan, Phase 1).
 - Dropped the repeated tagline line under the home page callout; the callout body is now optional.
