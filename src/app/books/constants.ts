@@ -32,6 +32,9 @@ export const RCF_LEDE =
 const retailUrl = (id: string) => RETAIL_EDITIONS.find((e) => e.id === id)?.url;
 const KINDLE_URL = retailUrl('kindle');
 const PRINT_URL = retailUrl('softcover-color');
+const HARDCOVER_URL = retailUrl('hardcover-color');
+const PRINT_BN_URL = retailUrl('softcover-color-bn');
+const HARDCOVER_BN_URL = retailUrl('hardcover-color-bn');
 
 /**
  * What is offered alongside the book. Formats and dates follow the storefront
@@ -54,7 +57,7 @@ export const RCF_OFFERINGS: {
       },
       {
         name: 'Audiobook',
-        body: 'Narrated by the author, for reading with your hands full. Available January 4, 2027, as the Volume 1 audiobook or the Audiobook Series (Volumes 1-3).',
+        body: 'Narrated by the author, for reading with your hands full. Available December 21, 2026, as the Volume 1 audiobook or the Audiobook Series (Volumes 1-3).',
         note: 'Sold direct on Fluxline.',
       },
       {
@@ -66,14 +69,24 @@ export const RCF_OFFERINGS: {
       {
         name: 'Softcover (color)',
         body: 'The full text in a lighter, more portable color softcover.',
-        note: 'Available on Amazon.',
+        note: 'Available on Amazon and Barnes & Noble.',
         href: PRINT_URL,
+      },
+      {
+        name: 'Softcover (color), Barnes & Noble',
+        body: 'The color softcover at Barnes & Noble.',
+        href: PRINT_BN_URL,
       },
       {
         name: 'Hardcover (color)',
         body: 'The full framework in a durable color hardcover edition.',
-        note: 'Available on Amazon.',
-        href: PRINT_URL,
+        note: 'Available on Amazon and Barnes & Noble.',
+        href: HARDCOVER_URL,
+      },
+      {
+        name: 'Hardcover (color), Barnes & Noble',
+        body: 'The color hardcover at Barnes & Noble.',
+        href: HARDCOVER_BN_URL,
       },
       {
         name: 'Softcover (black and white)',

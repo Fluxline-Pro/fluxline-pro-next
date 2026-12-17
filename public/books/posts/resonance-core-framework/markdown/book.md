@@ -4,7 +4,7 @@ subtitle: 'A Comprehensive Guide to Personal and Professional Transformation'
 author: 'Terence Waters'
 publisher: 'Fluxline Resonance Group Publishing'
 publishedDate: '2026-02-15'
-isbn: '978-0-000000-00-0'
+isbn: '979-8-9944063-0-4'
 description: 'The Resonance Core Framework is a groundbreaking approach to personal and professional transformation. This comprehensive guide provides the tools, strategies, and insights you need to align your life with your deepest values and create lasting change.'
 excerpt: 'Transform your life with The Resonance Core Framework - a methodology for aligning your personal and professional goals with your core values.'
 coverImageUrl: '/books/posts/resonance-core-framework/images/The-Resonance-Core-Book.jpg'
@@ -31,9 +31,9 @@ prices: []
 retailers: []
 directPurchaseAvailable: false
 includesWorkbook: true
-pageCount: 342
+pageCount: 698
 language: 'English'
-dimensions: '6 x 9 inches'
+dimensions: '7 x 10 inches'
 seoTitle: 'The Resonance Core Framework™ Book'
 seoDescription: 'Discover The Resonance Core Framework™, a comprehensive guide to personal and professional transformation. Available in hardcover, softcover, and eBook formats.'
 seoKeywords:
@@ -63,7 +63,7 @@ The Resonance Core Framework was developed over years of working with individual
 
 ### Key Features
 
-- **Comprehensive Coverage**: Over 340 pages of in-depth content
+- **Comprehensive Coverage**: Volume 1 runs 698 pages
 - **Practical Tools**: Includes templates, worksheets, and assessment tools
 - **Visual Framework**: Clear diagrams and visual models for easy understanding
 - **Companion Workbook**: Optional workbook for deeper implementation
@@ -137,13 +137,25 @@ The eBooks (Volume 1 and the three-volume series), the companion workbook, and
 the bundles are sold through the Fluxline Store at
 [store.fluxline.pro](https://store.fluxline.pro). Pricing is on the store.
 
-The audiobooks (Volume 1 and the three-volume series) are available January 4,
-2027, sold direct on Fluxline.
+The audiobooks (Volume 1 and the three-volume series) are available December 21,
+2026.
 
 The [Kindle edition](https://www.amazon.com/dp/B0HVDX7BK4) is available now on
 Amazon. The [color softcover and color hardcover](https://www.amazon.com/dp/B0HVGN29FL)
 are also available on Amazon. A black-and-white softcover is coming soon on
-Amazon and is not available yet.
+Amazon and is not available yet. The color softcover and color hardcover are
+also at Barnes & Noble.
+
+### Volume 1 editions and ISBNs
+
+| Edition                     | ISBN              |
+| --------------------------- | ----------------- |
+| Black-and-white softcover   | 979-8-9944063-9-7 |
+| Color softcover             | 979-8-9944063-0-4 |
+| Color hardcover             | 979-8-9944063-1-1 |
+| EPUB                        | 979-8-9944063-3-5 |
+
+Volume 1 is 698 pages, 7 x 10 inches.
 
 ## Read The Introduction Now
 
