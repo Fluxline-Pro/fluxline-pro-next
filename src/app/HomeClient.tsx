@@ -23,7 +23,6 @@ import {
   RCF_ONE_LINER,
   RCF_PREVIEW_PDF,
   RCF_STORE_BOOK_URL,
-  RCF_RELEASE_SHORT,
   RCF_FRAMEWORK_PATH,
   RCF_TRADEMARK,
   TRI_START_HERE_URL,
@@ -436,14 +435,13 @@ export default function HomeClient() {
                     margin: '0 0 20px',
                   }}
                 >
-                  Available through 1:1 coaching engagements and the forthcoming
-                  book ({RCF_RELEASE_SHORT}, with pre-orders open
-                  on the Fluxline Store).{' '}
+                  Available through 1:1 coaching engagements and the book
+                  (Volume 1 is out now on the Fluxline Store).{' '}
                   <a
                     href={RCF_STORE_BOOK_URL}
                     style={{ color: 'var(--fx-accent)', fontWeight: 600 }}
                   >
-                    Pre-order the book →
+                    Get the book →
                   </a>
                 </p>
                 <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
@@ -869,7 +867,7 @@ export default function HomeClient() {
                     marginBottom: 8,
                   }}
                 >
-                  {RCF_RELEASE_SHORT}
+                  Out now
                 </div>
                 <div
                   style={{
@@ -890,7 +888,7 @@ export default function HomeClient() {
                   }}
                 >
                   The framework in print, digital, and audio — plus the workbook
-                  that turns it into daily practice. Pre-orders are open on the
+                  that turns it into daily practice. Volume 1 is out now on the
                   Fluxline Store.
                 </div>
                 <span

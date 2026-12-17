@@ -5,17 +5,15 @@ import PreorderBar from './PreorderBar';
 import { RCF_STORE_BOOK_URL } from '@/lib/resonanceCore';
 
 describe('PreorderBar', () => {
-  it('announces the pre-order with the expected release window', () => {
+  it('announces that the book is out now', () => {
     render(<PreorderBar />);
 
-    const bar = screen.getByRole('complementary', { name: 'Book pre-order' });
+    const bar = screen.getByRole('complementary', { name: 'Book out now' });
     expect(
-      within(bar).getByText('Pre-order for the RCF book now open')
+      within(bar).getByText('The RCF book is out now')
     ).toBeInTheDocument();
     expect(
-      within(bar).getByText(
-        'Expected release: Volume 1 on December 21, 2026'
-      )
+      within(bar).getByText('Volume 1 is available on the Fluxline Store')
     ).toBeInTheDocument();
   });
 
