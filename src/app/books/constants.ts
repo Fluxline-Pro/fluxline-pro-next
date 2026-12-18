@@ -33,6 +33,7 @@ const retailUrl = (id: string) => RETAIL_EDITIONS.find((e) => e.id === id)?.url;
 const KINDLE_URL = retailUrl('kindle');
 const PRINT_URL = retailUrl('softcover-color');
 const HARDCOVER_URL = retailUrl('hardcover-color');
+const AUDIOBOOK_AMAZON_URL = retailUrl('audiobook');
 const PRINT_BN_URL = retailUrl('softcover-color-bn');
 const HARDCOVER_BN_URL = retailUrl('hardcover-color-bn');
 
@@ -59,6 +60,12 @@ export const RCF_OFFERINGS: {
         name: 'Audiobook',
         body: 'Narrated by the author, for reading with your hands full. Available December 21, 2026, as the Volume 1 audiobook or the Audiobook Series (Volumes 1-3).',
         note: 'Sold direct on Fluxline.',
+      },
+      {
+        name: 'Audiobook, Amazon',
+        body: 'Volume 1 narrated by the author, on Amazon.',
+        note: 'Sold and delivered through Amazon.',
+        href: AUDIOBOOK_AMAZON_URL,
       },
       {
         name: 'Kindle',

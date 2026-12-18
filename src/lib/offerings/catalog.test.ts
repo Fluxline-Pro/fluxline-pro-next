@@ -153,10 +153,15 @@ describe('Round 4–5 prices (D-040, D-041)', () => {
     expect(by['softcover-color']).toMatchObject({
       amount: 89.99,
       live: true,
-      url: 'https://www.amazon.com/dp/B0HVGN29FL',
+      url: 'https://www.amazon.com/dp/B0HVGC27ZY',
     });
     // The hardcover has its own listing; it must not share the softcover link.
-    expect(by['hardcover-color']).toMatchObject({ amount: 109.99, live: true });
+    expect(by['hardcover-color']).toMatchObject({
+      amount: 109.99,
+      live: true,
+      url: 'https://www.amazon.com/dp/B0HVGN29FL',
+    });
+    expect(by['audiobook'].url).toBe('https://www.amazon.com/dp/B0HWGKS154');
     expect(by['hardcover-color'].url).not.toBe(by['softcover-color'].url);
     expect(by['softcover-color-bn'].url).toContain('ean=9798994406304');
     expect(by['hardcover-color-bn'].url).toContain('ean=9798994406311');
