@@ -53,7 +53,9 @@ export interface RetailEdition {
 }
 
 const KINDLE_URL = 'https://www.amazon.com/dp/B0HVDX7BK4';
-const PRINT_URL = 'https://www.amazon.com/dp/B0HVGN29FL';
+const PRINT_URL = 'https://www.amazon.com/dp/B0HVGC27ZY';
+const HARDCOVER_URL = 'https://www.amazon.com/dp/B0HVGN29FL';
+const AUDIOBOOK_URL = 'https://www.amazon.com/dp/B0HWGKS154';
 /** Barnes & Noble book id 1152253593; the EAN picks the edition. */
 const BN_URL = (ean: string) =>
   `https://www.barnesandnoble.com/w/resonance-core-framework/1152253593?ean=${ean}`;
@@ -84,12 +86,19 @@ export const RETAIL_EDITIONS: readonly RetailEdition[] = [
     live: true,
   },
   {
-    // Its own Amazon listing; the link is not known yet, so it is left off
-    // rather than sending buyers to the softcover page.
     id: 'hardcover-color',
     name: 'Hardcover (color)',
     amount: 109.99,
     seller: 'Amazon (IngramSpark)',
+    url: HARDCOVER_URL,
+    live: true,
+  },
+  {
+    id: 'audiobook',
+    name: 'Audiobook',
+    amount: 29.99,
+    seller: 'Amazon (Audible)',
+    url: AUDIOBOOK_URL,
     live: true,
   },
   {
